@@ -1,0 +1,4 @@
+purpose     = "C1b: M-SYNTH r9 (ld 1.0/1.06/1.1, dose 100, fatty+scattered) of cal-split phantoms"
+expectation = "120 images, 90 lesion-present (0 anomalous renders excluded); lesion-absent rows duplicate existing cal negatives (dedupe on pixel_sha1 when concatenating)"
+created     = 2026-10-04
+produced_by = "scripts/prep/msynth_r9_traincal.py"

@@ -1,0 +1,4 @@
+purpose     = "C1b: M-SYNTH r9 (ld 1.0/1.06/1.1, dose 100, fatty+scattered) of train-split phantoms"
+expectation = "838 images, 628 lesion-present (2 anomalous renders excluded); lesion-absent rows duplicate existing train negatives (dedupe on pixel_sha1 when concatenating)"
+created     = 2026-10-04
+produced_by = "scripts/prep/msynth_r9_traincal.py"

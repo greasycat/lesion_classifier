@@ -35,3 +35,26 @@ datasets:
       # clinical sheet (abnormality: calcification / mass / both, pathology); URL unverified until first run
       metadata:
         - https://www.cancerimagingarchive.net/wp-content/uploads/CMMD_clinicaldata_revision.xlsx
+
+  cdd_cesm:
+    root: cdd-cesm
+    source: https://www.cancerimagingarchive.net/collection/cdd-cesm/
+    doi: 10.7937/29kw-ae92
+    license: CC-BY-4.0
+    paper: 8672b1b58ea4          # sypy library id (Khaled et al. 2022, Sci Data)
+    role: real test set T-CDD (mass vs normal, low-energy) + adaptation pool P-CDD; round-2 plan
+    tcia:
+      collection: CDD-CESM
+      # NOT on NBIA (getSeries is empty; checked 2026-10-04): images are JPEG in one IBM Aspera
+      # Faspex package (id 621, 2007 files, low-energy 0.64 GB + subtracted 0.82 GB).
+      # Downloaded with scripts/tcia/download_faspex.py, not scripts/tcia/download.py.
+      access: faspex
+      faspex_url: https://faspex.cancerimagingarchive.net/aspera/faspex/public/package?context=eyJyZXNvdXJjZSI6InBhY2thZ2VzIiwidHlwZSI6ImV4dGVybmFsX2Rvd25sb2FkX3BhY2thZ2UiLCJpZCI6IjYyMSIsInBhc3Njb2RlIjoiNzMzZTViZmQyNDQ1ODhjODNkOWVlMzJlYjg2M2Q4MGMwOGQwM2I4NSIsInBhY2thZ2VfaWQiOiI2MjEiLCJlbWFpbCI6ImhlbHBAY2FuY2VyaW1hZ2luZ2FyY2hpdmUubmV0In0=
+      # Low-energy vs subtracted: annotation column Type = DM (low energy) | CESM (subtracted);
+      # file names P<patient>_<L|R>_<DM|CM>_<CC|MLO>[_2|2].jpg. Keep only *_DM_* images.
+      keep_name_pattern: "_DM_"
+      patient_prefix: []
+      metadata:
+        - https://www.cancerimagingarchive.net/wp-content/uploads/Radiology-manual-annotations.xlsx
+        - https://www.cancerimagingarchive.net/wp-content/uploads/Radiology_hand_drawn_segmentations_v2.csv
+        # not fetched (free-text reports, not needed): .../Medical-reports-for-cases-.zip

@@ -1,0 +1,4 @@
+purpose     = "counts and QC of r9_train.csv / r9_cal.csv"
+expectation = "matches the csv files"
+created     = 2026-10-04
+produced_by = "scripts/prep/msynth_r9_traincal.py"

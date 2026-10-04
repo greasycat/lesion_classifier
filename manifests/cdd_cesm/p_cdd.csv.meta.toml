@@ -1,0 +1,6 @@
+purpose     = "P-CDD: adaptation-pool patient half of CDD-CESM low-energy"
+expectation = "unlabelled pool: label columns are present for audit only and must not be read by adaptation"
+created     = 2026-10-04
+produced_by = "scripts/prep/cdd_cesm.py"
+seed        = 0
+source      = "Radiology-manual-annotations.xlsx (TCIA CDD-CESM v1)"

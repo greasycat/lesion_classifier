@@ -1,0 +1,6 @@
+purpose     = "CDD-CESM low-energy (Type=DM) per-image table with T-CDD label and patient split"
+expectation = "1003 images / 326 patients; split by patient, stratified by patient finding type"
+created     = 2026-10-04
+produced_by = "scripts/prep/cdd_cesm.py"
+seed        = 0
+source      = "Radiology-manual-annotations.xlsx (TCIA CDD-CESM v1)"

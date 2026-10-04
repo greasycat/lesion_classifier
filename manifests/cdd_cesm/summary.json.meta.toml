@@ -1,0 +1,5 @@
+purpose     = "counts of the CDD-CESM low-energy manifests and split"
+expectation = "matches the csv files"
+created     = 2026-10-04
+produced_by = "scripts/prep/cdd_cesm.py"
+seed        = 0

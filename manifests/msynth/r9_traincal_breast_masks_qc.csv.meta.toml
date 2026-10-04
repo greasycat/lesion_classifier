@@ -1,0 +1,4 @@
+purpose     = "per-image QC of breast masks for the r9 train/cal paths (copies of the phantom dose-100 majority mask)"
+expectation = "own/phantom area within 3%; renders outside it are flagged excluded and left out of r9_*.csv"
+created     = 2026-10-04
+produced_by = "scripts/prep/msynth_r9_traincal.py"

@@ -1,0 +1,77 @@
+{
+ "seed": 0,
+ "all": {
+  "images": 1003,
+  "patients": 326,
+  "mass_images": 310,
+  "normal_images": 327,
+  "excluded_images": 366,
+  "mass_images_cc": 153,
+  "normal_images_cc": 165,
+  "mass_imln_images": 26,
+  "mass_images_with_other_findings": 153,
+  "mass_images_with_seg": 309,
+  "vendor_inferred": {
+   "GE": 940,
+   "Hologic": 63
+  },
+  "patient_strata": {
+   "mass": 157,
+   "other": 133,
+   "normal": 36
+  },
+  "images_present": 0
+ },
+ "test": {
+  "images": 492,
+  "patients": 163,
+  "mass_images": 156,
+  "normal_images": 172,
+  "excluded_images": 164,
+  "mass_images_cc": 76,
+  "normal_images_cc": 88,
+  "mass_imln_images": 13,
+  "mass_images_with_other_findings": 81,
+  "mass_images_with_seg": 156,
+  "vendor_inferred": {
+   "GE": 461,
+   "Hologic": 31
+  },
+  "patient_strata": {
+   "mass": 79,
+   "other": 66,
+   "normal": 18
+  },
+  "images_present": 0
+ },
+ "pool": {
+  "images": 511,
+  "patients": 163,
+  "mass_images": 154,
+  "normal_images": 155,
+  "excluded_images": 202,
+  "mass_images_cc": 77,
+  "normal_images_cc": 77,
+  "mass_imln_images": 13,
+  "mass_images_with_other_findings": 72,
+  "mass_images_with_seg": 153,
+  "vendor_inferred": {
+   "GE": 479,
+   "Hologic": 32
+  },
+  "patient_strata": {
+   "mass": 78,
+   "other": 67,
+   "normal": 18
+  },
+  "images_present": 0
+ },
+ "lesion_regions_on_dm": 1797,
+ "region_shapes": {
+  "polygon": 1135,
+  "ellipse": 378,
+  "circle": 274,
+  "polyline": 6,
+  "point": 4
+ }
+}
