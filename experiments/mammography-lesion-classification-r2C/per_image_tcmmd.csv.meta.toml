@@ -1,0 +1,4 @@
+purpose     = "T-CMMD per image: top-N mean and max of the Phase C maps"
+expectation = "scored only"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_real_eval.py"

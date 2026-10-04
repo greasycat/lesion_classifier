@@ -1,0 +1,4 @@
+purpose     = "Phase C real-data results under the frozen Phase-0 protocol (A2 maps vs A1 L5 and blob)"
+expectation = "A1 L5 reproduces Phase 0 exactly; nothing fitted on real data"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_real_eval.py"

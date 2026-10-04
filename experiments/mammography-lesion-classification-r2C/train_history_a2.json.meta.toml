@@ -1,0 +1,4 @@
+purpose     = "A2 per-epoch selection NLL/accuracy on the train_val crops (C2 epoch curve) and the chosen epoch"
+expectation = "selection NLL far below 0.693; best epoch reported (round 1: epoch 2 on cal_p50 crops)"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_train.py"

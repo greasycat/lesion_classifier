@@ -1,0 +1,4 @@
+purpose     = "M-SYNTH per image x calibrator level x map: W/Bx pixel counts, NLL/Brier sums, p sums, top-N mean (Phase C maps)"
+expectation = "views are subsets of these rows (see results_msynth.json VIEWS)"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_msynth_eval.py"

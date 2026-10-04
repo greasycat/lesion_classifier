@@ -1,0 +1,4 @@
+purpose     = "per-image breast/lesion/window counts (r1A index_masks.csv rows + r9 train/cal rows computed with scripts/patch_msynth/index_masks.py one())"
+expectation = "lesion_outside_breast = 0 for every r9 row"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_splits.py"

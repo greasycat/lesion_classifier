@@ -1,0 +1,30 @@
+slug        = "mammography-lesion-classification-r2C"
+title       = "Round 2, Phase C: A2 = A1 recipe + round-1 carry-over fixes (r9 in train/cal, train_val selection, multi-scale inference)"
+status      = "active"
+started_at  = 2026-10-04
+planned_at  = 2026-10-03
+plan        = "research/mammography-lesion-classification/round-2/plan.md"
+protocol    = "experiments/mammography-lesion-classification-r2-phase0/protocol.toml (real data, frozen v1); round-1 M-SYNTH protocol (scripts/patch_msynth/calib_eval.py) in silico"
+hypothesis  = "C1: the 9 mm under-coverage of A1 comes from the trained size range (5/7 mm), not contrast; adding r9 to train/cal (C1b) or multi-scale inference (C1a) raises the unseen-r9 median area ratio from 0.45 into [0.7, 1.4] and cuts its Bx NLL by >= 30% without worsening r5/r7 Bx NLL by > 10%. C2: selecting on train_val (not cal) changes nothing essential (early best epoch)."
+baseline    = "A1 L5 (round-1 centre net + isotonic), frozen"
+
+[metric]
+guard        = "M-SYNTH test_p10: W NLL <= 1.10 x A1 L5 and PxAP >= A1 L5 - 0.02 (point estimates; paired phantom bootstrap CIs reported)"
+insilico     = ["test_p10 / test_p50 W NLL, Bx NLL, PxAP, area ratio", "U1 r9 and U2 ld1.1 low dose (p10, p50, all)", "paired phantom bootstrap 2,000, seed 0"]
+real         = ["T-CBIS CC PxAP (co-primary)", "T-CDD CC presence AUROC (co-primary; blocked, no images)", "FROC CPM, Bx NLL, strata, MLO/all", "T-CMMD mass vs calcification preference"]
+
+[config]
+train_val       = "40 train phantoms, arm B's split_train_val (5%, seed 0); manifests/msynth/a2_train_val.csv"
+train           = "manifests/msynth/a2_train.csv: train + r9_train, sha1-deduplicated, minus train_val phantoms (6,598 images)"
+calibration     = "manifests/msynth/a2_cal*.csv: cal + r9_cal, views rebuilt with prevalence_view seed 0"
+selection       = "NLL on 4,096 fixed balanced train_val crops (seed 12345)"
+recipe          = "round-1 centre net, unchanged (GMIC local-net init, 1:1 class-conditionally uniform, AdamW, head-only epoch 0 then 3e-5 cosine, 15 epochs, batch 64, fp16 AMP)"
+multi_scale     = "scales {1, 0.75, 0.5}; per-pixel max of analytic-shifted L4 probabilities; isotonic refit on cal"
+f_pix           = 0.01554
+c1a_rule        = "C1a enters A2 iff train_val A2MS Bx NLL < A2 Bx NLL and W NLL <= 1.05 x"
+
+[links]
+code    = "scripts/r2c/"
+readme  = "experiments/mammography-lesion-classification-r2C/README.md"
+results = ["experiments/mammography-lesion-classification-r2C/results_msynth.json", "experiments/mammography-lesion-classification-r2C/results_real.json"]
+logs    = "logs/mammography-lesion-classification-r2C_*.log"

@@ -1,0 +1,4 @@
+purpose     = "A2 calibration pool (C1b): cal.csv + r9_cal.csv deduplicated on pixel_sha1 (the 'full' view)"
+expectation = "cal phantoms only; used only to fit calibrators, never for selection"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_splits.py"

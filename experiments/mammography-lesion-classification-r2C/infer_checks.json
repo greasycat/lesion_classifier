@@ -1,0 +1,48 @@
+{
+ "a2_checkpoint_best": {
+  "nll": 0.08771871775388718,
+  "acc": 0.962158203125,
+  "mean_logit_pos": 6.540735244750977,
+  "mean_logit_neg": -8.694253921508789,
+  "epoch": 4,
+  "minutes": 10.09607085386912
+ },
+ "scales": {
+  "s100": 1.0,
+  "s075": 0.75,
+  "s050": 0.5
+ },
+ "msynth": {
+  "n_images": 4110,
+  "manifests": [
+   "cal.csv",
+   "r9_cal.csv",
+   "test.csv",
+   "unseen_r9.csv",
+   "unseen_ld11_lowdose.csv",
+   "a2_train_val.csv"
+  ],
+  "a1_scale1_vs_round1": {
+   "r1A_main": {
+    "n": 2700,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   },
+   "r1A_unseen": {
+    "n": 960,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0
+   }
+  }
+ },
+ "tcbis": {
+  "n": 361,
+  "breast_mask_mismatch_vs_phase0": 0,
+  "A1_s100_max_abs_diff_vs_phase0": 0.0
+ },
+ "tcmmd": {
+  "n": 1414,
+  "breast_mask_mismatch_vs_phase0": 0,
+  "A1_s100_max_abs_diff_vs_phase0": 0.0
+ }
+}

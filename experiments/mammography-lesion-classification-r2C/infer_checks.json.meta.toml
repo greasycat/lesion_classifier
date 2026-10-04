@@ -1,0 +1,4 @@
+purpose     = "Phase C inference reproduction checks: A1 at scale 1 vs saved round-1 / Phase-0 logits, real breast masks vs Phase-0 masks, chosen A2 checkpoint"
+expectation = "max abs logit difference < 1e-2 and 0 mask mismatches, else the script stopped"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_infer.py"

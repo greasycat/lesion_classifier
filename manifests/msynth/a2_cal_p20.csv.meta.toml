@@ -1,0 +1,4 @@
+purpose     = "A2 calibration view at declared prevalence 0.2 (msynth_splits.prevalence_view on a2_cal, seed 0)"
+expectation = "keeps every lesion-absent cal image and samples lesion-present ones (r5/r7/r9) at the declared prevalence"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_splits.py"

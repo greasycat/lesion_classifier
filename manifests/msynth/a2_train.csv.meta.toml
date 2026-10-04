@@ -1,0 +1,4 @@
+purpose     = "A2 training images: train.csv + r9_train.csv (C1b), deduplicated on pixel_sha1, minus the 40 train_val phantoms"
+expectation = "no train_val/cal/test phantom; the lesion-absent r9 twins are dropped by the dedupe"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_splits.py"

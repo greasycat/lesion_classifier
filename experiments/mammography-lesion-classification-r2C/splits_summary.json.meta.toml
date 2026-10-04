@@ -1,0 +1,4 @@
+purpose     = "counts of the A2 train / train_val / calibration manifests and views"
+expectation = "train_val = arm B's 40 phantoms; r9 duplicates dropped"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_splits.py"

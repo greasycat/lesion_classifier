@@ -1,0 +1,122 @@
+a2: train 6598 images (4598 lesion; r9 598), selection train_val 330 images / 40 phantoms
+ep 0 step 150/1050 loss 0.4956 lr 1.00e-04 0.3 min
+ep 0 step 300/1050 loss 0.3841 lr 1.00e-04 0.6 min
+ep 0 step 450/1050 loss 0.3535 lr 1.00e-04 0.9 min
+ep 0 step 600/1050 loss 0.3245 lr 1.00e-04 1.2 min
+ep 0 step 750/1050 loss 0.3146 lr 1.00e-04 1.5 min
+ep 0 step 900/1050 loss 0.2909 lr 1.00e-04 1.7 min
+ep 0 step 1050/1050 loss 0.3035 lr 1.00e-04 2.0 min
+selection (train_val crops) {'nll': 0.2374107986688614, 'acc': 0.904052734375, 'mean_logit_pos': 5.758148193359375, 'mean_logit_neg': -1.741180181503296, 'epoch': 0, 'minutes': 2.0189490636189777}
+ep 1 step 150/1050 loss 0.1675 lr 3.00e-05 2.4 min
+ep 1 step 300/1050 loss 0.1111 lr 3.00e-05 2.7 min
+ep 1 step 450/1050 loss 0.1203 lr 2.99e-05 3.0 min
+ep 1 step 600/1050 loss 0.1021 lr 2.99e-05 3.3 min
+ep 1 step 750/1050 loss 0.0951 lr 2.98e-05 3.6 min
+ep 1 step 900/1050 loss 0.0906 lr 2.97e-05 3.8 min
+ep 1 step 1050/1050 loss 0.0823 lr 2.96e-05 4.1 min
+selection (train_val crops) {'nll': 0.09266314655542374, 'acc': 0.963623046875, 'mean_logit_pos': 6.510207653045654, 'mean_logit_neg': -6.611553192138672, 'epoch': 1, 'minutes': 4.065356334050496}
+ep 2 step 150/1050 loss 0.0835 lr 2.95e-05 4.4 min
+ep 2 step 300/1050 loss 0.0800 lr 2.94e-05 4.7 min
+ep 2 step 450/1050 loss 0.0851 lr 2.92e-05 5.0 min
+ep 2 step 600/1050 loss 0.0729 lr 2.91e-05 5.3 min
+ep 2 step 750/1050 loss 0.0782 lr 2.89e-05 5.6 min
+ep 2 step 900/1050 loss 0.0714 lr 2.87e-05 5.8 min
+ep 2 step 1050/1050 loss 0.0702 lr 2.85e-05 6.1 min
+selection (train_val crops) {'nll': 0.0960133820772171, 'acc': 0.95654296875, 'mean_logit_pos': 7.077790260314941, 'mean_logit_neg': -7.998319625854492, 'epoch': 2, 'minutes': 6.079442516962687}
+ep 3 step 150/1050 loss 0.0643 lr 2.83e-05 6.4 min
+ep 3 step 300/1050 loss 0.0801 lr 2.81e-05 6.7 min
+ep 3 step 450/1050 loss 0.0702 lr 2.78e-05 7.0 min
+ep 3 step 600/1050 loss 0.0630 lr 2.76e-05 7.3 min
+ep 3 step 750/1050 loss 0.0680 lr 2.73e-05 7.6 min
+ep 3 step 900/1050 loss 0.0622 lr 2.70e-05 7.8 min
+ep 3 step 1050/1050 loss 0.0639 lr 2.67e-05 8.1 min
+selection (train_val crops) {'nll': 0.12427268922328949, 'acc': 0.9443359375, 'mean_logit_pos': 7.244285583496094, 'mean_logit_neg': -8.385261535644531, 'epoch': 3, 'minutes': 8.08532693386078}
+ep 4 step 150/1050 loss 0.0598 lr 2.64e-05 8.4 min
+ep 4 step 300/1050 loss 0.0626 lr 2.61e-05 8.7 min
+ep 4 step 450/1050 loss 0.0574 lr 2.58e-05 9.0 min
+ep 4 step 600/1050 loss 0.0536 lr 2.54e-05 9.3 min
+ep 4 step 750/1050 loss 0.0535 lr 2.51e-05 9.6 min
+ep 4 step 900/1050 loss 0.0587 lr 2.47e-05 9.9 min
+ep 4 step 1050/1050 loss 0.0444 lr 2.44e-05 10.1 min
+selection (train_val crops) {'nll': 0.08771871775388718, 'acc': 0.962158203125, 'mean_logit_pos': 6.540735244750977, 'mean_logit_neg': -8.694253921508789, 'epoch': 4, 'minutes': 10.09607085386912}
+ep 5 step 150/1050 loss 0.0461 lr 2.40e-05 10.4 min
+ep 5 step 300/1050 loss 0.0512 lr 2.36e-05 10.7 min
+ep 5 step 450/1050 loss 0.0556 lr 2.32e-05 11.0 min
+ep 5 step 600/1050 loss 0.0508 lr 2.28e-05 11.3 min
+ep 5 step 750/1050 loss 0.0426 lr 2.24e-05 11.6 min
+ep 5 step 900/1050 loss 0.0453 lr 2.19e-05 11.9 min
+ep 5 step 1050/1050 loss 0.0444 lr 2.15e-05 12.1 min
+selection (train_val crops) {'nll': 0.1368897408246994, 'acc': 0.94287109375, 'mean_logit_pos': 5.830813407897949, 'mean_logit_neg': -9.226032257080078, 'epoch': 5, 'minutes': 12.109967954953511}
+ep 6 step 150/1050 loss 0.0480 lr 2.11e-05 12.4 min
+ep 6 step 300/1050 loss 0.0447 lr 2.06e-05 12.7 min
+ep 6 step 450/1050 loss 0.0517 lr 2.02e-05 13.0 min
+ep 6 step 600/1050 loss 0.0488 lr 1.97e-05 13.3 min
+ep 6 step 750/1050 loss 0.0413 lr 1.93e-05 13.6 min
+ep 6 step 900/1050 loss 0.0382 lr 1.88e-05 13.9 min
+ep 6 step 1050/1050 loss 0.0436 lr 1.83e-05 14.1 min
+selection (train_val crops) {'nll': 0.1163390725851059, 'acc': 0.951416015625, 'mean_logit_pos': 6.68796968460083, 'mean_logit_neg': -9.395143508911133, 'epoch': 6, 'minutes': 14.106755355993906}
+ep 7 step 150/1050 loss 0.0383 lr 1.79e-05 14.4 min
+ep 7 step 300/1050 loss 0.0431 lr 1.74e-05 14.8 min
+ep 7 step 450/1050 loss 0.0402 lr 1.69e-05 15.0 min
+ep 7 step 600/1050 loss 0.0413 lr 1.64e-05 15.3 min
+ep 7 step 750/1050 loss 0.0404 lr 1.60e-05 15.6 min
+ep 7 step 900/1050 loss 0.0334 lr 1.55e-05 15.9 min
+ep 7 step 1050/1050 loss 0.0340 lr 1.50e-05 16.1 min
+selection (train_val crops) {'nll': 0.19774246215820312, 'acc': 0.931396484375, 'mean_logit_pos': 6.655987739562988, 'mean_logit_neg': -9.702263832092285, 'epoch': 7, 'minutes': 16.114880021413168}
+ep 8 step 150/1050 loss 0.0379 lr 1.45e-05 16.4 min
+ep 8 step 300/1050 loss 0.0361 lr 1.40e-05 16.7 min
+ep 8 step 450/1050 loss 0.0428 lr 1.36e-05 17.0 min
+ep 8 step 600/1050 loss 0.0375 lr 1.31e-05 17.3 min
+ep 8 step 750/1050 loss 0.0393 lr 1.26e-05 17.6 min
+ep 8 step 900/1050 loss 0.0394 lr 1.21e-05 17.9 min
+ep 8 step 1050/1050 loss 0.0399 lr 1.17e-05 18.1 min
+selection (train_val crops) {'nll': 0.1560751497745514, 'acc': 0.9365234375, 'mean_logit_pos': 6.350666046142578, 'mean_logit_neg': -9.259238243103027, 'epoch': 8, 'minutes': 18.11957688331604}
+ep 9 step 150/1050 loss 0.0305 lr 1.12e-05 18.5 min
+ep 9 step 300/1050 loss 0.0424 lr 1.07e-05 18.8 min
+ep 9 step 450/1050 loss 0.0362 lr 1.03e-05 19.1 min
+ep 9 step 600/1050 loss 0.0392 lr 9.82e-06 19.3 min
+ep 9 step 750/1050 loss 0.0347 lr 9.37e-06 19.6 min
+ep 9 step 900/1050 loss 0.0359 lr 8.93e-06 19.9 min
+ep 9 step 1050/1050 loss 0.0331 lr 8.49e-06 20.1 min
+selection (train_val crops) {'nll': 0.16453690826892853, 'acc': 0.940185546875, 'mean_logit_pos': 6.841256141662598, 'mean_logit_neg': -9.989665031433105, 'epoch': 9, 'minutes': 20.117583390076955}
+ep 10 step 150/1050 loss 0.0300 lr 8.06e-06 20.4 min
+ep 10 step 300/1050 loss 0.0368 lr 7.64e-06 20.7 min
+ep 10 step 450/1050 loss 0.0318 lr 7.23e-06 21.0 min
+ep 10 step 600/1050 loss 0.0241 lr 6.82e-06 21.3 min
+ep 10 step 750/1050 loss 0.0338 lr 6.42e-06 21.6 min
+ep 10 step 900/1050 loss 0.0363 lr 6.03e-06 21.9 min
+ep 10 step 1050/1050 loss 0.0319 lr 5.65e-06 22.1 min
+selection (train_val crops) {'nll': 0.23027250170707703, 'acc': 0.932861328125, 'mean_logit_pos': 6.496481418609619, 'mean_logit_neg': -10.247804641723633, 'epoch': 10, 'minutes': 22.12612260977427}
+ep 11 step 150/1050 loss 0.0324 lr 5.28e-06 22.5 min
+ep 11 step 300/1050 loss 0.0304 lr 4.92e-06 22.8 min
+ep 11 step 450/1050 loss 0.0309 lr 4.57e-06 23.1 min
+ep 11 step 600/1050 loss 0.0299 lr 4.23e-06 23.3 min
+ep 11 step 750/1050 loss 0.0340 lr 3.90e-06 23.6 min
+ep 11 step 900/1050 loss 0.0272 lr 3.58e-06 23.9 min
+ep 11 step 1050/1050 loss 0.0289 lr 3.27e-06 24.1 min
+selection (train_val crops) {'nll': 0.20211505889892578, 'acc': 0.935302734375, 'mean_logit_pos': 6.774081230163574, 'mean_logit_neg': -10.048215866088867, 'epoch': 11, 'minutes': 24.13725338379542}
+ep 12 step 150/1050 loss 0.0335 lr 2.98e-06 24.5 min
+ep 12 step 300/1050 loss 0.0291 lr 2.70e-06 24.8 min
+ep 12 step 450/1050 loss 0.0307 lr 2.43e-06 25.0 min
+ep 12 step 600/1050 loss 0.0280 lr 2.17e-06 25.3 min
+ep 12 step 750/1050 loss 0.0249 lr 1.93e-06 25.7 min
+ep 12 step 900/1050 loss 0.0362 lr 1.70e-06 25.9 min
+ep 12 step 1050/1050 loss 0.0374 lr 1.49e-06 26.1 min
+selection (train_val crops) {'nll': 0.19374673068523407, 'acc': 0.934814453125, 'mean_logit_pos': 6.544488430023193, 'mean_logit_neg': -9.67741584777832, 'epoch': 12, 'minutes': 26.150030795733134}
+ep 13 step 150/1050 loss 0.0334 lr 1.29e-06 26.5 min
+ep 13 step 300/1050 loss 0.0277 lr 1.10e-06 26.8 min
+ep 13 step 450/1050 loss 0.0277 lr 9.24e-07 27.1 min
+ep 13 step 600/1050 loss 0.0275 lr 7.65e-07 27.3 min
+ep 13 step 750/1050 loss 0.0296 lr 6.21e-07 27.6 min
+ep 13 step 900/1050 loss 0.0298 lr 4.91e-07 27.9 min
+ep 13 step 1050/1050 loss 0.0328 lr 3.77e-07 28.1 min
+selection (train_val crops) {'nll': 0.17300114035606384, 'acc': 0.939208984375, 'mean_logit_pos': 7.064573764801025, 'mean_logit_neg': -10.226027488708496, 'epoch': 13, 'minutes': 28.159712080160777}
+ep 14 step 150/1050 loss 0.0263 lr 2.77e-07 28.5 min
+ep 14 step 300/1050 loss 0.0300 lr 1.93e-07 28.8 min
+ep 14 step 450/1050 loss 0.0279 lr 1.24e-07 29.1 min
+ep 14 step 600/1050 loss 0.0306 lr 6.96e-08 29.4 min
+ep 14 step 750/1050 loss 0.0254 lr 3.10e-08 29.7 min
+ep 14 step 900/1050 loss 0.0281 lr 7.81e-09 29.9 min
+ep 14 step 1050/1050 loss 0.0296 lr 3.43e-13 30.2 min
+selection (train_val crops) {'nll': 0.17781008780002594, 'acc': 0.939453125, 'mean_logit_pos': 6.704930782318115, 'mean_logit_neg': -10.002544403076172, 'epoch': 14, 'minutes': 30.161200948556264}
+done; best {'nll': 0.08771871775388718, 'acc': 0.962158203125, 'mean_logit_pos': 6.540735244750977, 'mean_logit_neg': -8.694253921508789, 'epoch': 4, 'minutes': 10.09607085386912}

@@ -1,0 +1,4 @@
+purpose     = "A2 checkpoint-selection slice (C2): every r5/r7/r9 image of the 40 train phantoms of arm B's 5% hold-out rule (split_train_val seed 0)"
+expectation = "phantom set identical to r1B train_val_split_main.csv; never trained on"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_splits.py"

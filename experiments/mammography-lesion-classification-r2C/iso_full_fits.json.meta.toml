@@ -1,0 +1,4 @@
+purpose     = "full-view (whole cal pool) isotonic fits of the L4 / multi-scale L4 maps per net, used by the real-data L5 maps with the analytic shift from p_full to the real prevalence"
+expectation = "fit on M-SYNTH cal only"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_msynth_eval.py"

@@ -1,0 +1,96 @@
+{
+ "train_val_phantoms": [
+  "dense_174",
+  "dense_182",
+  "dense_234",
+  "dense_241",
+  "dense_265",
+  "dense_268",
+  "dense_273",
+  "dense_43",
+  "dense_50",
+  "dense_73",
+  "fatty_107",
+  "fatty_145",
+  "fatty_172",
+  "fatty_252",
+  "fatty_288",
+  "fatty_289",
+  "fatty_299",
+  "fatty_51",
+  "fatty_52",
+  "fatty_76",
+  "hetero_130",
+  "hetero_161",
+  "hetero_178",
+  "hetero_208",
+  "hetero_210",
+  "hetero_222",
+  "hetero_231",
+  "hetero_265",
+  "hetero_269",
+  "hetero_27",
+  "scattered_13",
+  "scattered_200",
+  "scattered_203",
+  "scattered_261",
+  "scattered_282",
+  "scattered_299",
+  "scattered_42",
+  "scattered_67",
+  "scattered_88",
+  "scattered_90"
+ ],
+ "train_val_equals_armB": true,
+ "a2_train": {
+  "images": 6598,
+  "lesion_present": 4598,
+  "phantoms": 800,
+  "by_radius_lesion_images": {
+   "5.0": 2800,
+   "7.0": 1200,
+   "9.0": 598
+  }
+ },
+ "a2_train_val": {
+  "images": 330,
+  "lesion_present": 230,
+  "phantoms": 40,
+  "by_radius_lesion_images": {
+   "5.0": 140,
+   "7.0": 60,
+   "9.0": 30
+  }
+ },
+ "a2_cal": {
+  "images": 990,
+  "lesion_present": 690,
+  "prevalence": 0.696969696969697
+ },
+ "r9_duplicates_dropped": {
+  "train": 210,
+  "cal": 30
+ },
+ "views": {
+  "p05": {
+   "images": 316,
+   "lesion_present": 16,
+   "r9_lesion_present": 1
+  },
+  "p10": {
+   "images": 333,
+   "lesion_present": 33,
+   "r9_lesion_present": 4
+  },
+  "p20": {
+   "images": 375,
+   "lesion_present": 75,
+   "r9_lesion_present": 12
+  },
+  "p50": {
+   "images": 600,
+   "lesion_present": 300,
+   "r9_lesion_present": 35
+  }
+ }
+}

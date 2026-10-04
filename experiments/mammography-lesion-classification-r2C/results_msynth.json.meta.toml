@@ -1,0 +1,4 @@
+purpose     = "Phase C in-silico results: every map x view (round-1 protocol), paired phantom bootstrap vs A1, C1a inclusion rule (train_val), in-silico guard (test_p10), C1 predictions, A1 reproduction check"
+expectation = "A1 reproduces round 1 within 1-2%; guard and predictions as pre-registered in README"
+created     = 2026-10-04
+produced_by = "scripts/r2c/c_msynth_eval.py"

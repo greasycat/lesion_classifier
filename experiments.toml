@@ -31,3 +31,14 @@ code     = "scripts/r2/"
 results  = ["experiments/mammography-lesion-classification-r2-phase0/results.json"]
 readme   = "experiments/mammography-lesion-classification-r2-phase0/README.md"
 created  = 2026-10-04
+
+[[experiment]]
+slug     = "mammography-lesion-classification-r2C"
+status   = "active"
+path     = "experiments/mammography-lesion-classification-r2C"
+design   = "research/mammography-lesion-classification/round-2/plan.md"
+summary  = "Round 2 Phase C: A2 = A1 recipe + r9 in train/cal (C1b) + train_val selection (C2, best epoch 4); C1a multi-scale excluded by the pre-registered train_val rule. A2_L5 FAILS the in-silico guard on test_p10 PxAP (0.645 vs A1 0.684, diff -0.039 [-0.076, -0.009]; W NLL ratio 1.047 passes). C1 holds for A2_L5 (U1 r9 area ratio 0.45 -> 0.82, Bx NLL -59%). Real T-CBIS CC PxAP A2_L5 0.270 vs A1 0.265 (p=0.66), Bx NLL 0.891 vs 1.014; A2MS_L5 0.370 (passes guard, not selected). Base for Phases 1-4 needs a user decision."
+code     = "scripts/r2c/"
+results  = ["experiments/mammography-lesion-classification-r2C/results_msynth.json", "experiments/mammography-lesion-classification-r2C/results_real.json"]
+readme   = "experiments/mammography-lesion-classification-r2C/README.md"
+created  = 2026-10-04

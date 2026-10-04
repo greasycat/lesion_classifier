@@ -1,0 +1,4 @@
+purpose     = "stdout/stderr of the Phase C step infer"
+expectation = "ends without a traceback; reproduction checks printed"
+created     = 2026-10-04
+produced_by = "scripts/r2c/ (nohup redirect)"

@@ -1,0 +1,89 @@
+  tcbis 50/361 4s
+  tcbis 100/361 7s
+  tcbis 150/361 10s
+  tcbis 200/361 14s
+  tcbis 250/361 17s
+  tcbis 300/361 21s
+  tcbis 350/361 24s
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+reproduction {'pxap': {'phase_c': 0.2651560739992662, 'phase0': 0.2651560739992662, 'abs_diff': 0.0}, 'cpm': {'phase_c': 0.491764705882353, 'phase0': 0.491764705882353, 'abs_diff': 0.0}, 'Bx_nll': {'phase_c': 1.0137935049040163, 'phase0': 1.0137935049040163, 'abs_diff': 0.0}, 'top1_hit': {'phase_c': 0.4294478527607362, 'phase0': 0.4294478527607362, 'abs_diff': 0.0}}
+  tcmmd 200/1414 2s
+  tcmmd 400/1414 3s
+  tcmmd 600/1414 5s
+  tcmmd 800/1414 6s
+  tcmmd 1000/1414 8s
+  tcmmd 1200/1414 9s
+  tcmmd 1400/1414 11s
+{
+ "A1_L5": {
+  "pxap": 0.2651560739992662,
+  "ci": [
+   0.2062806923974601,
+   0.33141812495502615
+  ],
+  "cpm": 0.491764705882353
+ },
+ "A2_L5": {
+  "pxap": 0.2704419432366129,
+  "ci": [
+   0.20993988849428824,
+   0.34064270351195375
+  ],
+  "cpm": 0.48
+ },
+ "A2_L4": {
+  "pxap": 0.2688049908124834,
+  "ci": [
+   0.20903158436542155,
+   0.33909105351425395
+  ],
+  "cpm": 0.4764705882352941
+ },
+ "A2MS_L5": {
+  "pxap": 0.3698744294627315,
+  "ci": [
+   0.2930594956288709,
+   0.45042250636858383
+  ],
+  "cpm": 0.5329411764705883
+ },
+ "A1MS_L5": {
+  "pxap": 0.35977994477177866,
+  "ci": [
+   0.282968687697863,
+   0.4411547002289828
+  ],
+  "cpm": 0.5141176470588235
+ },
+ "blob": {
+  "pxap": 0.08807212179544396,
+  "ci": [
+   0.062103925437406705,
+   0.11978334265894808
+  ],
+  "cpm": 0.13294117647058823
+ }
+}
