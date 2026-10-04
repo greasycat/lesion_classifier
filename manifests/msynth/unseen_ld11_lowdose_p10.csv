@@ -1,0 +1,268 @@
+image,mask,phantom_id,case,breast_density,lesion_present,lesion_density,lesion_radius_mm,dose_pct,lesion_rc,pixel_sha1,dup_group_size,split
+images/ld1.1/dose20/r5mm/dense/002/image.png,,dense_2,2,dense,0,1.1,5.0,20,,c6868eb183156859bad3259ed52ee007e6db60fb,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/008/image.png,,dense_8,8,dense,0,1.1,5.0,20,,bc938a68f13dba98e040f362d74d2fa3caa41acf,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/024/image.png,,dense_24,24,dense,0,1.1,5.0,20,,9a15f2fbccbb682e2507aa9e4214757dcf7f67ba,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/044/image.png,,dense_44,44,dense,0,1.1,5.0,20,,795bb930ab59a5bc4d416f21461484a43c76382b,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/048/image.png,,dense_48,48,dense,0,1.1,5.0,20,,05e6abfb599fd89871fa389a97b5235ccbb8e543,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/052/image.png,,dense_52,52,dense,0,1.1,5.0,20,,73999398cd1dc7ea6807c2094ed52cdf23f59e96,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/060/image.png,,dense_60,60,dense,0,1.1,5.0,20,,45c8f15583245a16876ac5c5483c4c76a174918c,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/062/image.png,,dense_62,62,dense,0,1.1,5.0,20,,58ee2f609f23dd6a597caf2eca05d6407098b32f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/076/image.png,,dense_76,76,dense,0,1.1,5.0,20,,d0d2e872a0a15ffdbab9945e6e4d930b39ad1928,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/118/image.png,,dense_118,118,dense,0,1.1,5.0,20,,a50edf9c20296d30a72ac7b8ea14dc9441134a6e,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/120/image.png,,dense_120,120,dense,0,1.1,5.0,20,,664fecfd96ca59ecc7041aedc08281ff584e61b7,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/131/image.png,masks_binary/dense/r5mm/131.png,dense_131,131,dense,1,1.1,5.0,20,"[138, 1540]",9a216fb9e3202b03d6a7f15445482448c4d2977c,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/132/image.png,,dense_132,132,dense,0,1.1,5.0,20,,ff8b3582b67e6852ff6f44a6fc8fbc7aff1aa716,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/142/image.png,,dense_142,142,dense,0,1.1,5.0,20,,ca1647844b8d29e874ea48ab247d9f25d0bde584,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/144/image.png,,dense_144,144,dense,0,1.1,5.0,20,,7724741e3f9638442b310841800e8d712354c839,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/162/image.png,,dense_162,162,dense,0,1.1,5.0,20,,434e710b667a10754cc9e6e9186ca5b45e0c7deb,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/166/image.png,,dense_166,166,dense,0,1.1,5.0,20,,18a7750718e8a51ad7201f93834847f18c55e575,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/172/image.png,,dense_172,172,dense,0,1.1,5.0,20,,c5a39d657d29b490799657ba2bbf542df5bf5b56,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/180/image.png,,dense_180,180,dense,0,1.1,5.0,20,,c45bebc21acbfb83eb06a0887dd32e13b0724c6f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/185/image.png,masks_binary/dense/r5mm/185.png,dense_185,185,dense,1,1.1,5.0,20,"[146, 1701]",38f901635ccba66b8931d61981477dcc1501e661,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/214/image.png,,dense_214,214,dense,0,1.1,5.0,20,,583ac89f7861a1c9f433883fae972e60591cdee2,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/218/image.png,,dense_218,218,dense,0,1.1,5.0,20,,b3f44dbc75b2dc26ae058ae5385bedb6bdfa3ae7,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/226/image.png,,dense_226,226,dense,0,1.1,5.0,20,,7e25a4a7c1fcf3a94791f1d3e2ee5ec9c0d60bed,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/228/image.png,,dense_228,228,dense,0,1.1,5.0,20,,89063e2d99ca1686527b7e6c556f410fa0640677,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/238/image.png,,dense_238,238,dense,0,1.1,5.0,20,,8987d87ac72e3faf2dc2704e213725a863237937,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/240/image.png,,dense_240,240,dense,0,1.1,5.0,20,,9c5c0be4d463ad7cf349a5b006a3e82b68e00005,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/244/image.png,,dense_244,244,dense,0,1.1,5.0,20,,a56e34a410e9b82e1f207f2667caf1d40bdffc11,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/250/image.png,,dense_250,250,dense,0,1.1,5.0,20,,6789a3c9eb3aa066614a97c03909cff8f1ae9ce6,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/262/image.png,,dense_262,262,dense,0,1.1,5.0,20,,ea3d78b5b8eeb5c66f4a86405010dd47d4f8a48b,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/276/image.png,,dense_276,276,dense,0,1.1,5.0,20,,2ba92c46ee71bf725476be5267d2ec3e8244f782,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/284/image.png,,dense_284,284,dense,0,1.1,5.0,20,,69e6ddb63b19784eddfaf89f8e1e89439df82cca,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/dense/292/image.png,,dense_292,292,dense,0,1.1,5.0,20,,60b1078a5d1afbb395ce6d755ee0706a1ab4b517,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/008/image.png,,fatty_8,8,fatty,0,1.1,5.0,20,,169a4f7ee2438ccc4c317b5740add1c20c8be0c8,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/026/image.png,,fatty_26,26,fatty,0,1.1,5.0,20,,a567e7ea5e6b7c614ec87b4318fef1936adda0ed,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/036/image.png,,fatty_36,36,fatty,0,1.1,5.0,20,,feb858d237ca60c9f40d4d533992c3b6e7f095ea,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/046/image.png,,fatty_46,46,fatty,0,1.1,5.0,20,,bfb2fa9e0fc38bee4461dfcfa7c02b629348f7a3,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/050/image.png,,fatty_50,50,fatty,0,1.1,5.0,20,,b2738c1452793917052db3c75c21ba97c1cdaf51,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/066/image.png,,fatty_66,66,fatty,0,1.1,5.0,20,,f00df1f5ce81b2303df0c1eabfe8dfecd4d4b327,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/068/image.png,,fatty_68,68,fatty,0,1.1,5.0,20,,8ef456bc9ed9fee106f9169ecf905e63d8454a2e,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/077/image.png,masks_binary/fatty/r5mm/077.png,fatty_77,77,fatty,1,1.1,5.0,20,"[979, 1424]",5cde3f6d518d4aff66addd2c20163ab6730c11e6,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/084/image.png,,fatty_84,84,fatty,0,1.1,5.0,20,,88735fb39203e8fa7571288a586e7e9066e2c709,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/106/image.png,,fatty_106,106,fatty,0,1.1,5.0,20,,15ff54c1d018ab6a3a6777aa6a57491e520e0a27,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/108/image.png,,fatty_108,108,fatty,0,1.1,5.0,20,,876bd2b44d9cdd4a43822eda69acd26db5aff1db,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/118/image.png,,fatty_118,118,fatty,0,1.1,5.0,20,,d16f65f63554382355b087ec187abf640f0e6bd0,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/136/image.png,,fatty_136,136,fatty,0,1.1,5.0,20,,ae76cb70809f532b943ad358e81735116652dd1b,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/144/image.png,,fatty_144,144,fatty,0,1.1,5.0,20,,c51d3bce0da2f8d6f078fd32017a5d41d9de80ee,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/152/image.png,,fatty_152,152,fatty,0,1.1,5.0,20,,15527866207e90184df1d1ae3f0ce8f6b1a195d2,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/160/image.png,,fatty_160,160,fatty,0,1.1,5.0,20,,77f35f3f5d06b8e23baf20983341273eb70af392,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/170/image.png,,fatty_170,170,fatty,0,1.1,5.0,20,,fc4fb931e480412613ffd1eae815212067d0a96f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/194/image.png,,fatty_194,194,fatty,0,1.1,5.0,20,,6a4078422cc0239396448e9b2248acd0690f9b67,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/212/image.png,,fatty_212,212,fatty,0,1.1,5.0,20,,a3603d087d3994961ec27d68e241edc7ea0c1495,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/216/image.png,,fatty_216,216,fatty,0,1.1,5.0,20,,811e6ab41a8dfec0de638ad00f5e9222869bd7e8,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/218/image.png,,fatty_218,218,fatty,0,1.1,5.0,20,,6c2137e06dcad7f8083ce3f4eec27b5d48e6cfb5,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/224/image.png,,fatty_224,224,fatty,0,1.1,5.0,20,,1e2eaa5a70beac6cc30f6dd32be1460c870fb84a,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/226/image.png,,fatty_226,226,fatty,0,1.1,5.0,20,,3fd9e0e6348fd0f548c1819b6c829300532ce7a9,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/238/image.png,,fatty_238,238,fatty,0,1.1,5.0,20,,cde8836c691e03bf533ab049ce0aa445f6d5967d,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/242/image.png,,fatty_242,242,fatty,0,1.1,5.0,20,,4e54efb24935353a854bffc09dc2787481387a53,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/248/image.png,,fatty_248,248,fatty,0,1.1,5.0,20,,4c514ece65dc0b54ef3233e836c730eb04072c7d,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/258/image.png,,fatty_258,258,fatty,0,1.1,5.0,20,,eca966b6dd317855de9801f355a4174d039b5232,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/266/image.png,,fatty_266,266,fatty,0,1.1,5.0,20,,7298df3bc0d76bfdd8c62e6f46f5a7578e88570d,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/270/image.png,,fatty_270,270,fatty,0,1.1,5.0,20,,b0290dd4e70771e5e092b9c0047103885c42c29c,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/280/image.png,,fatty_280,280,fatty,0,1.1,5.0,20,,915d5bdc2be90b1fb366de993eeab20c0f25599a,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/fatty/294/image.png,,fatty_294,294,fatty,0,1.1,5.0,20,,0700afdd4ecf22a3238ca55423b97a9643307c10,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/002/image.png,,hetero_2,2,hetero,0,1.1,5.0,20,,03ecd36483093e8ec8c7707c3d2e65650cf3a0c2,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/006/image.png,,hetero_6,6,hetero,0,1.1,5.0,20,,0474dfd7205685aee169ef92adb92ce1679a395e,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/012/image.png,,hetero_12,12,hetero,0,1.1,5.0,20,,b168fec7f95815c208196d9a2b51eaa6d9bfa0f3,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/024/image.png,,hetero_24,24,hetero,0,1.1,5.0,20,,9366afc4f55256a96f8ab58380337f15979e4eb2,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/028/image.png,,hetero_28,28,hetero,0,1.1,5.0,20,,7835b4c0b00c1be0bade4921352e0fc627941cd6,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/032/image.png,,hetero_32,32,hetero,0,1.1,5.0,20,,c56679b1ae9ecbd97042268dc3ad74f7d89e5c47,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/034/image.png,,hetero_34,34,hetero,0,1.1,5.0,20,,0b5609df81d186521bb50f24a88e7e3a84f90199,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/038/image.png,,hetero_38,38,hetero,0,1.1,5.0,20,,48e8c903f355235b3e466545991b0dcd2578574a,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/046/image.png,,hetero_46,46,hetero,0,1.1,5.0,20,,ed7121d024476a5d7413386b2f77b5e07959374f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/050/image.png,,hetero_50,50,hetero,0,1.1,5.0,20,,ec4a7c6b27daa6d8693d97f549f606d2f4d4ff6f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/052/image.png,,hetero_52,52,hetero,0,1.1,5.0,20,,8ecf7e08211baf663735c59ca80ec993a5ba2e0d,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/066/image.png,,hetero_66,66,hetero,0,1.1,5.0,20,,53b317be0ee89682377706438079cd285c80ca5a,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/092/image.png,,hetero_92,92,hetero,0,1.1,5.0,20,,7d5cf3b1e657e9e7be8d4913e3702e8f6bf88b67,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/110/image.png,,hetero_110,110,hetero,0,1.1,5.0,20,,a9abfdbac7b528367d40d7be1b219454691714d0,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/116/image.png,,hetero_116,116,hetero,0,1.1,5.0,20,,130a09f6e562d20fa9eb70d76d30599d2a22e996,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/118/image.png,,hetero_118,118,hetero,0,1.1,5.0,20,,65d06225f2b8d04a4c14ff8382865bcce2bcf6a2,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/124/image.png,,hetero_124,124,hetero,0,1.1,5.0,20,,c2a93521068d00d4067dbf1fe9421f8491bc564e,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/132/image.png,,hetero_132,132,hetero,0,1.1,5.0,20,,14af4e602a73c50b0e3804d4ed74b7937c25dd9e,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/134/image.png,,hetero_134,134,hetero,0,1.1,5.0,20,,1ba684cb26f0baa6cdb652065031a0a957342ff1,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/140/image.png,,hetero_140,140,hetero,0,1.1,5.0,20,,aa3d7f870a07176648880be7f0f4b267eb4a6543,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/156/image.png,,hetero_156,156,hetero,0,1.1,5.0,20,,f3920d76796800685683d5ac0d61aa54801800cf,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/167/image.png,masks_binary/hetero/r5mm/167.png,hetero_167,167,hetero,1,1.1,5.0,20,"[228, 1575]",4515feb338d09593ddf30157b4de9c2867ee4514,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/186/image.png,,hetero_186,186,hetero,0,1.1,5.0,20,,8e20665c1653381db0287069f909e37f972965e9,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/198/image.png,,hetero_198,198,hetero,0,1.1,5.0,20,,11aa396a4fe0e7a44ca3b719d7e004872a860aae,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/202/image.png,,hetero_202,202,hetero,0,1.1,5.0,20,,9ae3d56c0e6a3db066ca9abbafb544e0028190f0,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/216/image.png,,hetero_216,216,hetero,0,1.1,5.0,20,,7d3b22481497282e84f0a1b4889b484e58f6e8ae,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/228/image.png,,hetero_228,228,hetero,0,1.1,5.0,20,,5c65f0960eccf3bd716a6acc663a9cba92dd4af6,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/234/image.png,,hetero_234,234,hetero,0,1.1,5.0,20,,5928cebd5477b3f7c892df36b87ce0fc1fc08a22,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/262/image.png,,hetero_262,262,hetero,0,1.1,5.0,20,,fd5156787f9cfc77140f6ffcff01f60ac50d6a9a,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/270/image.png,,hetero_270,270,hetero,0,1.1,5.0,20,,a65549907017ff2c369f2bc02b97f55a75756b60,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/hetero/292/image.png,,hetero_292,292,hetero,0,1.1,5.0,20,,3873812cf2bedbf7e2b8ba79522fa03a233e10eb,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/004/image.png,,scattered_4,4,scattered,0,1.1,5.0,20,,6b92c498a0e4f5936bc1cbe04b752e3e0f4bb355,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/010/image.png,,scattered_10,10,scattered,0,1.1,5.0,20,,89344824cd7c7ff5cc5ed05e3d60bcf2137cf67b,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/020/image.png,,scattered_20,20,scattered,0,1.1,5.0,20,,1e5e2b01bf4d3feea6767eeeae2d71ed1ce3ef0c,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/022/image.png,,scattered_22,22,scattered,0,1.1,5.0,20,,a718831cc6b5c31043bfabd53520bb5c6c5c754a,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/030/image.png,,scattered_30,30,scattered,0,1.1,5.0,20,,ecc0b7844f5e10d88f8fc7330f5d91d5947af23f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/034/image.png,,scattered_34,34,scattered,0,1.1,5.0,20,,32ff49754b24b2e4e496ea424187a437333cbc9f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/038/image.png,,scattered_38,38,scattered,0,1.1,5.0,20,,094e0b3d88cd8193c5ae0d53ef893c3e6151d314,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/060/image.png,,scattered_60,60,scattered,0,1.1,5.0,20,,04c37fd940f710f95243be1f08dccdd6af305a41,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/072/image.png,,scattered_72,72,scattered,0,1.1,5.0,20,,5951f40060831ad5506786938fd24e973a4ecc69,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/076/image.png,,scattered_76,76,scattered,0,1.1,5.0,20,,efa31f9294257cece46287103c635be95a2c4489,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/078/image.png,,scattered_78,78,scattered,0,1.1,5.0,20,,f6d6e6ddc2d3c4b5c88f25a8a72f75387c89a888,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/100/image.png,,scattered_100,100,scattered,0,1.1,5.0,20,,61f1d6448ffe947b1b32c880c4d072bdd690e2a5,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/118/image.png,,scattered_118,118,scattered,0,1.1,5.0,20,,dd87b31e63f5c74fea0e8eb69c0dd56369051eff,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/128/image.png,,scattered_128,128,scattered,0,1.1,5.0,20,,4fd7758994e5c6dfe1f8850571f8e986cb8be287,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/135/image.png,masks_binary/scattered/r5mm/135.png,scattered_135,135,scattered,1,1.1,5.0,20,"[599, 1462]",866706107fb07a2efb7bf61c42daadbd34bef4c1,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/140/image.png,,scattered_140,140,scattered,0,1.1,5.0,20,,384424785afe75f78cf3ed3de9410054c6129d3d,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/145/image.png,masks_binary/scattered/r5mm/145.png,scattered_145,145,scattered,1,1.1,5.0,20,"[267, 1462]",861fd01a3910c48c555c3f2cb91f99b0ba58b301,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/146/image.png,,scattered_146,146,scattered,0,1.1,5.0,20,,7ce91fa76e65b0c4c64d62efe62dd70f968be684,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/152/image.png,,scattered_152,152,scattered,0,1.1,5.0,20,,0858bf7f607d09841977b4751bd1bba9f777a570,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/164/image.png,,scattered_164,164,scattered,0,1.1,5.0,20,,b616674c49978c545854c72ba679c8f95c588333,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/166/image.png,,scattered_166,166,scattered,0,1.1,5.0,20,,7dd0539686738b54310f2963f4d7665f5275bc6d,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/172/image.png,,scattered_172,172,scattered,0,1.1,5.0,20,,80f2bbbd6837aac54185d3646e8853cf1ed422c4,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/178/image.png,,scattered_178,178,scattered,0,1.1,5.0,20,,739c4d2d630dd7f15c0f89447efc71e755b31448,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/186/image.png,,scattered_186,186,scattered,0,1.1,5.0,20,,a0d5e43ceb092ba220dd880decd2621cba1321b6,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/202/image.png,,scattered_202,202,scattered,0,1.1,5.0,20,,edda8ff058bb262d6fbc72617e26dde8143f4ac8,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/222/image.png,,scattered_222,222,scattered,0,1.1,5.0,20,,c8b4c9328e61b777b48230ed2165f0480a3f98f7,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/230/image.png,,scattered_230,230,scattered,0,1.1,5.0,20,,ce99f5c82f83700e90e8e30a7cf26dec519329e6,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/232/image.png,,scattered_232,232,scattered,0,1.1,5.0,20,,1c2d7ccf207154415d4661aaa651eabbf5585b48,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/241/image.png,masks_binary/scattered/r5mm/241.png,scattered_241,241,scattered,1,1.1,5.0,20,"[310, 1229]",36d1d0ca5550f6c8d16a251461ffa71f257b991d,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/250/image.png,,scattered_250,250,scattered,0,1.1,5.0,20,,a76d108ca713ee0da059cbb4867a97301d61375f,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/264/image.png,,scattered_264,264,scattered,0,1.1,5.0,20,,cf147396b78770d9ecb483479b6644b17a058ba3,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/276/image.png,,scattered_276,276,scattered,0,1.1,5.0,20,,d9dc2e3a81eb2ef9743b35bbc37b87c3206a8eba,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/281/image.png,masks_binary/scattered/r5mm/281.png,scattered_281,281,scattered,1,1.1,5.0,20,"[288, 1898]",04eb949fb7fc07a46f66491245cf32af4ea47da5,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r5mm/scattered/292/image.png,,scattered_292,292,scattered,0,1.1,5.0,20,,16bae8a0c9a538adf3a424b534d24bfc32fea435,2,unseen_ld11_lowdose
+images/ld1.1/dose20/r7mm/dense/027/image.png,masks_binary/dense/r7mm/027.png,dense_27,27,dense,1,1.1,7.0,20,"[231, 1576]",2ee309e5c9c8dbe02c81ddee844367729717595b,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r7mm/dense/185/image.png,masks_binary/dense/r7mm/185.png,dense_185,185,dense,1,1.1,7.0,20,"[285, 1638]",b3edf35d2a6de76801c06585cf8022210a2c7936,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r7mm/dense/189/image.png,masks_binary/dense/r7mm/189.png,dense_189,189,dense,1,1.1,7.0,20,"[191, 1557]",1a889f2e7a94626381b724eab670b89b04e12e6f,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r7mm/fatty/239/image.png,masks_binary/fatty/r7mm/239.png,fatty_239,239,fatty,1,1.1,7.0,20,"[312, 1582]",1e17b898b6cd7d6a00ab4f2153e1b30c29d494f3,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r7mm/scattered/133/image.png,masks_binary/scattered/r7mm/133.png,scattered_133,133,scattered,1,1.1,7.0,20,"[287, 1354]",8f73814f466a69aec38f1d07ac348541edb36f67,1,unseen_ld11_lowdose
+images/ld1.1/dose20/r7mm/scattered/167/image.png,masks_binary/scattered/r7mm/167.png,scattered_167,167,scattered,1,1.1,7.0,20,"[360, 1312]",e96ff8546192738d6649ce37ba528963cfad3452,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/002/image.png,,dense_2,2,dense,0,1.1,5.0,60,,cd4f59b884f05d73e5688733363e20663df68bce,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/008/image.png,,dense_8,8,dense,0,1.1,5.0,60,,9b8ea43c78da628c1cbafd9f4140f53ce5d2585a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/024/image.png,,dense_24,24,dense,0,1.1,5.0,60,,7d8b4477366ea99cee33e971fa15c4553e11ca3f,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/044/image.png,,dense_44,44,dense,0,1.1,5.0,60,,e5d9fc76f819e87b0ec737cc2571a407eb3e8642,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/045/image.png,masks_binary/dense/r5mm/045.png,dense_45,45,dense,1,1.1,5.0,60,"[221, 1652]",e9162042cb37b834b2268bd2fcd9f8751d180e24,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/048/image.png,,dense_48,48,dense,0,1.1,5.0,60,,1d6fd52b872f381e5ec8db8a6e7c525155ee869a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/052/image.png,,dense_52,52,dense,0,1.1,5.0,60,,41176d9a7c28e19b4255d5d66ee4567f8b993201,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/060/image.png,,dense_60,60,dense,0,1.1,5.0,60,,b9ef3da91201ed4dab2b706fb6625dd53786598f,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/062/image.png,,dense_62,62,dense,0,1.1,5.0,60,,1ce66f106b10678b4a57f35f6120b829a7ea3f7a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/076/image.png,,dense_76,76,dense,0,1.1,5.0,60,,80635e8f687b2b746009debae64834ff363eade7,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/093/image.png,masks_binary/dense/r5mm/093.png,dense_93,93,dense,1,1.1,5.0,60,"[231, 1571]",fed8ebdbb9208469b534e8eb9377c35f196ede92,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/118/image.png,,dense_118,118,dense,0,1.1,5.0,60,,d95ce401dcd2db5a057c3d40c0159daba1058d98,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/120/image.png,,dense_120,120,dense,0,1.1,5.0,60,,a689799232707d5e9f8c909fcff6414bcc6f0118,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/132/image.png,,dense_132,132,dense,0,1.1,5.0,60,,c74c1d0a93ccf757c508c64d3108dd5482f1488a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/142/image.png,,dense_142,142,dense,0,1.1,5.0,60,,97306c48bb7da7448d27fa5c4d3b68a45ea67596,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/144/image.png,,dense_144,144,dense,0,1.1,5.0,60,,bcb9ddb91e3335679007f5056a697625d10e03a7,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/162/image.png,,dense_162,162,dense,0,1.1,5.0,60,,e0bf959aeb5523b34bfb0ec2f7041a41f96a5e05,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/166/image.png,,dense_166,166,dense,0,1.1,5.0,60,,a4fa3c4f3529d7e9f8e5fcd7ae5d612a3ab64295,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/172/image.png,,dense_172,172,dense,0,1.1,5.0,60,,1e1df85b4645ab0a91b5fbe388ae8f1659bab77e,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/180/image.png,,dense_180,180,dense,0,1.1,5.0,60,,4bbe3badd43ff95bb973f1d540a748493b212c39,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/195/image.png,masks_binary/dense/r5mm/195.png,dense_195,195,dense,1,1.1,5.0,60,"[257, 1580]",e2376277d8688d491c44d352b80d71cc56d84269,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/214/image.png,,dense_214,214,dense,0,1.1,5.0,60,,096315265216f19a83c8f85c7dc4a117c87485c8,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/218/image.png,,dense_218,218,dense,0,1.1,5.0,60,,0652eef1b5adcf9d1cb5462b9d8923190fd2d220,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/226/image.png,,dense_226,226,dense,0,1.1,5.0,60,,88670cda5c17a753e824348b3b981108c8d010fd,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/228/image.png,,dense_228,228,dense,0,1.1,5.0,60,,591e07a6aff581bfe7f690876445ed6166275964,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/238/image.png,,dense_238,238,dense,0,1.1,5.0,60,,062699a99d9fc14e2969e7e907404cd4c0d45fb9,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/240/image.png,,dense_240,240,dense,0,1.1,5.0,60,,8691f67d1bc41aceed8da10176b482c8a2137f39,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/244/image.png,,dense_244,244,dense,0,1.1,5.0,60,,27febb47951ae86d47c35435728a51001959eb4d,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/250/image.png,,dense_250,250,dense,0,1.1,5.0,60,,c30588a362747eb897897e3b05b564614523d1be,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/262/image.png,,dense_262,262,dense,0,1.1,5.0,60,,13ca98fc021aa21a5274a8c9d4a5cc8950632c4e,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/276/image.png,,dense_276,276,dense,0,1.1,5.0,60,,ca190cff163fbf690905b12b633d7a53d488ce51,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/284/image.png,,dense_284,284,dense,0,1.1,5.0,60,,03940e4e1f7017b5e18e07d3bc45959367eec050,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/dense/292/image.png,,dense_292,292,dense,0,1.1,5.0,60,,4a02542936becfb4b38924356a74e8ef5e65852a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/008/image.png,,fatty_8,8,fatty,0,1.1,5.0,60,,83b9fe696bf4ce65223d693b2a380bbf414c242e,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/026/image.png,,fatty_26,26,fatty,0,1.1,5.0,60,,9601e06bf1574a6e15aaa8b5da15218bdf290fed,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/036/image.png,,fatty_36,36,fatty,0,1.1,5.0,60,,327f681fb1b993bf7d29a4e03ed214091031b7b1,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/046/image.png,,fatty_46,46,fatty,0,1.1,5.0,60,,d4f19bafe73a17938c5cbb2e992cc5381ebc7090,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/050/image.png,,fatty_50,50,fatty,0,1.1,5.0,60,,c975d135788566c31270c017cd7a5e799b470cb3,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/066/image.png,,fatty_66,66,fatty,0,1.1,5.0,60,,49927a0555cd539daf53ae837c60c136851d98cf,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/068/image.png,,fatty_68,68,fatty,0,1.1,5.0,60,,e3eef2ce08919bb310bf66f0a76613d611856bf0,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/084/image.png,,fatty_84,84,fatty,0,1.1,5.0,60,,700b38bd7139793f884ea3ff50eed3c47670c6ae,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/106/image.png,,fatty_106,106,fatty,0,1.1,5.0,60,,dd570af9f69bd2a2384362fba328ef5e0469ac28,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/108/image.png,,fatty_108,108,fatty,0,1.1,5.0,60,,023560f941b439ff062c50ca3fdf4da22c967214,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/118/image.png,,fatty_118,118,fatty,0,1.1,5.0,60,,850bc3b51824dfef46efdddb89cb287a1ad7e311,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/136/image.png,,fatty_136,136,fatty,0,1.1,5.0,60,,e1759e139dc9068d5bbcfb33c0d33aca0ddb06bf,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/144/image.png,,fatty_144,144,fatty,0,1.1,5.0,60,,d136aa72834188d3b27c40669fdbf86f8529821e,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/152/image.png,,fatty_152,152,fatty,0,1.1,5.0,60,,5c20ea179d160a8e627098275263a129798ef1e6,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/160/image.png,,fatty_160,160,fatty,0,1.1,5.0,60,,b6fac566f9ed88501466b12bd3a729ddbcc5afb2,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/170/image.png,,fatty_170,170,fatty,0,1.1,5.0,60,,b2e9421dbea3f6492b5b4a04466f7335559421c2,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/194/image.png,,fatty_194,194,fatty,0,1.1,5.0,60,,bbb3b16f50673f73238554b92c1dbb199de01095,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/212/image.png,,fatty_212,212,fatty,0,1.1,5.0,60,,dbf0bf656c17710482057b886125e44b54c746d3,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/216/image.png,,fatty_216,216,fatty,0,1.1,5.0,60,,0ef253c1a079f52640c84461605abaea97f174ba,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/218/image.png,,fatty_218,218,fatty,0,1.1,5.0,60,,eb29406acb87596446773ddaf0e4494299daf1bf,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/224/image.png,,fatty_224,224,fatty,0,1.1,5.0,60,,77ba8087c176b878e404b221cc0f297495004473,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/226/image.png,,fatty_226,226,fatty,0,1.1,5.0,60,,8e420eda55d676c337492592526b1c241953463b,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/238/image.png,,fatty_238,238,fatty,0,1.1,5.0,60,,16616e2d809a05ff4c632fa37d63833dd2b52b85,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/242/image.png,,fatty_242,242,fatty,0,1.1,5.0,60,,c61e0dbec9137e301ca75a04da3a11e03405bc95,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/248/image.png,,fatty_248,248,fatty,0,1.1,5.0,60,,568787885a234133886debf8c5e366d70d33acff,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/258/image.png,,fatty_258,258,fatty,0,1.1,5.0,60,,419661bedc9ca050132564479f7e4a7b34bee47a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/266/image.png,,fatty_266,266,fatty,0,1.1,5.0,60,,e2e6deee8fd029335481db561f9eba324094d800,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/270/image.png,,fatty_270,270,fatty,0,1.1,5.0,60,,d562ef09cc34350d4fd55ded80ee8713f78eb266,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/280/image.png,,fatty_280,280,fatty,0,1.1,5.0,60,,0fd2146b4e1a4527fbfee8a156e2bc4df1f69fb2,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/fatty/294/image.png,,fatty_294,294,fatty,0,1.1,5.0,60,,2eb8cc0e82ce5773bc1db18eb22c9ba744308cec,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/002/image.png,,hetero_2,2,hetero,0,1.1,5.0,60,,c993c6cfef4df4e73ccc65177dc55ea1ae8f8a98,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/006/image.png,,hetero_6,6,hetero,0,1.1,5.0,60,,ac0bdef1217841df4363f77885b5b69216ca7211,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/012/image.png,,hetero_12,12,hetero,0,1.1,5.0,60,,855697b437c52a7a670b49fdb236adf8b302b435,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/024/image.png,,hetero_24,24,hetero,0,1.1,5.0,60,,3f661835543fe2ccd943d7b8574517f360755dfb,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/028/image.png,,hetero_28,28,hetero,0,1.1,5.0,60,,a5b1183709015d573e9d8e82e01d3e44d633d8fb,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/032/image.png,,hetero_32,32,hetero,0,1.1,5.0,60,,41ff9de6882f3aac69d10ae5b3f7330924b7a60c,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/034/image.png,,hetero_34,34,hetero,0,1.1,5.0,60,,05c2a50e28b5a640cedaed1a24cd6e8adc6406b5,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/038/image.png,,hetero_38,38,hetero,0,1.1,5.0,60,,4e038e144018f927b617f47e4d0f3c93f561157f,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/046/image.png,,hetero_46,46,hetero,0,1.1,5.0,60,,e40e4fddae8be28c8a342ba01e9a3e38952cf4d7,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/050/image.png,,hetero_50,50,hetero,0,1.1,5.0,60,,59feb367f9598c0da782326687ded7ff92f8e920,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/052/image.png,,hetero_52,52,hetero,0,1.1,5.0,60,,9117e8d8d005570ce86ce4f84cf3bf8edeff10ac,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/066/image.png,,hetero_66,66,hetero,0,1.1,5.0,60,,4671c11f8182b498c67b6033ba68899c2260f826,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/092/image.png,,hetero_92,92,hetero,0,1.1,5.0,60,,35b3756314346eba16db07e443a7ca90673f5a3a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/110/image.png,,hetero_110,110,hetero,0,1.1,5.0,60,,96f3068df1cfe45412c8c313c2097d52cd848964,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/116/image.png,,hetero_116,116,hetero,0,1.1,5.0,60,,905c8fd89872ed4e7db535a2f52113120daf2b78,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/118/image.png,,hetero_118,118,hetero,0,1.1,5.0,60,,c55f7bcef73fd66a97d0254f8b141cf8be7c4dae,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/124/image.png,,hetero_124,124,hetero,0,1.1,5.0,60,,ecb4c3af36c6aa694b44883b2f8e9e50b816e8ef,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/132/image.png,,hetero_132,132,hetero,0,1.1,5.0,60,,1ef207f97a4dc37cf805eaf4fa002e5888895acd,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/134/image.png,,hetero_134,134,hetero,0,1.1,5.0,60,,ee10bda777356f79de20ffb9eb8c75c913440542,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/139/image.png,masks_binary/hetero/r5mm/139.png,hetero_139,139,hetero,1,1.1,5.0,60,"[251, 1298]",5b41ced6e49c5dd6253eef0878e38d4be56dd7e9,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/140/image.png,,hetero_140,140,hetero,0,1.1,5.0,60,,dd961638ae022144ea73a17b2e4db545be1c5532,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/156/image.png,,hetero_156,156,hetero,0,1.1,5.0,60,,622ddb60293e20072c27a00b3e8568e60d4fb442,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/186/image.png,,hetero_186,186,hetero,0,1.1,5.0,60,,4f231815f35c319fa24f4965cb8711c40162f617,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/198/image.png,,hetero_198,198,hetero,0,1.1,5.0,60,,fed9e6e0227da8681a7a9e705511dd8fcfa21131,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/202/image.png,,hetero_202,202,hetero,0,1.1,5.0,60,,a5d63d8e56280bdd192697fd70d97fd6d6149c25,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/213/image.png,masks_binary/hetero/r5mm/213.png,hetero_213,213,hetero,1,1.1,5.0,60,"[141, 1755]",642a7e0459ea8a9ec2ae42237729178830ea46b2,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/216/image.png,,hetero_216,216,hetero,0,1.1,5.0,60,,f73d6bb15263c79048946e54ab7b89f7bef25ffa,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/228/image.png,,hetero_228,228,hetero,0,1.1,5.0,60,,0ef4911ddf501e4bae71c8f380fa4691a975ba17,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/234/image.png,,hetero_234,234,hetero,0,1.1,5.0,60,,5d0fd6dc8ca22d559d987f833bcf9f49cb34c384,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/262/image.png,,hetero_262,262,hetero,0,1.1,5.0,60,,43d1351889e8475ebaba610e47649bb72ff34c67,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/270/image.png,,hetero_270,270,hetero,0,1.1,5.0,60,,70dc4e5f7f67e0fcc80ac54a4fd027783e1aac1c,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/291/image.png,masks_binary/hetero/r5mm/291.png,hetero_291,291,hetero,1,1.1,5.0,60,"[222, 1418]",0ee3a8140f09b87796008b1ec7a8dfb8430f8b72,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/hetero/292/image.png,,hetero_292,292,hetero,0,1.1,5.0,60,,ad83f7c397e9a8cb57805aae2889dde17c1308e8,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/004/image.png,,scattered_4,4,scattered,0,1.1,5.0,60,,0da91b286461c72235d479285859304f0be977b1,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/010/image.png,,scattered_10,10,scattered,0,1.1,5.0,60,,0d22f1bc0f0288f85e5baabf2d8057f5b69e4d9c,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/020/image.png,,scattered_20,20,scattered,0,1.1,5.0,60,,c74fdd226ea2fc3ca937ec636ab6f7207f4decdd,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/022/image.png,,scattered_22,22,scattered,0,1.1,5.0,60,,f8b28325559c9ddde602d238335e8818e2443f2c,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/030/image.png,,scattered_30,30,scattered,0,1.1,5.0,60,,1aa12d4720e90a3b8d7f15907817f97fad93ef08,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/034/image.png,,scattered_34,34,scattered,0,1.1,5.0,60,,301c945b081a5bc65f6ef70a08fb045e4aee59dd,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/038/image.png,,scattered_38,38,scattered,0,1.1,5.0,60,,74db0a3d8d792c7049fcbc4c5852065dc02b17c9,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/060/image.png,,scattered_60,60,scattered,0,1.1,5.0,60,,ef7bdd3996b3b0110e356733f7b404773d082ba6,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/072/image.png,,scattered_72,72,scattered,0,1.1,5.0,60,,22249433f64b7fddb234a5912ec355c9fef5b3f5,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/076/image.png,,scattered_76,76,scattered,0,1.1,5.0,60,,e2c0b3c15eadce94d1e8ea6c9cf9d5b82b697ff3,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/078/image.png,,scattered_78,78,scattered,0,1.1,5.0,60,,d253f8622b1023569d5e10e532712033a6f3349b,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/100/image.png,,scattered_100,100,scattered,0,1.1,5.0,60,,9bb0b083890e014542647f428a21cf7703937dd3,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/118/image.png,,scattered_118,118,scattered,0,1.1,5.0,60,,cedd9bcf17d892ce9421a81a0cf279939d7baa4b,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/128/image.png,,scattered_128,128,scattered,0,1.1,5.0,60,,7ab95faeaf46e1b0a746b29554e385a1bf71bcab,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/140/image.png,,scattered_140,140,scattered,0,1.1,5.0,60,,04540a8b39478e7d150bedd352e36f73772ac45a,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/146/image.png,,scattered_146,146,scattered,0,1.1,5.0,60,,e7e50ad61b14fa013819af393d4c6fc0784890f6,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/152/image.png,,scattered_152,152,scattered,0,1.1,5.0,60,,07397679367340a348cc956a0803143633a426e7,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/157/image.png,masks_binary/scattered/r5mm/157.png,scattered_157,157,scattered,1,1.1,5.0,60,"[429, 1319]",fc057b8f6f9d166e437fe24f55ff6d89d64d60d9,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/164/image.png,,scattered_164,164,scattered,0,1.1,5.0,60,,f5c6ce5e50d488ef6e896cd83081da336c15db14,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/166/image.png,,scattered_166,166,scattered,0,1.1,5.0,60,,52fefd1a4acc3c296e55922081f7e0817a2a651f,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/172/image.png,,scattered_172,172,scattered,0,1.1,5.0,60,,e81f929eb5acd47c32638511c8c2cd5fbffce8fa,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/178/image.png,,scattered_178,178,scattered,0,1.1,5.0,60,,b973eade6b004336550f6b826f3a1bec2f53ecd2,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/186/image.png,,scattered_186,186,scattered,0,1.1,5.0,60,,183e5369f087dcafc6984c8c8222577435e8d50c,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/202/image.png,,scattered_202,202,scattered,0,1.1,5.0,60,,8ec9e291ab506804ce85d79f2dd0f808fe5927f5,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/222/image.png,,scattered_222,222,scattered,0,1.1,5.0,60,,f694371818f5548db9cd6e9a549b03d33f488e92,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/230/image.png,,scattered_230,230,scattered,0,1.1,5.0,60,,147b5d72ce3299e978925a1eff4295ada8bcac44,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/232/image.png,,scattered_232,232,scattered,0,1.1,5.0,60,,3be89476799cdacf7f95a66eccb3d20b5ac66ba2,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/250/image.png,,scattered_250,250,scattered,0,1.1,5.0,60,,56adedcb8ddb3b7b8f00bfe3b26d7741ae0a4050,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/263/image.png,masks_binary/scattered/r5mm/263.png,scattered_263,263,scattered,1,1.1,5.0,60,"[256, 1351]",28c4082f106ee2de28607c96a1fb42feac10d067,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/264/image.png,,scattered_264,264,scattered,0,1.1,5.0,60,,8c8b7d524397d348779ea9261b4fd8f604d71487,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/276/image.png,,scattered_276,276,scattered,0,1.1,5.0,60,,92ba35da0c486547152a0fbc78a0e18c430a3e4d,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r5mm/scattered/292/image.png,,scattered_292,292,scattered,0,1.1,5.0,60,,ef1d045630a1025b968658f2bd5c4103acfe1517,2,unseen_ld11_lowdose
+images/ld1.1/dose60/r7mm/fatty/003/image.png,masks_binary/fatty/r7mm/003.png,fatty_3,3,fatty,1,1.1,7.0,60,"[260, 1851]",dc340cbcbd1eea69016013901bb301edef846115,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r7mm/fatty/087/image.png,masks_binary/fatty/r7mm/087.png,fatty_87,87,fatty,1,1.1,7.0,60,"[894, 1336]",e7f1cee151a5234233918d3b8f75fded18f119a1,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r7mm/hetero/093/image.png,masks_binary/hetero/r7mm/093.png,hetero_93,93,hetero,1,1.1,7.0,60,"[179, 1665]",2e2ca0bb87a2d861eea49d53124d432919b99f7b,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r7mm/hetero/235/image.png,masks_binary/hetero/r7mm/235.png,hetero_235,235,hetero,1,1.1,7.0,60,"[271, 1438]",37c929459bc13aefb41c2ee02d840e500d0347e4,1,unseen_ld11_lowdose
+images/ld1.1/dose60/r7mm/scattered/201/image.png,masks_binary/scattered/r7mm/201.png,scattered_201,201,scattered,1,1.1,7.0,60,"[245, 1678]",4f0e74b79c95706edce303fe8aeef906f44f4f92,1,unseen_ld11_lowdose

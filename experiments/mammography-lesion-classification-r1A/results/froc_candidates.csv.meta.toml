@@ -1,0 +1,4 @@
+purpose     = "NMS candidates (score, location, hit) per test view and ladder map"
+expectation = "FROC is secondary; L5 must not rank worse than B by >0.02 PxAP"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/calib_eval.py"

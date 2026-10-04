@@ -1,0 +1,196 @@
+
+[[paper]]
+id_or_doi = "10.1038/s42256-023-00629-1 (arXiv:2206.06127)"
+pdf = "/home/rongfei/Downloads/r2s2r_Gao2023_SyntheX_arXiv2206.06127.pdf"
+role = "Sim-to-real method anchor: realistic simulation + strong domain randomization matches CycleGAN adaptation and real-data training in X-ray"
+status = "filed"
+library_id = "d6229718b5c2"
+
+[[paper]]
+id_or_doi = "10.1117/1.JMI.7.1.012703"
+pdf = "none — fetch failed (PMC returned HTTP 403 via Semantic Scholar link; Unpaywall route not used, as instructed)"
+role = "Closest mammography sim-to-real evidence: in-silico mammograms augment CBIS-DDSM mass detection, FROC on the same test set"
+status = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1093/bjrai/ubae007 (arXiv:2407.01561)"
+pdf = "/home/rongfei/Downloads/r2s2r_Sizikova2024_SyntheticDataRadiology_arXiv2407.01561.pdf"
+role = "FDA review of synthetic data for radiology AI; states the synth-to-real gap remains open"
+status = "already-filed"
+library_id = "139fe1914cf6"
+
+[[paper]]
+id_or_doi = "10.1109/TMI.2021.3066896"
+pdf = "none — fetch failed (PMC HTTP 403)"
+role = "DBT network trained on in-silico data transferred to human DBT (denoising, not detection)"
+status = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1016/j.cpc.2020.107779"
+pdf = "none — fetch failed (publisher returned HTTP 403)"
+role = "VICTRE/M-SYNTH simulator physics (a-Se blur, noise, grid): defines what to randomize"
+status = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1109/TMI.2016.2640180"
+pdf = "none — fetch failed (empty file returned)"
+role = "FDA lesion-insertion tool (CT and mammography) for label-preserving training augmentation"
+status = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1118/1.4890590"
+pdf = "none — fetch failed (Wiley returned HTTP 403)"
+role = "Mass models inserted into real DM/DBT; readers barely separate them from real masses (2D AUC 0.54)"
+status = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1117/1.JMI.12.S2.S22006"
+pdf = "none — fetch failed (download returned HTML)"
+role = "Only synthetic-only to real result found: lesions inserted into real backgrounds, contrast-enhanced mammography"
+status = "filed"
+library_id = "9759067270d3"
+
+[[paper]]
+id_or_doi = "10.1088/2516-1091/acc4fc"
+pdf = "none — fetch failed (download returned HTML)"
+role = "Review of lesion-model and insertion methods (hybrid vs total simulation)"
+status = "filed"
+library_id = "c0ea22c474b9"
+
+[[paper]]
+id_or_doi = "10.1118/1.4704525"
+pdf = "none — fetch failed (Wiley returned HTTP 403)"
+role = "Physics recipe for detector emulation (MTF, noise power spectrum, grid) usable as mammography augmentation"
+status = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "arXiv:2308.14369"
+pdf = "/home/rongfei/Downloads/r2s2r_Moriakov2023_ProcessedToRawMammo_arXiv2308.14369.pdf"
+role = "Raw vs processed mammograms: vendor processing undisclosed; gives a log-invert-gamma processing model (preprint)"
+status = "filed"
+library_id = "8085699669fe"
+
+[[paper]]
+id_or_doi = "10.1117/1.JMI.11.1.014001"
+pdf = "none — fetch failed (download returned HTML)"
+role = "Raw and processed mammograms across 6 vendors: generalization to a held-out vendor"
+status = "filed"
+library_id = "a94002d76ecc"
+
+[[paper]]
+id_or_doi = "10.1088/1361-6560/ac9a34"
+pdf = "/home/rongfei/Downloads/r2s2r_Marshall2022_VCTcomparison_doi10.1088-1361-6560-ac9a34.pdf"
+role = "States that VICTRE outputs 'For Processing' images and that vendor processing is a simulation bottleneck"
+status = "filed"
+library_id = "f630425fc564"
+
+[[paper]]
+id_or_doi = "10.1016/j.media.2023.102789 (arXiv:2107.09559)"
+pdf = "/home/rongfei/Downloads/r2s2r_Billot2023_SynthSeg_arXiv2107.09559.pdf"
+role = "Canonical medical domain-randomization result: trained on synthetic data only, robust on real scans (PDF over 16 MB)"
+status = "filed"
+library_id = "a7d035ea6c74"
+
+[[paper]]
+id_or_doi = "arXiv:1703.06907"
+pdf = "/home/rongfei/Downloads/r2s2r_Tobin2017_DomainRandomization_arXiv1703.06907.pdf"
+role = "Original domain-randomization result: wide simulator variation makes the real world look like one more variation"
+status = "already-filed"
+library_id = "8c242bc74b4e"
+
+[[paper]]
+id_or_doi = "arXiv:1505.07818 (JMLR 17, 2016)"
+pdf = "/home/rongfei/Downloads/r2s2r_Ganin2016_DANN_arXiv1505.07818.pdf"
+role = "Canonical feature-level adversarial unsupervised adaptation (DANN)"
+status = "already-filed"
+library_id = "4e884f6c14b0"
+
+[[paper]]
+id_or_doi = "arXiv:1711.03213 (ICML 2018)"
+pdf = "/home/rongfei/Downloads/r2s2r_Hoffman2018_CyCADA_arXiv1711.03213.pdf"
+role = "Label-preserving pixel translation (CycleGAN + semantic-consistency loss), synthetic to real"
+status = "filed"
+library_id = "961e13706f18"
+
+[[paper]]
+id_or_doi = "arXiv:2006.10726 (ICLR 2021)"
+pdf = "/home/rongfei/Downloads/r2s2r_Wang2021_Tent_arXiv2006.10726.pdf"
+role = "Test-time batch-norm statistics and affine adaptation on unlabelled target batches"
+status = "already-filed"
+library_id = "c1d26a8da6d3"
+
+[[paper]]
+id_or_doi = "10.1109/ISBI56570.2024.10635873 (hal-04577704)"
+pdf = "/home/rongfei/Downloads/r2s2r_Quintana2024_SCL_DA_Mammo_hal-04577704.pdf"
+role = "Mammography adaptation across post-processing domains (AUC 0.745 to 0.816)"
+status = "filed"
+library_id = "8c6360c8aa55"
+
+[[paper]]
+id_or_doi = "arXiv:1906.02530 (NeurIPS 2019)"
+pdf = "/home/rongfei/Downloads/r2s2r_Ovadia2019_UncertaintyShift_arXiv1906.02530.pdf"
+role = "Evidence that i.i.d. calibration (temperature scaling) breaks under shift; ensembles hold up best"
+status = "filed"
+library_id = "d718ac49f159"
+
+[[paper]]
+id_or_doi = "arXiv:2003.00343 (AISTATS 2020)"
+pdf = "/home/rongfei/Downloads/r2s2r_Park2020_CalibCovariateShift_arXiv2003.00343.pdf"
+role = "Importance-weighted calibration using unlabelled target data"
+status = "already-filed"
+library_id = "e7c951621bde"
+
+[[paper]]
+id_or_doi = "arXiv:2007.08259 (NeurIPS 2020)"
+pdf = "/home/rongfei/Downloads/r2s2r_Wang2020_TransCal_arXiv2007.08259.pdf"
+role = "Post-hoc calibration for adapted models; adaptation trades calibration for accuracy"
+status = "filed"
+library_id = "ca86c686c09d"
+
+[[paper]]
+id_or_doi = "arXiv:2012.10988 (CVPR 2021)"
+pdf = "/home/rongfei/Downloads/r2s2r_Tomani2021_PosthocCalibDomainDrift_arXiv2012.10988.pdf"
+role = "Perturb the calibration set before post-hoc fitting to stay calibrated under drift"
+status = "filed"
+library_id = "09367e5bf93c"
+
+[[paper]]
+id_or_doi = "arXiv:2104.00742 (ICCV 2021)"
+pdf = "/home/rongfei/Downloads/r2s2r_Gong2021_CalibDomainGeneralization_arXiv2104.00742.pdf"
+role = "Calibration across multiple calibration domains without target data"
+status = "already-filed"
+library_id = "dfae645fa6a9"
+
+[[paper]]
+id_or_doi = "10.1038/s41597-022-01238-0"
+pdf = "/home/rongfei/Downloads/r2s2r_Khaled2022_CDD-CESM_doi10.1038-s41597-022-01238-0.pdf"
+role = "Real dataset: low-energy DM-like images, 751 normals plus segmentation masks, for presence and localization tests"
+status = "filed"
+library_id = "8672b1b58ea4"
+
+[[paper]]
+id_or_doi = "arXiv:2008.00807"
+pdf = "/home/rongfei/Downloads/r2s2r_Matsoukas2020_CSAW-S_arXiv2008.00807.pdf"
+role = "Real FFDM dataset with expert cancer masks (342 images); small secondary localization test"
+status = "already-filed"
+library_id = "6783933bff02"
+
+[[paper]]
+id_or_doi = "10.1148/ryai.220047"
+pdf = "none — fetch failed (PMC HTTP 403)"
+role = "Real screening dataset with ROI annotations and normal exams (access-controlled)"
+status = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1016/j.acra.2011.09.014"
+pdf = "none — fetch failed (download returned HTML)"
+role = "Dataset paper for INbreast FFDM; candidate mask and normal source, facts not verified here"
+status = "filed"
+library_id = "e12e827ad3b1"

@@ -1,0 +1,4 @@
+purpose     = "p<0.1 reliability (logit axis, 10 equal-mass bins, phantom bootstrap 95%) of the ladder maps on test_p05 W pixels"
+expectation = "L4 and L5 near the diagonal; L0 offset by about logit(pi_t_win)-logit(0.5)"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/calib_eval.py"

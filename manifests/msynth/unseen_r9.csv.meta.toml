@@ -1,0 +1,4 @@
+purpose     = "U1 unseen set: lesion radius 9 mm (ld 1.0/1.06/1.1, dose 100, fatty+scattered), test-split phantoms, one lesion-absent image per (phantom, dose)"
+expectation = "240 images, 180 lesion-present; the 60 lesion-absent images are pixel-identical to test negatives"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_unseen.py"

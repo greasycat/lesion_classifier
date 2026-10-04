@@ -1,0 +1,80 @@
+{
+ "source_rows": 12000,
+ "dedup_rows": 9000,
+ "seed": 0,
+ "fracs": [
+  0.7,
+  0.1,
+  0.2
+ ],
+ "splits": {
+  "train": {
+   "images": 6300,
+   "phantoms": 840,
+   "lesion_present": 4200,
+   "prevalence": 0.6667
+  },
+  "cal": {
+   "images": 900,
+   "phantoms": 120,
+   "lesion_present": 600,
+   "prevalence": 0.6667
+  },
+  "test": {
+   "images": 1800,
+   "phantoms": 240,
+   "lesion_present": 1200,
+   "prevalence": 0.6667
+  }
+ },
+ "views": {
+  "cal_p50": {
+   "images": 600,
+   "lesion_present": 300,
+   "prevalence": 0.5,
+   "flag_few_positives": false
+  },
+  "cal_p20": {
+   "images": 375,
+   "lesion_present": 75,
+   "prevalence": 0.2,
+   "flag_few_positives": false
+  },
+  "cal_p10": {
+   "images": 333,
+   "lesion_present": 33,
+   "prevalence": 0.0991,
+   "flag_few_positives": false
+  },
+  "cal_p05": {
+   "images": 316,
+   "lesion_present": 16,
+   "prevalence": 0.0506,
+   "flag_few_positives": true
+  },
+  "test_p50": {
+   "images": 1200,
+   "lesion_present": 600,
+   "prevalence": 0.5,
+   "flag_few_positives": false
+  },
+  "test_p20": {
+   "images": 750,
+   "lesion_present": 150,
+   "prevalence": 0.2,
+   "flag_few_positives": false
+  },
+  "test_p10": {
+   "images": 667,
+   "lesion_present": 67,
+   "prevalence": 0.1004,
+   "flag_few_positives": false
+  },
+  "test_p05": {
+   "images": 632,
+   "lesion_present": 32,
+   "prevalence": 0.0506,
+   "flag_few_positives": false
+  }
+ }
+}

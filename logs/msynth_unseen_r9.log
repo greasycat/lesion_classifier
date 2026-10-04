@@ -1,0 +1,27 @@
+phantom filter: 240 phantoms from manifests/msynth/phantoms.csv (split=test)
+image zips: 6 (~1800 images), mask zips: 2 (~300 masks)
+estimated size ~17 GB (before skipping finished cases); free 673 GB at /data/1TB/breasts/msynth
+images ld1.0 dose100 r9.0 fatty: 60 cases, 60 to fetch
+  ld1.0/dose100/r9.0/fatty: 50/60
+  ld1.0/dose100/r9.0/fatty: 60/60
+images ld1.0 dose100 r9.0 scattered: 60 cases, 60 to fetch
+  ld1.0/dose100/r9.0/scattered: 50/60
+  ld1.0/dose100/r9.0/scattered: 60/60
+images ld1.06 dose100 r9.0 fatty: 60 cases, 60 to fetch
+  ld1.06/dose100/r9.0/fatty: 50/60
+  ld1.06/dose100/r9.0/fatty: 60/60
+images ld1.06 dose100 r9.0 scattered: 60 cases, 60 to fetch
+  ld1.06/dose100/r9.0/scattered: 50/60
+  ld1.06/dose100/r9.0/scattered: 60/60
+images ld1.1 dose100 r9.0 fatty: 60 cases, 60 to fetch
+  ld1.1/dose100/r9.0/fatty: 50/60
+  ld1.1/dose100/r9.0/fatty: 60/60
+images ld1.1 dose100 r9.0 scattered: 60 cases, 60 to fetch
+  ld1.1/dose100/r9.0/scattered: 50/60
+  ld1.1/dose100/r9.0/scattered: 60/60
+masks fatty r9.0: 30 cases, 30 to fetch
+  mask/fatty/r9.0: 30/30
+masks scattered r9.0: 30 cases, 30 to fetch
+  mask/scattered/r9.0: 30/30
+manifest: 12360 rows -> /data/1TB/breasts/msynth/manifest_images.csv
+manifest: 1260 rows -> /data/1TB/breasts/msynth/manifest_masks.csv

@@ -1,0 +1,4 @@
+purpose     = "all models' per-image scores on CMMD mass CC, side by side"
+expectation = "test-only"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/real_eval.py"

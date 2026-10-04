@@ -1,0 +1,4 @@
+purpose     = "per-image, per view x calibrator x pixel set (W, Bx) sums: NLL, Brier, lesion/background NLL, sum p, max p, lesion area"
+expectation = "B0 per-image area ratios spread >2x (P2)"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

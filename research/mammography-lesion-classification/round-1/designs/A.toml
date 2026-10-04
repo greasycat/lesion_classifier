@@ -1,0 +1,123 @@
+framing    = "mechanism"
+hypothesis = "Low-tail miscalibration of a patch lesion map = (i) a constant label-shift log-odds offset from balanced training plus (ii) area inflation from a window-to-pixel label mismatch; a centre-pixel-label patch net trained with class-conditionally uniform sampling, shifted by the analytic log-prior to the declared pixel prevalence and stitched with a tent/bilinear kernel, is calibrated on M-SYNTH test (p<=0.2) WITHOUT any fitted calibrator, the Wu-label map is not, and both patch maps beat calibrated GMIC (arm B) on pixel NLL and Brier."
+model      = """Two patch classifiers, both initialised from the NYU GMIC local-network (ResNet-18-type) weights and retrained on M-SYNTH train. The head is replaced by a 1x1-conv binary output (mass vs not mass). Native M-SYNTH resolution (about 0.085 mm/px, read from headers). The 65535 hot pixel is clipped. Per-image standardisation follows GMIC's preprocessing.
+(a) WU-LABEL model, the plan-sketch baseline. 256x256 windows. A window is positive iff it contains at least one lesion-mask pixel. Training is 1:1 balanced, so pi_s = 0.5 by construction (equivalent to Wu's inverse-frequency weighting under Menon). Inference uses sliding windows at stride 128 (half overlap).
+(b) CENTRE-PIXEL model, the mechanism departure. Same crop size. Target = the mask value at the crop's centre pixel. The loss is read at the output feature cell that holds the centre. Positive crops are centred on mask pixels drawn uniformly. Negative crops are centred on non-lesion breast pixels drawn uniformly from all train images (lesion-free and lesion-bearing). This keeps p(x|y) the same in training and deployment, which an exact label-shift correction needs. Inference is fully convolutional: logits at output stride 32 over the whole image, upsampled to pixels bilinearly (a tent kernel; convex, sums to 1).
+Map ladder. Each step adds one mechanism and runs on the same trained nets (inference only):
+  L0 = Wu-label, uniform-footprint overlap averaging, no correction (Wu 2019 recipe).
+  L1 = L0 + analytic per-window log-prior shift: logit += logit(pi_t_win) - logit(0.5).
+  L2 = L1 with Hann stitching at half overlap instead of uniform.
+  L3 = L2 + isotonic calibrator fit on the SMOOTHED map's pixels (plan-sketch arm A).
+  L3b = BCTS per window (fit on cal), then Hann stitch, no refit (calibrate-before-smooth; order test).
+  L4 = centre-pixel net + analytic pixel-level log-prior shift + bilinear stitch. ZERO fitted calibration parameters.
+  L5 = L4 + isotonic on the stitched map (fit on cal).
+  L4em = L4 with pi_t estimated by Saerens EM on unlabelled cal images after BCTS on cal_p50 (unknown-prior sensitivity). BBSE is the cross-check.
+PRIMARY arm A = L5. L4 is the mechanism test (does the zero-fit map already reach L5?). L3 is the plan-sketch comparator.
+Declared priors. pi_t_pix(p) = p * mean over cal lesion images of (mask area / breast area). pi_t_win(p) = p * mean fraction of breast windows labelled positive in cal lesion images. Both are computed from cal masks, never from test.
+Image score for AUROC = mean of the top-N calibrated pixels in the breast, N = area of a 5 mm radius disc at the image's pixel size. Fixed in advance, not tuned.
+Run everything with uv (uv run ...), following the project's scripts/ conventions. Reads manifests/msynth/*.csv; no new split."""
+added_parameters = 3
+# T  : BCTS temperature (window or pixel level). Used only in L3b, as the pre-EM step in L4em, and in the bias-tracks-prior diagnostic.
+# b  : BCTS bias. Absorbs the prior offset. Its fitted value against the analytic logit(pi_t) is THE mechanism measurement.
+# g  : one isotonic map per declared prevalence, fit on the smoothed map (L3, L5). Nonparametric and monotone. It buys the residual correction the mechanism does not explain.
+# Declared, not fitted: pi_t (from cal masks at declared p), Hann/bilinear kernels (no free bandwidth), 8 mm box dilation, top-N area.
+metric     = """MANDATED (source of truth, Shen 2019 + meta-repo): image-level AUROC, empirical, 95% bootstrap CI with 2,000 replicates resampled at patient level, plus AUPRC. Paired DeLong vs Shen 2019 End2end (released weights) and vs GMIC zero-shot (NYU weights, single CC image), on the CBIS-DDSM Mass-Test CC images (170, official test split, BENIGN_WITHOUT_CALLBACK = benign) and on CMMD mass CC (1,149). Level = image, CC only. Never compared with breast-level numbers.
+ADDED map metrics (the round's question), on M-SYNTH test views test_p05 / test_p10 / test_p20 (test_p50 reported). Plan priority order:
+ 1. pixel NLL, 2. pixel Brier. Both on two pixel sets (Mehrtash): (a) every breast pixel of every image, background included; (b) pixels inside lesion boxes dilated by 8 mm.
+ 3. ACE (equal-weight adaptive bins, 15 equal-mass bins).
+ 4. per-image calibration: Barfoot-style aggregated per-image reliability, plus the Popordanoska area check sum(p)/mask area per lesion image.
+ 5. adaptive-bin ECE (equal-mass, class-conditional).
+ 6. reliability diagram restricted to p<0.1 on a logit axis, 10 equal-mass bins, with phantom-bootstrap CIs.
+LESION-FREE IMAGE RULE (Reinke). Lesion-free images enter every pooled pixel metric with all-zero labels; they are never dropped. They contribute no pixels to set (b), by definition, and this is stated. Per-image ECE/ACE are undefined on single-class images, so for them report per-image NLL, Brier, false area sum(p) in mm^2, and max p, with their count.
+Ranking (secondary, must not get worse): PxAP; FROC from NMS candidates at 0.25-8 FP/image.
+Mechanism diagnostic: fitted BCTS bias b(p) on cal_p50/p20/p10, regressed on the analytic logit(pi_t(p)) (slope, intercept, CI)."""
+protocol   = """Source authors' test first. Real data: Shen/meta-repo protocol, i.e. AUROC + AUPRC with 2,000-replicate patient-level bootstrap and paired DeLong, CC images, test-only. Map: Mehrtash 2020, i.e. NLL/Brier/ECE on whole image and dilated boxes, bootstrap n=100, p<0.01, 95% CI.
+Layered on top:
+(1) The bootstrap unit is the PHANTOM (all doses and lesion settings of a phantom resample together), with 2,000 replicates next to Mehrtash's n=100.
+(2) Every calibration or prior parameter is fit on the cal split only: isotonic and BCTS on the cal_pXX view matching the test prevalence (cal_p20 -> test_p20, cal_p10 -> test_p10). For p05, cal_p05 is flagged (16 positives), so the primary is the cal_p20 calibrator moved to p05 by the analytic log-prior shift; a direct cal_p05 fit is reported as the comparison. Nothing touches test.
+(3) Holm correction over the pre-registered primary contrasts: L4 vs L5, L3 vs L3b, A(L5) vs B, on NLL and Brier, at p05/p10/p20.
+(4) Rare-case strata (plan Phase 5): calibration, mean lesion-pixel p, and FNR at a cal-chosen threshold for every (radius x lesion density x breast density x dose) cell present in test.
+(5) Hold-out run, done last and dropped first if the budget runs out: retrain the centre-pixel net without lesion density 1.0, then score the density-1.0 dose-100 lesions against the in-distribution model on the same cells.
+Compute: 1x RTX 3090, about 3 GPU-h. Wu-label train about 35 min, centre-pixel train about 35 min, hold-out about 35 min, inference over cal+test (2,700 images x 3 nets, FCN plus 256/128 sliding windows) about 20 min. Isotonic and ACE use streamed 4,096-bin logit histograms, so no pixel arrays are held in memory."""
+predicts   = """Support requires all of the following.
+P1, offset is a prior shift: the fitted BCTS bias across cal_p50/p20/p10 follows the analytic logit(pi_t(p)), slope in [0.8, 1.2], with T within +/-20% across p. EM recovers pi_t on unlabelled cal views within a factor of 1.5.
+P2, the zero-fit map is calibrated: on test_p05/p10/p20, L4 pixel NLL and Brier (whole image) are within 5% of L5. The p<0.1 logit-axis reliability of L4 stays inside its phantom-bootstrap CI in at least 8 of 10 bins. The per-image area ratio median is in [0.7, 1.4].
+P3, order matters for Wu-label maps: L3b ACE on dilated boxes > L3 (p<0.01). L3b area ratio stays within [0.8, 1.25] (area is preserved, calibration is not).
+P4, label semantics: L2 (Wu label, shifted, no fit) has area ratio > 2 on lesion images and higher dilated-box NLL than L4.
+P5, A beats B: L5 has lower pixel NLL and Brier than calibrated GMIC on both pixel sets at p05/p10/p20 (phantom bootstrap, Holm-adjusted p<0.01). PxAP is not lower than B's by more than 0.02.
+P6, prevalence transfer: the cal_p20 calibrator shifted to p05 gives test_p05 NLL no worse than a direct cal_p05 fit (margin 2%).
+Real data, pre-registered as EXPECTED and not part of the map claim: A's malignancy AUROC is below GMIC zero-shot on CMMD mass CC (paired DeLong p<0.05), because A learns spiculated-mass presence and not malignancy. Whether A's CBIS Mass-Test AUROC lower CI bound clears 0.5 is reported as new sim-to-real evidence."""
+refuted_by = """Mechanism refuted if any of these hold.
+(R1) BCTS bias slope vs logit(pi_t) is outside [0.8, 1.2], or T drifts more than 20% across prevalence views. Then the offset is not a pure label shift (for example, context-dependent or covariate effects), and the analytic shift cannot be the fix.
+(R2) L4's whole-image NLL is more than 15% worse than L5, or its p<0.1 reliability misses the CI in more than 3 of 10 bins. Then the zero-fit mechanism is insufficient and the fitted calibrator is doing the work.
+(R3) L4 is no better than L2 on dilated-box NLL and both have area ratio near 1. Then the label-mismatch mechanism is irrelevant here.
+(R4) L3b equals L3 within CI on dilated-box ACE. Then calibration order is negligible at this scale; this is a partial refutation of the plan's order argument.
+(R5) Calibrated GMIC (B) matches or beats L5 on pixel NLL and Brier at p<=0.2. Then the round's question resolves to "calibration alone suffices" and the patch map adds nothing.
+(R6) P6 fails by more than 5%. Then prevalence does not move calibration as a pure log-prior shift."""
+expected_failure = """Baseline Wu map (L0): overconfident across the whole low tail, by roughly the prior ratio. Signature: on a logit-axis reliability plot, predicted minus observed is a constant offset of about logit(pi_t_win) - logit(0.5) (about -7 at p=0.05) in every bin. Also: whole-image NLL dominated by background pixels at p of about 1e-2 to 1e-1 where the observed frequency is about 1e-4; area ratio above 3; large false area on lesion-free images.
+Calibrated GMIC (B): a collapsed, flat low tail from top-t pooling plus sparsity. Most pixels sit in the lowest adaptive bin, and that bin holds lesion pixels at observed frequency far above its mean p (confident zeros). NLL is dominated by lesion pixels with p<1e-4. A monotone calibrator cannot spread a tie block.
+Common failure in all arms, including A: in the hardest stratum (5 mm, lesion density 1.0, extremely dense, 20% dose), mean p on lesion pixels is below the observed lesion fraction in the dilated box, because post-hoc calibration is marginal over strata. In the hold-out run, A is predicted to keep held-out lesions at mean lesion-pixel p at least 10x its background p (an honest small probability), while B is under 2x."""
+risks      = """(1) The pixel-prevalence prior pi_t depends on breast area and lesion area. Lesion radius sets differ between strata, so a single pi_t averages over strata. Stratum-level miscalibration could look like a mechanism failure; report per-stratum b(p).
+(2) Uniform negative sampling sees few near-boundary negatives, so the centre-pixel net may blur edges. That is a dilated-box penalty, not a prior failure; separate the two by also reporting the edge band (0-2 mm around the mask) on its own.
+(3) Doses 20-80% exist only for lesion density 1.0 / 5 mm. Dose and lesion settings are not crossed, so the hold-out (drop density 1.0) also removes every low-dose positive. Confounded: score the hold-out at dose 100 only.
+(4) Test views are small: test_p05 has 32 positives from at most about 24 test lesion phantoms, so phantom-bootstrap CIs at p05 will be wide. p10/p20 carry the primary inference.
+(5) GMIC local-net weights may not load cleanly as a standalone backbone, or may expect a different pixel size. Fallback is ImageNet ResNet-18; this changes the "GMIC weights" decision and must be logged.
+(6) Real-data AUROC is malignancy, while A learns mass presence on spiculated simulated masses, so low AUROC is expected and not informative about calibration. Shen End2end was trained on Shen's own CBIS split, which may include official Mass-Test patients; its CBIS AUROC may be optimistic.
+(7) I/O: native 16-bit images (about 38 GB for train). Pre-convert to a uint16 memmap on /data/1TB, or the 35-min training estimate fails.
+(8) Breast-mask definition (an Otsu threshold on the image) changes the background pixel count and so whole-image NLL. Fix it before any run and report the all-pixel variant too."""
+rationale  = """Mechanism framing: ask what process would make p=0.001 mean 0.1%. The answer is a label shift that is exactly invertible, which needs class-conditionally uniform sampling, plus a model whose output is a pixel quantity rather than a window quantity, so stitching is a convex interpolation of pixel estimates. The ladder L0-L5 turns each mechanism on one at a time on the same nets. The fitted-bias-vs-analytic-prior slope measures the mechanism directly, rather than inferring it from a final score."""
+evidence   = [
+  "lit/gapfill-patch-heatmap/source_of_truth.md -> Model specification: prior-shift correction (Saerens 2002; Menon 2021 inverse-frequency => uniform effective prior); EM needs calibration first (Alexandari 2020 BCTS); BBSE check (Lipton 2018)",
+  "lit/gapfill-patch-heatmap/source_of_truth.md -> Smoothing: Hann at half-window stride (Pielawski 2020), nnU-Net Gaussian; Wu uniform footprint = box-window special case",
+  "lit/gapfill-patch-heatmap/source_of_truth.md -> Order of operations: Popordanoska 2021, convex combinations preserve area, not calibration; fit calibration after smoothing",
+  "lit/gapfill-patch-heatmap/source_of_truth.md -> Metrics: Mehrtash 2020 NLL/Brier/ECE whole image + dilated boxes, bootstrap n=100, p<0.01; Nixon 2019 adaptive class-conditional bins; Popordanoska per-image area check; GLAM PxAP; CAMELYON FROC with NMS",
+  "lit/gapfill-patch-heatmap/source_of_truth.md -> Baseline map: Wu 2019 4-class patch classifier, inverse-frequency weights, 256 px window, uniform footprint painting, no calibration",
+  "lit/gapfill-patch-heatmap/synthesis.md -> Stream 1: Kamnitsas 2017, equal per-class sampling biases toward rare class / over-segmentation; patch pipelines train under enriched prior and never correct it",
+  "lit/gapfill-patch-heatmap/synthesis.md -> Contradictions: dataset-level vs subject-level calibration (Jungo); EM works with BCTS and few classes (Alexandari vs Esuli)",
+  "lit/gapfill-recent-2023plus/source_of_truth.md -> Sun 2023 (TTLSA) balanced training -> BCTS -> EM; Godau 2023 temperature alone fails under prevalence shift, affine with bias needed; calibrator ablation T-only vs bias",
+  "lit/gapfill-recent-2023plus/source_of_truth.md -> Barfoot 2026 per-image reliability histograms; Metrics Reloaded / Reinke 2024: NLL/Brier primary, ECE biased at small n",
+  "lit/gapfill-recent-2023plus/synthesis.md -> Background in/out: keep Mehrtash subsets, background included; Kuzucu 2024 flexible post-hoc (isotonic) calibrators beat train-time; Park 2024 3D-GMIC malignant PxAP 0.065-0.100 (GMIC-family maps far from probability maps)",
+  "lit/gapfill-recent-2023plus/synthesis.md -> Gap map: no prior/label-shift correction applied to patch-stitched maps found; no calibrated mammography lesion map found",
+  "lit/source_of_truth.md -> Comparison metric (mandated): AUROC, 2,000-replicate bootstrap, AUPRC, patient-level resampling, paired DeLong, level stated and matched",
+  "model_comparison.md -> (c1) Meta21: GMIC top-1 CMMD 0.825 (all lesions, breast-level), End2end CMMD 0.534; (a3) GMIC 0.604 on DDSM film",
+  "plan.md -> fixed decisions, M-SYNTH facts, prepared data, Open (dedup 9,000; cal/test prevalence views; dose not crossed with lesion settings)",
+  "manifests/msynth/summary.json -> train 6,300 / cal 900 / test 1,800; cal_p05 16 positives flagged; test_p05 32, test_p10 67, test_p20 150"
+]
+lit_gaps   = [
+  "Wu 2019's exact window-labelling rule (any lesion pixel in window vs centre region vs overlap fraction) is in the library digest, not the dossier; the design assumes 'any lesion pixel in the 256 window'.",
+  "GMIC local-network architecture, its expected pixel spacing / input normalisation, and whether its weights load as a standalone patch backbone are not in the dossier.",
+  "No dossier entry covers the window-to-pixel label-semantics mismatch (area inflation from window-level labels stitched into pixel maps). The centre-pixel-label remedy is argued from first principles plus Popordanoska's area theorem, not from a cited prior result; prior-art check needed.",
+  "No dossier entry gives a validated prior-shift correction for dense/segmentation outputs or for soft (fractional) targets; exactness here relies on hard centre-pixel labels and class-conditionally uniform sampling (label-shift assumption p(x|y) invariant).",
+  "Mehrtash's bootstrap resampling unit and how ECE bin count was chosen are not stated in the dossier; the 8 mm dilation is transferred from MRI without a mammography justification.",
+  "Native M-SYNTH image dimensions and the CBIS-DDSM pixel spacing (needed to resample real images to the 0.085 mm grid) are not in the dossier or plan.",
+  "Whether Shen 2019 End2end's training patients overlap the official CBIS-DDSM Mass-Test split is not quantified in the dossier (affects the paired DeLong reference)."
+]
+
+[data]
+train      = "manifests/msynth/train.csv"
+cal        = ["manifests/msynth/cal_p50.csv", "manifests/msynth/cal_p20.csv", "manifests/msynth/cal_p10.csv", "manifests/msynth/cal_p05.csv"]
+test       = ["manifests/msynth/test_p05.csv", "manifests/msynth/test_p10.csv", "manifests/msynth/test_p20.csv", "manifests/msynth/test_p50.csv", "manifests/msynth/test.csv"]
+real_test  = ["CBIS-DDSM Mass-Test CC (scripts/prep/cbis_masstest.py output)", "CMMD mass CC (scripts/prep/cmmd_mass.py output)"]
+resolution = "native M-SYNTH (~0.085 mm/px from headers); real images resampled to the same mm grid"
+breast_mask = "Otsu on the clipped image, fixed before any run; all-pixel variant also reported"
+box_dilation_mm = 8.0
+
+[training]
+init        = "NYU GMIC local network weights (fallback ImageNet ResNet-18, logged)"
+crop_px     = 256
+sampling    = "1:1 positive:negative; class-conditionally uniform centres (pi_s = 0.5 exactly)"
+optimizer   = "AdamW, lr 1e-4 head-warmup 1 epoch then 3e-5 all layers, cosine, AMP, batch 64"
+crops_per_epoch = 67200
+epochs      = 15
+augment     = "h/v flip, +/-10% intensity scale, dose-noise jitter; no geometric warps that move the centre label"
+runs        = ["wu_label", "centre_pixel", "centre_pixel_holdout_ld1.0 (last, optional)"]
+model_selection = "cal_p50 window/pixel NLL; never test"
+runner      = "uv run"
+
+[calibration]
+analytic_shift = "logit += logit(pi_t(p)) - logit(0.5); pi_t from cal masks at declared p"
+isotonic_fit   = "on stitched-map pixels of the matched cal_pXX view, via 4,096-bin logit histogram"
+bcts_fit       = "NLL on cal window/pixel labels; diagnostic + L3b + pre-EM"
+p05_rule       = "primary: cal_p20 calibrator + analytic shift to p05; comparison: direct cal_p05 fit"
+
+# lit_gaps: ["Wu 2019's exact window-labelling rule (any lesion pixel in window vs centre region vs overlap fraction) is in the library digest, not the dossier; design assumes 'any lesion pixel in the 256 window'.","GMIC local-network architecture, expected pixel spacing/input normalisation, and whether its weights load as a standalone patch backbone are not in the dossier.","No dossier entry covers the window-to-pixel label-semantics mismatch (area inflation from window-level labels stitched into pixel maps); the centre-pixel-label remedy rests on first principles plus Popordanoska's area theorem, not on a cited prior result. Prior-art check needed.","No dossier entry gives a validated prior-shift correction for dense/segmentation outputs or for soft targets; exactness here relies on hard centre-pixel labels and class-conditionally uniform sampling.","Mehrtash's bootstrap resampling unit and ECE bin-count choice are not stated; the 8 mm dilation is carried over from MRI with no mammography justification.","Native M-SYNTH image dimensions and the CBIS-DDSM pixel spacing (needed to resample real images to the 0.085 mm grid) are not in the dossier or plan.","Whether Shen 2019 End2end's training patients overlap the official CBIS-DDSM Mass-Test split is not quantified (affects the paired DeLong reference)."]

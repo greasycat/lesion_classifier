@@ -1,0 +1,4 @@
+purpose     = "real-data image AUROC/AUPRC (patient bootstrap 2,000) and paired DeLong of arm A maps vs GMIC zero-shot, End2end and arm B retrained GMIC"
+expectation = "pre-registered: A below GMIC zero-shot on CMMD mass CC (DeLong p<0.05); CBIS lower CI bound vs 0.5 reported"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/real_eval.py"

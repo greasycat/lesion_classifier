@@ -1,0 +1,4 @@
+purpose     = "per-epoch selection NLL and chosen checkpoint, Wu-label net"
+expectation = "selection NLL far below 0.693"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/train.py --model wu"

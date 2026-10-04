@@ -1,0 +1,4 @@
+purpose     = "per test image x view x ladder map x pixel set sums (n, NLL, Brier, sum p, lesion-pixel sums, max p)"
+expectation = "the source for every pooled/per-image/paired number in msynth_results.json"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/calib_eval.py"

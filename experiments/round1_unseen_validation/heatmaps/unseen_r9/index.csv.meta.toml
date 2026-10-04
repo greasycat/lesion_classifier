@@ -1,0 +1,4 @@
+purpose     = "6 example A L5 / B B1 heatmaps on U1 (full-view cal fits) with per-map max/mean p"
+expectation = "A high-p core smaller than the 9 mm outline"
+created     = 2026-10-03
+produced_by = "scripts/viz/heatmaps.py --manifest manifests/msynth/unseen_r9.csv --out-dir ... --images ..."

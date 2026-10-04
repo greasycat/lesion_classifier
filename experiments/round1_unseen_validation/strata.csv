@@ -1,0 +1,83 @@
+dataset,arm,map,factor,level,n_pos,n_neg,negatives,auroc,W_nll_lesion_imgs,W_brier_lesion_imgs,Bx_nll,Bx_brier,mean_lesion_px_p,median_area_ratio,W_nll_all_imgs,false_area_mm2_mean
+unseen_r9_all,A,L5,lesion_radius_mm,9.0,180,60,all negatives of the dataset,0.991481,0.0336155,0.0104077,0.287109,0.0891716,0.418082,0.45243,0.0253966,5.38643
+unseen_r9_all,A,L5,lesion_density,1.0,60,60,all negatives of the dataset,0.991111,0.0328026,0.0101993,0.279219,0.0870899,0.427449,0.458948,0.0167723,5.38643
+unseen_r9_all,A,L5,lesion_density,1.06,60,60,all negatives of the dataset,0.991389,0.0336945,0.0104416,0.288112,0.0895734,0.415667,0.449736,0.0172181,5.38643
+unseen_r9_all,A,L5,lesion_density,1.1,60,60,all negatives of the dataset,0.991944,0.0343494,0.0105821,0.293996,0.0908514,0.411131,0.44722,0.0175456,5.38643
+unseen_r9_all,A,L5,dose_pct,100,180,60,negatives with dose_pct=100,0.991481,0.0336155,0.0104077,0.287109,0.0891716,0.418082,0.45243,0.0253966,5.38643
+unseen_r9_all,A,L5,breast_density,fatty,90,30,negatives with breast_density=fatty,0.999259,0.0273869,0.00863946,0.28452,0.089856,0.408474,0.427317,0.0206235,3.32857
+unseen_r9_all,A,L5,breast_density,scattered,90,30,negatives with breast_density=scattered,0.987778,0.0432456,0.0131415,0.289703,0.0884859,0.427761,0.466448,0.0327729,7.4443
+unseen_ld11_lowdose_all,A,L5,lesion_radius_mm,5.0,240,240,all negatives of the dataset,0.922847,0.015767,0.00423523,0.158699,0.0453836,0.619686,1.22768,0.00899583,15.4525
+unseen_ld11_lowdose_all,A,L5,lesion_radius_mm,7.0,240,240,all negatives of the dataset,0.964063,0.0214357,0.00609721,0.163039,0.0479113,0.628063,0.917017,0.0118295,15.4525
+unseen_ld11_lowdose_all,A,L5,lesion_density,1.1,480,240,all negatives of the dataset,0.943455,0.0186014,0.00516622,0.161214,0.0468484,0.625246,0.979911,0.0131418,15.4525
+unseen_ld11_lowdose_all,A,L5,dose_pct,20,240,120,negatives with dose_pct=20,0.905312,0.0242886,0.00662008,0.214242,0.0604491,0.512079,0.759633,0.0168864,14.5406
+unseen_ld11_lowdose_all,A,L5,dose_pct,60,240,120,negatives with dose_pct=60,0.985139,0.0129142,0.00371236,0.108187,0.0332476,0.738414,1.04772,0.00939719,16.3644
+unseen_ld11_lowdose_all,A,L5,breast_density,dense,120,60,negatives with breast_density=dense,0.788611,0.0577412,0.0157322,0.295636,0.0832624,0.296436,0.439272,0.0403393,22.8257
+unseen_ld11_lowdose_all,A,L5,breast_density,fatty,120,60,negatives with breast_density=fatty,0.999722,0.00537111,0.00162751,0.0810736,0.0250248,0.826755,1.09994,0.00366083,2.26797
+unseen_ld11_lowdose_all,A,L5,breast_density,hetero,120,60,negatives with breast_density=hetero,0.924444,0.0329869,0.00922649,0.179293,0.0528049,0.550021,0.872526,0.0235639,21.0422
+unseen_ld11_lowdose_all,A,L5,breast_density,scattered,120,60,negatives with breast_density=scattered,0.987778,0.0104457,0.0028128,0.090649,0.0267907,0.820131,1.17668,0.00766893,15.674
+unseen_r9_all,B,B1,lesion_radius_mm,9.0,180,60,all negatives of the dataset,1,0.077174,0.020785,0.649526,0.17656,0.1107,0.400755,0.0584859,25.2071
+unseen_r9_all,B,B1,lesion_density,1.0,60,60,all negatives of the dataset,1,0.0665802,0.0200523,0.56003,0.170675,0.149549,0.498719,0.0345036,25.2071
+unseen_r9_all,B,B1,lesion_density,1.06,60,60,all negatives of the dataset,1,0.0780839,0.0209765,0.655389,0.177611,0.107815,0.426514,0.0402548,25.2071
+unseen_r9_all,B,B1,lesion_density,1.1,60,60,all negatives of the dataset,1,0.086858,0.021326,0.733158,0.181394,0.0747365,0.308325,0.0446413,25.2071
+unseen_r9_all,B,B1,dose_pct,100,180,60,negatives with dose_pct=100,1,0.077174,0.020785,0.649526,0.17656,0.1107,0.400755,0.0584859,25.2071
+unseen_r9_all,B,B1,breast_density,fatty,90,30,negatives with breast_density=fatty,1,0.064154,0.0172074,0.654181,0.176984,0.116079,0.456947,0.0485938,23.8074
+unseen_r9_all,B,B1,breast_density,scattered,90,30,negatives with breast_density=scattered,1,0.0973042,0.0263162,0.644862,0.176135,0.105282,0.361937,0.0737729,26.6068
+unseen_ld11_lowdose_all,B,B1,lesion_radius_mm,5.0,240,240,all negatives of the dataset,0.876823,0.0410653,0.0104183,0.408089,0.108367,0.181671,0.883283,0.0221832,24.3865
+unseen_ld11_lowdose_all,B,B1,lesion_radius_mm,7.0,240,240,all negatives of the dataset,0.948299,0.0633875,0.0179669,0.46975,0.136159,0.212126,0.821283,0.0333417,24.3865
+unseen_ld11_lowdose_all,B,B1,lesion_density,1.1,480,240,all negatives of the dataset,0.912561,0.0522264,0.0141926,0.44382,0.124472,0.201886,0.851477,0.0359158,24.3865
+unseen_ld11_lowdose_all,B,B1,dose_pct,20,240,120,negatives with dose_pct=20,0.86941,0.0577755,0.014655,0.498328,0.129167,0.171115,0.622982,0.0394686,21.1342
+unseen_ld11_lowdose_all,B,B1,dose_pct,60,240,120,negatives with dose_pct=60,0.950382,0.0466772,0.0137302,0.389312,0.119777,0.232658,0.949978,0.032363,27.6387
+unseen_ld11_lowdose_all,B,B1,breast_density,dense,120,60,negatives with breast_density=dense,0.789167,0.107916,0.0236092,0.552921,0.12456,0.0929023,0.357778,0.0734448,19.3571
+unseen_ld11_lowdose_all,B,B1,breast_density,fatty,120,60,negatives with breast_density=fatty,0.999583,0.0269978,0.00838742,0.380155,0.122686,0.242282,1.27203,0.0186,22.5651
+unseen_ld11_lowdose_all,B,B1,breast_density,hetero,120,60,negatives with breast_density=hetero,0.856389,0.0860422,0.0229401,0.459236,0.126743,0.195158,0.604073,0.0591568,25.0895
+unseen_ld11_lowdose_all,B,B1,breast_density,scattered,120,60,negatives with breast_density=scattered,0.980972,0.0429049,0.013267,0.384421,0.123911,0.275113,1.33368,0.0298485,30.5341
+test_p50,A,L5,lesion_radius_mm,5.0,435,600,all negatives of the dataset,0.882015,0.0213421,0.00514241,0.219688,0.0548905,0.512155,1.00166,0.0102832,15.4952
+test_p50,A,L5,lesion_radius_mm,7.0,165,600,all negatives of the dataset,0.990232,0.0155015,0.00468773,0.118605,0.0366922,0.705115,0.944496,0.00513593,15.4952
+test_p50,A,L5,lesion_density,1.0,369,600,all negatives of the dataset,0.870849,0.0240182,0.00582238,0.234411,0.0587026,0.486488,0.747178,0.0105141,15.4952
+test_p50,A,L5,lesion_density,1.06,106,600,all negatives of the dataset,0.962233,0.016099,0.00460254,0.13804,0.0408644,0.667464,0.963133,0.00428897,15.4952
+test_p50,A,L5,lesion_density,1.1,125,600,all negatives of the dataset,0.9898,0.0106329,0.0031,0.094347,0.0287113,0.782752,1.08166,0.0037793,15.4952
+test_p50,A,L5,dose_pct,20,66,120,negatives with dose_pct=20,0.772222,0.0308322,0.00716644,0.302384,0.0726483,0.29782,0.34255,0.0118622,14.5406
+test_p50,A,L5,dose_pct,40,62,120,negatives with dose_pct=40,0.857661,0.0223823,0.00544423,0.224895,0.0575143,0.469074,0.926177,0.00924579,17.5726
+test_p50,A,L5,dose_pct,60,63,120,negatives with dose_pct=60,0.865079,0.0238498,0.00554135,0.244715,0.0591208,0.474653,0.7837,0.00970256,16.3644
+test_p50,A,L5,dose_pct,80,62,120,negatives with dose_pct=80,0.888575,0.0227545,0.00516527,0.235899,0.055451,0.504993,0.955546,0.009264,15.4616
+test_p50,A,L5,dose_pct,100,347,120,negatives with dose_pct=100,0.961912,0.01607,0.00444793,0.143184,0.0407989,0.674549,1.00641,0.0125163,13.5366
+test_p50,A,L5,breast_density,dense,146,150,negatives with breast_density=dense,0.734155,0.0574498,0.0142998,0.311296,0.0803843,0.279812,0.438913,0.0314904,25.4915
+test_p50,A,L5,breast_density,fatty,148,150,negatives with breast_density=fatty,0.997928,0.00471193,0.00140936,0.0769116,0.0232555,0.859834,1.16057,0.00244637,2.18029
+test_p50,A,L5,breast_density,hetero,151,150,negatives with breast_density=hetero,0.805916,0.0418007,0.0102912,0.249137,0.0635495,0.447566,0.596282,0.0232639,20.453
+test_p50,A,L5,breast_density,scattered,155,150,negatives with breast_density=scattered,0.974624,0.0111113,0.00285259,0.10913,0.0290547,0.772122,1.12724,0.00665077,13.8559
+test_p50,B,B1,lesion_radius_mm,5.0,435,600,all negatives of the dataset,0.829172,0.0419535,0.00974146,0.426937,0.103985,0.11069,0.503357,0.0196573,25.8847
+test_p50,B,B1,lesion_radius_mm,7.0,165,600,all negatives of the dataset,0.972394,0.0574702,0.0169399,0.436215,0.132013,0.176917,0.667103,0.0151831,25.8847
+test_p50,B,B1,lesion_density,1.0,369,600,all negatives of the dataset,0.816197,0.0462383,0.0107904,0.448288,0.109327,0.102613,0.444683,0.019702,25.8847
+test_p50,B,B1,lesion_density,1.06,106,600,all negatives of the dataset,0.931242,0.0488512,0.0134248,0.414563,0.118245,0.158204,0.684114,0.0101171,25.8847
+test_p50,B,B1,lesion_density,1.1,125,600,all negatives of the dataset,0.969973,0.0441958,0.0130157,0.395321,0.120949,0.206626,0.813465,0.0108343,25.8847
+test_p50,B,B1,dose_pct,20,66,120,negatives with dose_pct=20,0.675505,0.0535111,0.0106124,0.521552,0.107172,0.0674926,0.265087,0.0200901,21.1342
+test_p50,B,B1,dose_pct,40,62,120,negatives with dose_pct=40,0.807796,0.0402218,0.00939456,0.404466,0.100333,0.0964031,0.474877,0.0160336,27.2541
+test_p50,B,B1,dose_pct,60,63,120,negatives with dose_pct=60,0.838095,0.040461,0.0094061,0.409489,0.100765,0.0792968,0.462792,0.0162847,27.6387
+test_p50,B,B1,dose_pct,80,62,120,negatives with dose_pct=80,0.812634,0.042679,0.00957584,0.436146,0.102909,0.0921782,0.487514,0.0169137,26.792
+test_p50,B,B1,dose_pct,100,347,120,negatives with dose_pct=100,0.930283,0.0476452,0.0131143,0.421518,0.120232,0.166693,0.667103,0.0364725,26.6048
+test_p50,B,B1,breast_density,dense,146,150,negatives with breast_density=dense,0.722511,0.0867605,0.0200312,0.476068,0.114672,0.0658202,0.370478,0.0458287,25.4189
+test_p50,B,B1,breast_density,fatty,148,150,negatives with breast_density=fatty,0.990135,0.023807,0.00704974,0.364947,0.112943,0.212217,0.985662,0.012776,23.7394
+test_p50,B,B1,breast_density,hetero,151,150,negatives with breast_density=hetero,0.746932,0.0819983,0.0187907,0.484235,0.115289,0.106302,0.357404,0.0439233,26.0669
+test_p50,B,B1,breast_density,scattered,155,150,negatives with breast_density=scattered,0.913376,0.0395666,0.010631,0.397342,0.111583,0.167664,0.813465,0.0218106,28.3138
+unseen_r9_all,A,L5,matched,"U1 r9 (fatty+scattered, dose 100, ld all)",180,60,same dose (and breast densities) as the cell,0.991481,0.0336155,0.0104077,0.287109,0.0891716,0.418082,0.45243,0.0253966,5.38643
+unseen_r9_all,B,B1,matched,"U1 r9 (fatty+scattered, dose 100, ld all)",180,60,same dose (and breast densities) as the cell,1,0.077174,0.020785,0.649526,0.17656,0.1107,0.400755,0.0584859,25.2071
+test_p50,A,L5,matched,"test r7 (fatty+scattered, dose 100, ld all)",84,60,same dose (and breast densities) as the cell,1,0.00608572,0.00181843,0.0639803,0.0193765,0.848023,1.01593,0.00385393,5.38643
+test_p50,B,B1,matched,"test r7 (fatty+scattered, dose 100, ld all)",84,60,same dose (and breast densities) as the cell,1,0.0386574,0.0120495,0.402477,0.128879,0.201227,0.804818,0.0235187,25.2071
+test_p50,A,L5,matched,"test r5 (fatty+scattered, dose 100, ld all)",98,60,same dose (and breast densities) as the cell,0.989626,0.0070818,0.00193552,0.0997737,0.0275874,0.841532,1.24555,0.00467464,5.38643
+test_p50,B,B1,matched,"test r5 (fatty+scattered, dose 100, ld all)",98,60,same dose (and breast densities) as the cell,0.964796,0.0270573,0.00755818,0.369699,0.108159,0.222968,1.20159,0.0177029,25.2071
+unseen_ld11_lowdose_all,A,L5,matched,U2 ld1.1 r5 dose 20,120,120,same dose (and breast densities) as the cell,0.875764,0.0184478,0.00477201,0.189567,0.0515666,0.543911,1.06875,0.0102665,14.5406
+unseen_ld11_lowdose_all,B,B1,matched,U2 ld1.1 r5 dose 20,120,120,same dose (and breast densities) as the cell,0.838681,0.0435262,0.0105331,0.438003,0.109765,0.167748,0.760156,0.0231943,21.1342
+test_p50,A,L5,matched,test ld1.0 r5 dose 20 (training had ld1.0 r5 low dose),66,120,same dose (and breast densities) as the cell,0.772222,0.0308322,0.00716644,0.302384,0.0726483,0.29782,0.34255,0.0118622,14.5406
+test_p50,B,B1,matched,test ld1.0 r5 dose 20 (training had ld1.0 r5 low dose),66,120,same dose (and breast densities) as the cell,0.675505,0.0535111,0.0106124,0.521552,0.107172,0.0674926,0.265087,0.0200901,21.1342
+unseen_ld11_lowdose_all,A,L5,matched,U2 ld1.1 r5 dose 60,120,120,same dose (and breast densities) as the cell,0.972361,0.0130863,0.00369846,0.127832,0.0392005,0.695461,1.28585,0.00772518,16.3644
+unseen_ld11_lowdose_all,B,B1,matched,U2 ld1.1 r5 dose 60,120,120,same dose (and breast densities) as the cell,0.910903,0.0386044,0.0103035,0.378175,0.106969,0.195594,1.07192,0.0211721,27.6387
+test_p50,A,L5,matched,test ld1.0 r5 dose 60,63,120,same dose (and breast densities) as the cell,0.865079,0.0238498,0.00554135,0.244715,0.0591208,0.474653,0.7837,0.00970256,16.3644
+test_p50,B,B1,matched,test ld1.0 r5 dose 60,63,120,same dose (and breast densities) as the cell,0.838095,0.040461,0.0094061,0.409489,0.100765,0.0792968,0.462792,0.0162847,27.6387
+unseen_ld11_lowdose_all,A,L5,matched,U2 ld1.1 r7 dose 20,120,120,same dose (and breast densities) as the cell,0.934861,0.0301294,0.00846815,0.232148,0.0668951,0.495954,0.686028,0.0161059,14.5406
+unseen_ld11_lowdose_all,B,B1,matched,U2 ld1.1 r7 dose 20,120,120,same dose (and breast densities) as the cell,0.900139,0.0720249,0.0187768,0.542106,0.143246,0.17282,0.605825,0.0374402,21.1342
+unseen_ld11_lowdose_all,A,L5,matched,U2 ld1.1 r7 dose 60,120,120,same dose (and breast densities) as the cell,0.997917,0.012742,0.00372627,0.0939307,0.0289276,0.760171,0.988723,0.00755307,16.3644
+unseen_ld11_lowdose_all,B,B1,matched,U2 ld1.1 r7 dose 60,120,120,same dose (and breast densities) as the cell,0.989861,0.0547501,0.017157,0.397394,0.129071,0.251433,0.923891,0.0292431,27.6387
+test_p50,A,L5,matched,test ld1.1 r5 dose 100,63,120,same dose (and breast densities) as the cell,0.981217,0.0105959,0.0030552,0.113328,0.0343857,0.753963,1.27428,0.00518491,13.5366
+test_p50,B,B1,matched,test ld1.1 r5 dose 100,63,120,same dose (and breast densities) as the cell,0.949339,0.035359,0.00976794,0.380098,0.110004,0.219187,0.952013,0.0152253,26.6048
+test_p50,A,L5,matched,test ld1.1 r7 dose 100,62,120,same dose (and breast densities) as the cell,0.999597,0.010674,0.00314968,0.0803007,0.024512,0.797632,0.994935,0.0050102,13.5366
+test_p50,B,B1,matched,test ld1.1 r7 dose 100,62,120,same dose (and breast densities) as the cell,0.993683,0.0539937,0.0166168,0.406586,0.129049,0.200134,0.698354,0.0208543,26.6048

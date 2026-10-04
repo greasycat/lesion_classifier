@@ -1,0 +1,4 @@
+purpose     = "round-1 unseen validation metrics: refit checks, in-distribution re-read, unseen p50/p10 views for A L5, B B1, A L3, paired A vs B, matched strata"
+expectation = "calibrators fit on cal only reproduce saved fits; numbers computed with each arm's calib_eval functions"
+created     = 2026-10-03
+produced_by = "scripts/unseen/eval_unseen.py"

@@ -1,0 +1,4 @@
+purpose     = "real-data image AUROC/AUPRC with patient bootstrap CIs, paired DeLong, sens/spec at the M-SYNTH operating point"
+expectation = "P7"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/real_eval.py"

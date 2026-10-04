@@ -1,0 +1,29 @@
+  msynth 300/2700 10s
+  msynth 600/2700 20s
+  msynth 900/2700 29s
+  msynth 1200/2700 39s
+  msynth 1500/2700 48s
+  msynth 1800/2700 58s
+  msynth 2100/2700 67s
+  msynth 2400/2700 77s
+  msynth 2700/2700 86s
+{
+ "holdout_model": {
+  "n_ld1_dose100_lesions": 240,
+  "n_lesion_free_dose100": 120,
+  "mean_lesion_px_p": 0.43470584244369176,
+  "background_mean_p": 0.00017669509338330487,
+  "lesion_over_background": 2460.203246847856,
+  "median_image_mean_lesion_p": 0.484052836894989,
+  "image_auroc_topN": 0.9229861111111111
+ },
+ "main_model": {
+  "n_ld1_dose100_lesions": 240,
+  "n_lesion_free_dose100": 120,
+  "mean_lesion_px_p": 0.4239915272598756,
+  "background_mean_p": 0.0008488965611269885,
+  "lesion_over_background": 499.46194468851155,
+  "median_image_mean_lesion_p": 0.4880671054124832,
+  "image_auroc_topN": 0.9305902777777778
+ }
+}

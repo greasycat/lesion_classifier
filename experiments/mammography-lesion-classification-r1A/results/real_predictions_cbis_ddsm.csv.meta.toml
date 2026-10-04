@@ -1,0 +1,4 @@
+purpose     = "per real image scores of arm A maps and the reference models, side by side"
+expectation = "scored only, never fitted"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/real_eval.py"

@@ -1,0 +1,4 @@
+purpose     = "per-image QC of the shared M-SYNTH breast masks (per-phantom dose-100 majority mask; own-threshold IoU, dim-render flag)"
+expectation = "dose-100 masks of one phantom agree within 3% in area; low-dose own-threshold masks may leak (low IoU), which is why the phantom mask is used"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_breast_masks.py"

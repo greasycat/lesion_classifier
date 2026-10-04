@@ -1,0 +1,4 @@
+purpose     = "U2 unseen set: lesion density 1.1 at dose 20/60, r 5/7 mm, all breast densities, test-split phantoms"
+expectation = "720 images, 480 lesion-present; the 240 lesion-absent images are pixel-identical to test negatives"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_unseen.py"

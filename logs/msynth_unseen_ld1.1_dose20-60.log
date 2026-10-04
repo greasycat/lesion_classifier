@@ -1,0 +1,53 @@
+phantom filter: 240 phantoms from manifests/msynth/phantoms.csv (split=test)
+image zips: 16 (~4800 images), mask zips: 0 (~0 masks)
+estimated size ~21 GB (before skipping finished cases); free 670 GB at /data/1TB/breasts/msynth
+images ld1.1 dose20 r5.0 fatty: 60 cases, 60 to fetch
+  ld1.1/dose20/r5.0/fatty: 50/60
+  ld1.1/dose20/r5.0/fatty: 60/60
+images ld1.1 dose60 r5.0 fatty: 60 cases, 60 to fetch
+  ld1.1/dose60/r5.0/fatty: 50/60
+  ld1.1/dose60/r5.0/fatty: 60/60
+images ld1.1 dose20 r7.0 fatty: 60 cases, 60 to fetch
+  ld1.1/dose20/r7.0/fatty: 50/60
+  ld1.1/dose20/r7.0/fatty: 60/60
+images ld1.1 dose60 r7.0 fatty: 60 cases, 60 to fetch
+  ld1.1/dose60/r7.0/fatty: 50/60
+  ld1.1/dose60/r7.0/fatty: 60/60
+images ld1.1 dose20 r5.0 scattered: 60 cases, 60 to fetch
+  ld1.1/dose20/r5.0/scattered: 50/60
+  ld1.1/dose20/r5.0/scattered: 60/60
+images ld1.1 dose60 r5.0 scattered: 60 cases, 60 to fetch
+  ld1.1/dose60/r5.0/scattered: 50/60
+  ld1.1/dose60/r5.0/scattered: 60/60
+images ld1.1 dose20 r7.0 scattered: 60 cases, 60 to fetch
+  ld1.1/dose20/r7.0/scattered: 50/60
+  ld1.1/dose20/r7.0/scattered: 60/60
+images ld1.1 dose60 r7.0 scattered: 60 cases, 60 to fetch
+  ld1.1/dose60/r7.0/scattered: 50/60
+  ld1.1/dose60/r7.0/scattered: 60/60
+images ld1.1 dose20 r5.0 hetero: 60 cases, 60 to fetch
+  ld1.1/dose20/r5.0/hetero: 50/60
+  ld1.1/dose20/r5.0/hetero: 60/60
+images ld1.1 dose60 r5.0 hetero: 60 cases, 60 to fetch
+  ld1.1/dose60/r5.0/hetero: 50/60
+  ld1.1/dose60/r5.0/hetero: 60/60
+images ld1.1 dose20 r7.0 hetero: 60 cases, 60 to fetch
+  ld1.1/dose20/r7.0/hetero: 50/60
+  ld1.1/dose20/r7.0/hetero: 60/60
+images ld1.1 dose60 r7.0 hetero: 60 cases, 60 to fetch
+  ld1.1/dose60/r7.0/hetero: 50/60
+  ld1.1/dose60/r7.0/hetero: 60/60
+images ld1.1 dose20 r5.0 dense: 60 cases, 60 to fetch
+  ld1.1/dose20/r5.0/dense: 50/60
+  ld1.1/dose20/r5.0/dense: 60/60
+images ld1.1 dose60 r5.0 dense: 60 cases, 60 to fetch
+  ld1.1/dose60/r5.0/dense: 50/60
+  ld1.1/dose60/r5.0/dense: 60/60
+images ld1.1 dose20 r7.0 dense: 60 cases, 60 to fetch
+  ld1.1/dose20/r7.0/dense: 50/60
+  ld1.1/dose20/r7.0/dense: 60/60
+images ld1.1 dose60 r7.0 dense: 60 cases, 60 to fetch
+  ld1.1/dose60/r7.0/dense: 50/60
+  ld1.1/dose60/r7.0/dense: 60/60
+manifest: 13320 rows -> /data/1TB/breasts/msynth/manifest_images.csv
+manifest: 1260 rows -> /data/1TB/breasts/msynth/manifest_masks.csv

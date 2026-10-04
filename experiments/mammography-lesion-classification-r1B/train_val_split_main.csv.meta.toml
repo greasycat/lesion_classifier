@@ -1,0 +1,4 @@
+purpose     = "train / train_val (5% phantom hold-out, stratified density x presence) assignment for the main retrain"
+expectation = "no phantom appears in both subsets; cal/test phantoms never appear"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/train.py --tag main"

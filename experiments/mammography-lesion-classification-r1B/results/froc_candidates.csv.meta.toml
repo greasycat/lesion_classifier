@@ -1,0 +1,4 @@
+purpose     = "NMS candidates (3x3 local maxima of the 46x30 saliency) with calibrated scores and native positions"
+expectation = "FROC sens rises with FP/image; identical for monotone calibrators within an image"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

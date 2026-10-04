@@ -1,0 +1,4 @@
+purpose     = "p<0.1 reliability diagram (log axes, 20 equal-mass bins, phantom bootstrap band), W pixels, test_full"
+expectation = "B0 bottom bins near the diagonal on average (P1/P2 signature); B-raw far off"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

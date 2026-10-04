@@ -1,0 +1,4 @@
+purpose     = "all M-SYNTH results of arm A: priors, BCTS mechanism regression, EM/BBSE, ladder L0-L5 metrics per view and pixel set, paired phantom bootstrap + Holm, A vs B, strata, hold-out"
+expectation = "P1-P6 of designs/A.toml; refuted by R1-R6 (e.g. R2: L4 W NLL >15% worse than L5 or p<0.1 reliability misses the band in >3/10 bins)"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/calib_eval.py"

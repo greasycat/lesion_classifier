@@ -1,0 +1,21 @@
+{
+ "n_cells": 2269,
+ "n_images": 120,
+ "pearson_r": 0.9851693919326808,
+ "median_diff_fcn_minus_crop": 0.0,
+ "median_abs_diff": 0.8984375,
+ "by_label": {
+  "0": {
+   "n": 1440,
+   "median_diff": 0.59375,
+   "mean_z_crop": -7.374087660842472,
+   "mean_z_fcn": -6.576061089833577
+  },
+  "1": {
+   "n": 829,
+   "median_diff": -1.17578125,
+   "mean_z_crop": 5.887620693524295,
+   "mean_z_fcn": 4.621926789692141
+  }
+ }
+}

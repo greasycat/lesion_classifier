@@ -1,0 +1,17 @@
+fit samples 12262693 (3659140 lesion px) in 3s
+ho {"aff": {"a": 0.40122489260366573, "c": -3.9240409901078013}, "B1": {"a": 0.5936418619078809, "b": -0.21483992553309286, "c": -3.29464882970721}, "iso": {"n_thresholds": 1026, "n_steps": 513}, "n_samples": 12262693, "n_lesion_px": 3659140, "n_images": 540, "fit_wnll": {"raw": 0.1329550798898407, "aff": 0.02476556870891545, "B1": 0.023326140422559573, "iso": 0.022750898630803096}}
+  maps 200/1320 3s
+  maps 400/1320 7s
+  maps 600/1320 11s
+  maps 800/1320 14s
+  maps 1000/1320 17s
+  maps 1200/1320 21s
+fit samples 12262693 (3659140 lesion px) in 3s
+ho {"aff": {"a": 0.2819035110878572, "c": -5.088179447625495}, "B1": {"a": 0.5177921634831326, "b": -0.2487426291738797, "c": -4.2304320846325085}, "iso": {"n_thresholds": 908, "n_steps": 454}, "n_samples": 12262693, "n_lesion_px": 3659140, "n_images": 540, "fit_wnll": {"raw": 0.4154414245822, "aff": 0.02467676555297169, "B1": 0.022296026650515013, "iso": 0.022856892361827006}}
+  maps 200/1320 4s
+  maps 400/1320 8s
+  maps 600/1320 11s
+  maps 800/1320 14s
+  maps 1000/1320 17s
+  maps 1200/1320 21s
+added holdout_ld1 to /home/rongfei/WorkSpace/phd/vision/classifiers/experiments/mammography-lesion-classification-r1B/results/msynth_results_main.json

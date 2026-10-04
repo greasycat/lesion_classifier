@@ -1,0 +1,2 @@
+main: best.pt from step {'fusion_bce': 0.4729682505130768, 'auroc': 0.8637, 'n': 300, 'step': 3000, 'epoch_end': 3}
+  msynth 500/960 10s

@@ -1,0 +1,4 @@
+purpose     = "per-image calibrated image-level probabilities (uncal, T, T+b, iso, prior-shift) per test view"
+expectation = "T+b beats T in NLL on test_p10 (P5)"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

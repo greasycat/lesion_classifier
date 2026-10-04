@@ -1,0 +1,4 @@
+purpose     = "per M-SYNTH test image top-N (5 mm disc) mean calibrated pixel score per ladder map and view"
+expectation = "image AUROC of lesion presence well above 0.5"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/calib_eval.py"

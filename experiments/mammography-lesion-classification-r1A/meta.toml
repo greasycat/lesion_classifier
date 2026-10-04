@@ -1,0 +1,38 @@
+slug        = "mammography-lesion-classification-r1A"
+title       = "Round 1, arm A: prior-corrected patch lesion maps (Wu-label vs centre-pixel nets, map ladder L0-L5)"
+status      = "active"
+started_at  = 2026-10-03
+planned_at  = 2026-10-03
+design      = "research/mammography-lesion-classification/round-1/designs/A.toml"
+plan        = "research/mammography-lesion-classification/round-1/plan.md"
+hypothesis  = "Low-tail miscalibration of a patch lesion map = (i) a constant label-shift log-odds offset from balanced training plus (ii) area inflation from a window-to-pixel label mismatch; a centre-pixel-label patch net trained with class-conditionally uniform sampling, shifted by the analytic log-prior to the declared pixel prevalence and stitched with a tent/bilinear kernel, is calibrated on M-SYNTH test (p<=0.2) WITHOUT any fitted calibrator, the Wu-label map is not, and both patch maps beat calibrated GMIC (arm B) on pixel NLL and Brier."
+baseline    = "Wu 2019 patch map (L0) and calibrated GMIC saliency (arm B: B0-aff/B0-iso/B1) on M-SYNTH maps; GMIC zero-shot (top-1, 5-ensemble), Shen 2019 End2end and arm B retrained GMIC on real data"
+
+[metric]
+real_primary = "image-level AUROC (score = mean of top-N calibrated breast pixels, N = 5 mm disc), 95% CI from 2,000 patient-level bootstrap replicates, AUPRC, paired DeLong; CBIS-DDSM Mass-Test CC and CMMD mass CC"
+map_primary  = "pixel NLL and Brier on W (all breast pixels, background included) and Bx (lesion box dilated 8 mm), test_p05/p10/p20 (p50, full reported); paired phantom bootstrap 2,000; Holm over L4 vs L5, L3 vs L3b, L5 vs B"
+secondary    = ["ACE15 (equal-mass) and count-weighted aECE15", "per-image area ratio sum(p)/mask area", "Barfoot per-image reliability", "lesion-free per-image NLL/Brier/false area/max p", "p<0.1 reliability, 10 equal-mass logit bins, phantom bootstrap band", "PxAP", "FROC (NMS)", "BCTS bias vs analytic logit(pi_t) slope", "Saerens EM / BBSE prior recovery", "strata", "ld1.0 hold-out"]
+
+[config]
+init             = "third_party/GMIC sample_model_1.p dn_resnet (local network ResNet-18), conv1 summed over its 3 identical input channels; 1x1-conv binary head"
+crop_px          = 256
+sampling         = "1:1, class-conditionally uniform centres (pi_s = 0.5); item = 8 pos crops from one image + 8 neg crops from another, images drawn proportional to their centre counts"
+centre_target    = "crop target pixel at (144,144) = centre of output cell (4,4) (stride 32)"
+wu_label         = "window [c-128, c+128) positive iff it contains a lesion pixel; population = windows containing a breast pixel"
+optimiser        = "AdamW wd 0.01, batch 64, epoch 0 head-only lr 1e-4, then all layers lr 3e-5 cosine; fp16 AMP"
+epochs           = 15
+crops_per_epoch  = 67200
+augment          = "h/v flip, contrast x U(0.9,1.1), Gaussian noise sd U(0,0.1) (standardised units)"
+standardisation  = "non-breast -> raw 0, then (x - mean_breast)/std_breast"
+breast_mask      = "shared M-SYNTH breast masks (scripts/prep/msynth_breast_masks.py), same as arm B"
+inference        = "Wu: 128-px lattice of 256 windows; centre: FCN stride 32, bilinear upsampling of cell probabilities"
+model_selection  = "NLL on 4,096 fixed balanced cal_p50 crops"
+bx_dilation_mm   = 8
+bootstrap        = "phantom level (M-SYNTH), patient level (real), 2,000 replicates, seed 0"
+real_spacing     = "CMMD from manifest (0.0941 mm); CBIS-DDSM has no spacing tag, assumed 0.05 mm"
+
+[links]
+code    = "scripts/patch_msynth/"
+readme  = "experiments/mammography-lesion-classification-r1A/README.md"
+results = ["experiments/mammography-lesion-classification-r1A/results/msynth_results.json", "experiments/mammography-lesion-classification-r1A/results/real_results.json"]
+logs    = "logs/mammography-lesion-classification-r1A_*.log"

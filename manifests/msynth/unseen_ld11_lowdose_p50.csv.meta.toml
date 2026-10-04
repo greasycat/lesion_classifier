@@ -1,0 +1,4 @@
+purpose     = "U2 prevalence view p=0.5"
+expectation = "480 images, 240 lesion-present"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_unseen.py"

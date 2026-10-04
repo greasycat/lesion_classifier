@@ -1,0 +1,82 @@
+{
+ "seed": 0,
+ "sets": {
+  "unseen_r9": {
+   "raw_rows": 360,
+   "raw_lesion_present": 180,
+   "images": 240,
+   "lesion_present": 180,
+   "phantoms": 120,
+   "all_phantoms_split_test": true,
+   "prevalence": 0.75,
+   "overlap": {
+    "lesion_absent_images": 60,
+    "lesion_absent_pixel_identical_to_existing_manifest_image": 60,
+    "of_which_in_test_split": 60,
+    "lesion_present_pixel_identical_to_existing": 0,
+    "lesion_present_path_in_existing": 0
+   },
+   "views": {
+    "unseen_r9_p50": {
+     "images": 120,
+     "lesion_present": 60,
+     "prevalence": 0.5,
+     "phantoms": 103,
+     "flag_few_positives": false
+    },
+    "unseen_r9_p10": {
+     "images": 67,
+     "lesion_present": 7,
+     "prevalence": 0.1045,
+     "phantoms": 67,
+     "flag_few_positives": true
+    }
+   }
+  },
+  "unseen_ld11_lowdose": {
+   "raw_rows": 960,
+   "raw_lesion_present": 480,
+   "images": 720,
+   "lesion_present": 480,
+   "phantoms": 240,
+   "all_phantoms_split_test": true,
+   "prevalence": 0.6667,
+   "overlap": {
+    "lesion_absent_images": 240,
+    "lesion_absent_pixel_identical_to_existing_manifest_image": 240,
+    "of_which_in_test_split": 240,
+    "lesion_present_pixel_identical_to_existing": 0,
+    "lesion_present_path_in_existing": 0
+   },
+   "views": {
+    "unseen_ld11_lowdose_p50": {
+     "images": 480,
+     "lesion_present": 240,
+     "prevalence": 0.5,
+     "phantoms": 232,
+     "flag_few_positives": false
+    },
+    "unseen_ld11_lowdose_p10": {
+     "images": 267,
+     "lesion_present": 27,
+     "prevalence": 0.1011,
+     "phantoms": 146,
+     "flag_few_positives": true
+    }
+   }
+  }
+ },
+ "breast_masks": {
+  "new_mask_files": 960,
+  "already_present": 0,
+  "own_iou_median": 0.9996,
+  "own_iou_min": 0.5297,
+  "own_iou_lt_0.95": 1,
+  "dim_renders": 0,
+  "dose100_own_over_phantom_area_range": [
+   0.9801,
+   1.0136
+  ],
+  "dose100_outside_tol": []
+ }
+}

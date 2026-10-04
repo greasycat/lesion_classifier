@@ -1,0 +1,4 @@
+purpose     = "Shen 2019 DDSM test patient IDs (meta-repo Supp. Table S1), for the End2end leakage restriction"
+expectation = "188 IDs; restriction feasible only if enough CBIS Mass-Test CC images belong to them"
+created     = 2026-10-03
+produced_by = "hand-added (extracted from library 4b437c60e599 text)"

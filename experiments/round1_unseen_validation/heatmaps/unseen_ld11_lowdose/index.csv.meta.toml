@@ -1,0 +1,4 @@
+purpose     = "6 example A L5 / B B1 heatmaps on U2 (full-view cal fits) with per-map max/mean p"
+expectation = "dose-20 dense lesions weakest"
+created     = 2026-10-03
+produced_by = "scripts/viz/heatmaps.py --manifest manifests/msynth/unseen_ld11_lowdose.csv --out-dir ... --images ..."

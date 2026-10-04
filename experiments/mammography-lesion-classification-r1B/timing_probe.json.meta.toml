@@ -1,0 +1,4 @@
+purpose     = "50-iteration training timing probe (sec/image, epoch hours, peak memory) used to set the epoch count"
+expectation = "about 3 epochs must fit in ~1.5 GPU-h; if not, the hold-out retrain is dropped first"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/train.py --probe 50"

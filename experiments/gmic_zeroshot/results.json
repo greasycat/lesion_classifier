@@ -1,0 +1,208 @@
+{
+  "gmic_commit": "594029efe6184bcca3a151fa1dd46c5fd620cb25",
+  "weights": [
+    "third_party/GMIC/models/sample_model_1.p",
+    "third_party/GMIC/models/sample_model_2.p",
+    "third_party/GMIC/models/sample_model_3.p",
+    "third_party/GMIC/models/sample_model_4.p",
+    "third_party/GMIC/models/sample_model_5.p"
+  ],
+  "percent_t": {
+    "1": 0.02,
+    "2": 0.03,
+    "3": 0.03,
+    "4": 0.05,
+    "5": 0.1
+  },
+  "input_size": [
+    2944,
+    1920
+  ],
+  "score": "mean over 5 models of malignant output",
+  "primary": "native_ensemble",
+  "bootstrap": {
+    "n": 2000,
+    "unit": "patient_id",
+    "seed": 0,
+    "ci": "percentile 2.5/97.5"
+  },
+  "load_state_dict": [
+    {
+      "missing": [],
+      "unexpected": [
+        "shared_rep_filter.weight"
+      ]
+    },
+    {
+      "missing": [],
+      "unexpected": [
+        "shared_rep_filter.weight"
+      ]
+    },
+    {
+      "missing": [],
+      "unexpected": [
+        "shared_rep_filter.weight"
+      ]
+    },
+    {
+      "missing": [],
+      "unexpected": [
+        "shared_rep_filter.weight"
+      ]
+    },
+    {
+      "missing": [],
+      "unexpected": [
+        "shared_rep_filter.weight"
+      ]
+    }
+  ],
+  "selftest_max_abs_diff_vs_readme": 0.05130000000000001,
+  "torch": "2.11.0+cu128",
+  "limit": 0,
+  "sets": {
+    "cbis_ddsm": {
+      "n_images": 170,
+      "n_patients": 162,
+      "n_malignant": 66,
+      "n_benign": 104,
+      "orientation_disagree_with_laterality": 58,
+      "crop_errors": 0,
+      "native_ensemble": {
+        "auroc": 0.5222902097902098,
+        "ci95": [
+          0.4331131782593552,
+          0.6106947423066448
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "fit_ensemble": {
+        "auroc": 0.6005244755244755,
+        "ci95": [
+          0.5120763446830922,
+          0.6871104036930321
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model1": {
+        "auroc": 0.504516317016317,
+        "ci95": [
+          0.4153610371402848,
+          0.5906740521319932
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model2": {
+        "auroc": 0.5527389277389277,
+        "ci95": [
+          0.4615421523623475,
+          0.6420073686380283
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model3": {
+        "auroc": 0.5368589743589743,
+        "ci95": [
+          0.4436630679432757,
+          0.6197549060953665
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model4": {
+        "auroc": 0.4865967365967366,
+        "ci95": [
+          0.3962566105246223,
+          0.5769607549333323
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model5": {
+        "auroc": 0.5179195804195805,
+        "ci95": [
+          0.421236726033697,
+          0.6082504033041503
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      }
+    },
+    "cmmd": {
+      "n_images": 1149,
+      "n_patients": 1095,
+      "n_malignant": 737,
+      "n_benign": 412,
+      "orientation_disagree_with_laterality": 1,
+      "crop_errors": 0,
+      "native_ensemble": {
+        "auroc": 0.6619906864617776,
+        "ci95": [
+          0.631300092831087,
+          0.6932702232622439
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "fit_ensemble": {
+        "auroc": 0.6400900396516973,
+        "ci95": [
+          0.6071888747446563,
+          0.6721628332108215
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model1": {
+        "auroc": 0.652515775052364,
+        "ci95": [
+          0.6204409463704923,
+          0.684560092990919
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model2": {
+        "auroc": 0.6454779281000118,
+        "ci95": [
+          0.6146520750048922,
+          0.6772241892811358
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model3": {
+        "auroc": 0.6747358749061401,
+        "ci95": [
+          0.6441695534878515,
+          0.7052606431210483
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model4": {
+        "auroc": 0.6406070925162362,
+        "ci95": [
+          0.6087602968590319,
+          0.6732423652249452
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      },
+      "native_model5": {
+        "auroc": 0.6340500717946016,
+        "ci95": [
+          0.6028106679074142,
+          0.6669577864304119
+        ],
+        "n_boot_used": 2000,
+        "n_boot_skipped": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,116 @@
+image zips: 16 (~4800 images), mask zips: 0 (~0 masks)
+estimated size ~21 GB (before skipping finished cases); free 687 GB at /data/1TB/breasts/msynth
+images ld1.0 dose20 r5.0 fatty: 300 cases, 300 to fetch
+  ld1.0/dose20/r5.0/fatty: 50/300
+  ld1.0/dose20/r5.0/fatty: 100/300
+  ld1.0/dose20/r5.0/fatty: 150/300
+  ld1.0/dose20/r5.0/fatty: 200/300
+  ld1.0/dose20/r5.0/fatty: 250/300
+  ld1.0/dose20/r5.0/fatty: 300/300
+images ld1.0 dose40 r5.0 fatty: 300 cases, 300 to fetch
+  ld1.0/dose40/r5.0/fatty: 50/300
+  ld1.0/dose40/r5.0/fatty: 100/300
+  ld1.0/dose40/r5.0/fatty: 150/300
+  ld1.0/dose40/r5.0/fatty: 200/300
+  ld1.0/dose40/r5.0/fatty: 250/300
+  ld1.0/dose40/r5.0/fatty: 300/300
+images ld1.0 dose60 r5.0 fatty: 300 cases, 300 to fetch
+  ld1.0/dose60/r5.0/fatty: 50/300
+  ld1.0/dose60/r5.0/fatty: 100/300
+  ld1.0/dose60/r5.0/fatty: 150/300
+  ld1.0/dose60/r5.0/fatty: 200/300
+  ld1.0/dose60/r5.0/fatty: 250/300
+  ld1.0/dose60/r5.0/fatty: 300/300
+images ld1.0 dose80 r5.0 fatty: 300 cases, 300 to fetch
+  ld1.0/dose80/r5.0/fatty: 50/300
+  ld1.0/dose80/r5.0/fatty: 100/300
+  ld1.0/dose80/r5.0/fatty: 150/300
+  ld1.0/dose80/r5.0/fatty: 200/300
+  ld1.0/dose80/r5.0/fatty: 250/300
+  ld1.0/dose80/r5.0/fatty: 300/300
+images ld1.0 dose20 r5.0 scattered: 300 cases, 300 to fetch
+  ld1.0/dose20/r5.0/scattered: 50/300
+  ld1.0/dose20/r5.0/scattered: 100/300
+  ld1.0/dose20/r5.0/scattered: 150/300
+  ld1.0/dose20/r5.0/scattered: 200/300
+  ld1.0/dose20/r5.0/scattered: 250/300
+  ld1.0/dose20/r5.0/scattered: 300/300
+images ld1.0 dose40 r5.0 scattered: 300 cases, 300 to fetch
+  ld1.0/dose40/r5.0/scattered: 50/300
+  ld1.0/dose40/r5.0/scattered: 100/300
+  ld1.0/dose40/r5.0/scattered: 150/300
+  ld1.0/dose40/r5.0/scattered: 200/300
+  ld1.0/dose40/r5.0/scattered: 250/300
+  ld1.0/dose40/r5.0/scattered: 300/300
+images ld1.0 dose60 r5.0 scattered: 300 cases, 300 to fetch
+  ld1.0/dose60/r5.0/scattered: 50/300
+  ld1.0/dose60/r5.0/scattered: 100/300
+  ld1.0/dose60/r5.0/scattered: 150/300
+  ld1.0/dose60/r5.0/scattered: 200/300
+  ld1.0/dose60/r5.0/scattered: 250/300
+  ld1.0/dose60/r5.0/scattered: 300/300
+images ld1.0 dose80 r5.0 scattered: 300 cases, 300 to fetch
+  ld1.0/dose80/r5.0/scattered: 50/300
+  ld1.0/dose80/r5.0/scattered: 100/300
+  ld1.0/dose80/r5.0/scattered: 150/300
+  ld1.0/dose80/r5.0/scattered: 200/300
+  ld1.0/dose80/r5.0/scattered: 250/300
+  ld1.0/dose80/r5.0/scattered: 300/300
+images ld1.0 dose20 r5.0 hetero: 300 cases, 300 to fetch
+  ld1.0/dose20/r5.0/hetero: 50/300
+  ld1.0/dose20/r5.0/hetero: 100/300
+  ld1.0/dose20/r5.0/hetero: 150/300
+  ld1.0/dose20/r5.0/hetero: 200/300
+  ld1.0/dose20/r5.0/hetero: 250/300
+  ld1.0/dose20/r5.0/hetero: 300/300
+images ld1.0 dose40 r5.0 hetero: 300 cases, 300 to fetch
+  ld1.0/dose40/r5.0/hetero: 50/300
+  ld1.0/dose40/r5.0/hetero: 100/300
+  ld1.0/dose40/r5.0/hetero: 150/300
+  ld1.0/dose40/r5.0/hetero: 200/300
+  ld1.0/dose40/r5.0/hetero: 250/300
+  ld1.0/dose40/r5.0/hetero: 300/300
+images ld1.0 dose60 r5.0 hetero: 300 cases, 300 to fetch
+  ld1.0/dose60/r5.0/hetero: 50/300
+  ld1.0/dose60/r5.0/hetero: 100/300
+  ld1.0/dose60/r5.0/hetero: 150/300
+  ld1.0/dose60/r5.0/hetero: 200/300
+  ld1.0/dose60/r5.0/hetero: 250/300
+  ld1.0/dose60/r5.0/hetero: 300/300
+images ld1.0 dose80 r5.0 hetero: 300 cases, 300 to fetch
+  ld1.0/dose80/r5.0/hetero: 50/300
+  ld1.0/dose80/r5.0/hetero: 100/300
+  ld1.0/dose80/r5.0/hetero: 150/300
+  ld1.0/dose80/r5.0/hetero: 200/300
+  ld1.0/dose80/r5.0/hetero: 250/300
+  ld1.0/dose80/r5.0/hetero: 300/300
+images ld1.0 dose20 r5.0 dense: 300 cases, 300 to fetch
+  ld1.0/dose20/r5.0/dense: 50/300
+  ld1.0/dose20/r5.0/dense: 100/300
+  ld1.0/dose20/r5.0/dense: 150/300
+  ld1.0/dose20/r5.0/dense: 200/300
+  ld1.0/dose20/r5.0/dense: 250/300
+  ld1.0/dose20/r5.0/dense: 300/300
+images ld1.0 dose40 r5.0 dense: 300 cases, 300 to fetch
+  ld1.0/dose40/r5.0/dense: 50/300
+  ld1.0/dose40/r5.0/dense: 100/300
+  ld1.0/dose40/r5.0/dense: 150/300
+  ld1.0/dose40/r5.0/dense: 200/300
+  ld1.0/dose40/r5.0/dense: 250/300
+  ld1.0/dose40/r5.0/dense: 300/300
+images ld1.0 dose60 r5.0 dense: 300 cases, 300 to fetch
+  ld1.0/dose60/r5.0/dense: 50/300
+  ld1.0/dose60/r5.0/dense: 100/300
+  ld1.0/dose60/r5.0/dense: 150/300
+  ld1.0/dose60/r5.0/dense: 200/300
+  ld1.0/dose60/r5.0/dense: 250/300
+  ld1.0/dose60/r5.0/dense: 300/300
+images ld1.0 dose80 r5.0 dense: 300 cases, 300 to fetch
+  ld1.0/dose80/r5.0/dense: 50/300
+  ld1.0/dose80/r5.0/dense: 100/300
+  ld1.0/dose80/r5.0/dense: 150/300
+  ld1.0/dose80/r5.0/dense: 200/300
+  ld1.0/dose80/r5.0/dense: 250/300
+  ld1.0/dose80/r5.0/dense: 300/300
+manifest: 12000 rows -> /data/1TB/breasts/msynth/manifest_images.csv
+manifest: 1200 rows -> /data/1TB/breasts/msynth/manifest_masks.csv

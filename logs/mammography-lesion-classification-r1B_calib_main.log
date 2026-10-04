@@ -1,0 +1,134 @@
+{
+ "n_cal": 333,
+ "n_cal_pos": 33,
+ "n_test": 667,
+ "n_test_pos": 67,
+ "params": {
+  "T": 0.397459943486293,
+  "temp_bias_a": 1.5782602153564524,
+  "temp_bias_b": -1.1355482885961288,
+  "iso_steps": 8
+ },
+ "auroc": 0.8980845771144279,
+ "auprc": 0.738208549343621,
+ "flag_few_positives": false,
+ "uncal": {
+  "nll": 0.33567970770165656,
+  "brier": 0.09521339712699156,
+  "ece15": 0.20160131365184306,
+  "nll_ci95": [
+   0.29728406460466866,
+   0.37831516768483847
+  ],
+  "brier_ci95": [
+   0.07942289379264442,
+   0.1127229338172279
+  ]
+ },
+ "temp": {
+  "nll": 0.28180822431547536,
+  "brier": 0.07816242444569414,
+  "ece15": 0.08709422650334674,
+  "nll_ci95": [
+   0.20612359447817563,
+   0.3733841297788051
+  ],
+  "brier_ci95": [
+   0.056037422944841125,
+   0.10332718448249395
+  ]
+ },
+ "temp_bias": {
+  "nll": 0.1898936978436055,
+  "brier": 0.05182744785606864,
+  "ece15": 0.048760125208314735,
+  "nll_ci95": [
+   0.14474743685556615,
+   0.24146742201209853
+  ],
+  "brier_ci95": [
+   0.03646824478005861,
+   0.06921697751805499
+  ]
+ },
+ "iso": {
+  "nll": 0.49063680600942117,
+  "brier": 0.06368240413688653,
+  "ece15": 0.06083643128870716,
+  "nll_ci95": [
+   0.29195638578403765,
+   0.7254004806379875
+  ],
+  "brier_ci95": [
+   0.042725810186906764,
+   0.08774038898039484
+  ]
+ },
+ "prior_shift_temp": {
+  "nll": 0.1794433103572928,
+  "brier": 0.04539153028204296,
+  "ece15": 0.03594549166841175,
+  "nll_ci95": [
+   0.12460144949258103,
+   0.24392329440637903
+  ],
+  "brier_ci95": [
+   0.02991160589917732,
+   0.06378608333268337
+  ]
+ },
+ "prior_shift_temp_bias": {
+  "nll": 0.1842658534896276,
+  "brier": 0.0500204268941446,
+  "ece15": 0.04406839390054569,
+  "nll_ci95": [
+   0.13744371326228252,
+   0.23673723955833542
+  ],
+  "brier_ci95": [
+   0.03484721217847708,
+   0.06701662773431773
+  ]
+ },
+ "auroc_ci95": [
+  0.8504969966761633,
+  0.940517153814262
+ ],
+ "paired_nll": {
+  "temp-minus-temp_bias": {
+   "mean_diff": 0.09191452647186991,
+   "ci95": [
+    0.04702339605697406,
+    0.14274729101
+fit samples 22257763 (7948514 lesion px) in 13s
+p10 {"aff": {"a": 0.3353975452961201, "c": -5.884523974268838}, "B1": {"a": 0.6763712442661967, "b": -0.3306498895252995, "c": -5.0265772848844374}, "iso": {"n_thresholds": 480, "n_steps": 240}, "n_samples": 5772282, "n_lesion_px": 436427, "n_images": 333, "fit_wnll": {"raw": 0.08630066272764314, "aff": 0.006355293185106522, "B1": 0.005955847977688181, "iso": 0.00569147712862521}}
+p05 {"aff": {"a": 0.3892875181498659, "c": -6.094534718857714}, "B1": {"a": 0.7698728111344423, "b": -0.3439022402045869, "c": -5.2790561844325286}, "iso": {"n_thresholds": 454, "n_steps": 227}, "n_samples": 5289437, "n_lesion_px": 222525, "n_images": 316, "fit_wnll": {"raw": 0.05158022220562664, "aff": 0.0038098093306346116, "B1": 0.0035770126968893007, "iso": 0.003371526230252213}}
+p20 {"aff": {"a": 0.3032831656281806, "c": -5.281144816490269}, "B1": {"a": 0.6004941445336384, "b": -0.3075010116691843, "c": -4.498118565183106}, "iso": {"n_thresholds": 568, "n_steps": 284}, "n_samples": 6900635, "n_lesion_px": 965461, "n_images": 375, "fit_wnll": {"raw": 0.13362967715303217, "aff": 0.012303747250363444, "B1": 0.011383780893790328, "iso": 0.010997485418376921}}
+p50 {"aff": {"a": 0.26547884951465905, "c": -4.6750530436330555}, "B1": {"a": 0.5324508538596465, "b": -0.2925633526990428, "c": -3.7835044977714163}, "iso": {"n_thresholds": 888, "n_steps": 444}, "n_samples": 13406853, "n_lesion_px": 3978299, "n_images": 600, "fit_wnll": {"raw": 0.3159098426788559, "aff": 0.027983911039612945, "B1": 0.025293640195425897, "iso": 0.02606401260501528}}
+full {"aff": {"a": 0.257494436131196, "c": -4.477676044025098}, "B1": {"a": 0.5139620212166357, "b": -0.29470378363077976, "c": -3.5146133558186228}, "iso": {"n_thresholds": 1052, "n_steps": 526}, "n_samples": 22257763, "n_lesion_px": 7948514, "n_images": 900, "fit_wnll": {"raw": 0.3967836107597058, "aff": 0.03553699910711631, "B1": 0.0316445711265456, "iso": 0.033332612266153326}}
+  maps 200/1800 44s
+  maps 400/1800 72s
+  maps 600/1800 113s
+  maps 800/1800 154s
+  maps 1000/1800 187s
+  maps 1200/1800 230s
+  maps 1400/1800 268s
+  maps 1600/1800 301s
+  maps 1800/1800 339s
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/gmic_msynth/calib_eval.py:448: RuntimeWarning: Mean of empty slice
+  zip(res["obs_ci95_lo"], np.nanmean(mp, 0)[ok], res["obs_ci95_hi"])]
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/gmic_msynth/calib_eval.py:448: RuntimeWarning: Mean of empty slice
+  zip(res["obs_ci95_lo"], np.nanmean(mp, 0)[ok], res["obs_ci95_hi"])]
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/gmic_msynth/calib_eval.py:448: RuntimeWarning: Mean of empty slice
+  zip(res["obs_ci95_lo"], np.nanmean(mp, 0)[ok], res["obs_ci95_hi"])]
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/gmic_msynth/calib_eval.py:448: RuntimeWarning: Mean of empty slice
+  zip(res["obs_ci95_lo"], np.nanmean(mp, 0)[ok], res["obs_ci95_hi"])]
+wrote /home/rongfei/WorkSpace/phd/vision/classifiers/experiments/mammography-lesion-classification-r1B/results/msynth_results_main.json

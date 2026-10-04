@@ -1,0 +1,4 @@
+purpose     = "strata (radius, lesion density, dose, breast density) and matched cells for A L5 / B B1 on unseen sets and test_p50"
+expectation = "test_p50 rows come from the arms' saved per-image statistics"
+created     = 2026-10-03
+produced_by = "scripts/unseen/eval_unseen.py"

@@ -1,0 +1,4 @@
+purpose     = "per-image map stats of the ld1.0 hold-out model on ld1.0 test lesions + lesion-free test images"
+expectation = "ld1.0 lesion pixels near the floor under B0 (P6)"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

@@ -1,0 +1,4 @@
+purpose     = "per-epoch selection NLL, centre-pixel net retrained without lesion_density 1.0 lesions"
+expectation = "selection NLL below 0.693 on cal_p50 crops without ld1.0 lesions"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/train.py --model centre --tag centre_holdout_ld1 --holdout-ld1"

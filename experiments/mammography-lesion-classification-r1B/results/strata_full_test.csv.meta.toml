@@ -1,0 +1,4 @@
+purpose     = "lesion-level FNR at 1 FP/image and lesion-pixel mean p per stratum (radius x lesion density x breast density x dose), full test"
+expectation = "hardest stratum FNR >= 2x easiest (P6)"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

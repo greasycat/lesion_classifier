@@ -1,0 +1,4 @@
+purpose     = "per-epoch selection NLL (cal_p50 balanced crops) and chosen checkpoint, centre-pixel net"
+expectation = "selection NLL far below log 2 = 0.693; otherwise training failed"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/train.py --model centre"

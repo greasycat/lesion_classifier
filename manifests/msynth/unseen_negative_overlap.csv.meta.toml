@@ -1,0 +1,4 @@
+purpose     = "unseen lesion-absent image -> pixel-identical existing manifest image (by SHA-1)"
+expectation = "every row maps to a test-split image"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_unseen.py"

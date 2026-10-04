@@ -1,0 +1,37 @@
+# Dataset locations for the classifiers project.
+# Every dataset lives under data_root; `root` is relative to it unless absolute.
+# Scripts read this file (scripts/common/config.py) instead of hard-coding paths.
+
+data_root: /data/1TB/breasts
+
+datasets:
+  msynth:
+    root: msynth
+    source: hf://datasets/didsr/msynth
+    license: CC0-1.0
+    paper: 5b8c8efd0f08          # sypy library id (Sizikova et al., NeurIPS 2023 D&B)
+    role: training + calibration (round-1 plan); never a real-data test set
+
+  cbis_ddsm:
+    root: cbis-ddsm
+    source: https://www.cancerimagingarchive.net/collection/cbis-ddsm/
+    paper: d47ee75f018f          # Lee et al. 2017, Sci Data
+    role: real test set (mass, official test split)
+    tcia:
+      collection: CBIS-DDSM
+      patient_prefix: [Mass-Test_]   # official split is encoded in PatientID
+      # case-description CSVs (pathology, BI-RADS, ROI paths); URLs unverified until first run
+      metadata:
+        - https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_test_set.csv
+        - https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_train_set.csv
+
+  cmmd:
+    root: cmmd
+    source: https://www.cancerimagingarchive.net/collection/cmmd/
+    role: real external test set (mass cases)
+    tcia:
+      collection: CMMD
+      patient_prefix: []             # whole collection; mass cases are selected later from the clinical sheet
+      # clinical sheet (abnormality: calcification / mass / both, pathology); URL unverified until first run
+      metadata:
+        - https://www.cancerimagingarchive.net/wp-content/uploads/CMMD_clinicaldata_revision.xlsx

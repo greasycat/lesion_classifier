@@ -1,0 +1,4 @@
+purpose     = "U1 prevalence view p=0.5 (all negatives, seeded sample of positives, seed 0)"
+expectation = "120 images, 60 lesion-present"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_unseen.py"

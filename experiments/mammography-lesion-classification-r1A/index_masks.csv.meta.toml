@@ -1,0 +1,4 @@
+purpose     = "per-image breast/lesion pixel counts and window-centre counts (train/cal/test) behind the samplers and declared priors"
+expectation = "no lesion pixel outside the breast; every lesion image has >=1 positive lattice window"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/index_masks.py"

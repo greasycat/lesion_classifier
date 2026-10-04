@@ -1,0 +1,4 @@
+purpose     = "centre net: FCN cell logit vs isolated-crop logit at the same target pixel on 120 cal images (train/deploy context mismatch)"
+expectation = "median |FCN - crop| < 1 logit and r > 0.9; a systematic offset would mis-calibrate L4 independently of the prior mechanism"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/diag_fcn_crop.py"

@@ -1,0 +1,34 @@
+CBIS-DDSM prefixes=['Mass-Test_']: 750 series, 739 patients, 1117 images; 750 series to fetch, 18.6 GB; free 779 GB at /data/1TB/breasts/cbis-ddsm
+metadata: mass_case_description_test_set.csv (0.2 MB)
+metadata: mass_case_description_train_set.csv (0.8 MB)
+  25/750 series
+  50/750 series
+  75/750 series
+  100/750 series
+  125/750 series
+  150/750 series
+  175/750 series
+  200/750 series
+  225/750 series
+  250/750 series
+  275/750 series
+  300/750 series
+  325/750 series
+  350/750 series
+  375/750 series
+  400/750 series
+  425/750 series
+  450/750 series
+  475/750 series
+  500/750 series
+  525/750 series
+  550/750 series
+  575/750 series
+  600/750 series
+  625/750 series
+  650/750 series
+  675/750 series
+  700/750 series
+  725/750 series
+  750/750 series
+manifest: 750 series -> /data/1TB/breasts/cbis-ddsm/manifest.csv

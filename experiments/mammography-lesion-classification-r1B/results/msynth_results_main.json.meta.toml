@@ -1,0 +1,4 @@
+purpose     = "all M-SYNTH metrics of arm B: image-level calibration, map calibration fits, pixel/area/lesion-free/reliability/FROC metrics per view and calibrator, paired phantom bootstrap, strata summary, ld1.0 hold-out"
+expectation = "P1-P6 of designs/B.toml; R1-R3 refute"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

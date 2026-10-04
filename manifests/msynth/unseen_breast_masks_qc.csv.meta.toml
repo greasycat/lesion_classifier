@@ -1,0 +1,4 @@
+purpose     = "per-image QC of the breast masks written for the 960 new unseen paths (copies of the phantom dose-100 majority mask)"
+expectation = "dose-100 own/phantom area within 3%; low-dose own-threshold masks may leak"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_unseen.py"

@@ -1,0 +1,20 @@
+Installed 44 packages in 178ms
+2026-10-03 14:53:18.774800: E external/local_xla/xla/stream_executor/cuda/cuda_fft.cc:477] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1791064398.784268 3976068 cuda_dnn.cc:8310] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+E0000 00:00:1791064398.787517 3976068 cuda_blas.cc:1418] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2026-10-03 14:53:23.778660: E external/local_xla/xla/stream_executor/cuda/cuda_driver.cc:152] failed call to cuInit: INTERNAL: CUDA error: Failed call to cuInit: CUDA_ERROR_NO_DEVICE: no CUDA-capable device is detected
+cbis_ddsm 100/170 48s
+cbis_ddsm done
+cmmd 100/1149 41s
+cmmd 200/1149 81s
+cmmd 300/1149 122s
+cmmd 400/1149 166s
+cmmd 500/1149 233s
+cmmd 600/1149 317s
+cmmd 700/1149 363s
+cmmd 800/1149 420s
+cmmd 900/1149 475s
+cmmd 1000/1149 516s
+cmmd 1100/1149 556s
+cmmd done

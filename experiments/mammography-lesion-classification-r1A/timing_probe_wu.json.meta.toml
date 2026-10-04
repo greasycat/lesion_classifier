@@ -1,0 +1,4 @@
+purpose     = "40-step training timing probe, Wu-label net"
+expectation = "as centre"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/train.py --model wu --probe 40"

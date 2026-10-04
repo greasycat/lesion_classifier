@@ -1,0 +1,4 @@
+purpose     = "40-step training timing probe, centre-pixel net"
+expectation = "an epoch (1,050 steps) must take under ~3 min so 3 nets x 15 epochs fit in ~1.5 GPU-h"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/train.py --model centre --probe 40"

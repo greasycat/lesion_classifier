@@ -1,0 +1,4 @@
+purpose     = "train_val history of the ld1.0 hold-out retrain"
+expectation = "same as main; AUROC may be lower without ld1.0 lesions"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/train.py --tag holdout_ld1 --holdout-ld1"

@@ -1,0 +1,4 @@
+purpose     = "per (radius x lesion density x breast density x dose) stratum: lesion-pixel mean p, Bx calibration ratio, FNR at the cal-chosen threshold"
+expectation = "hardest stratum (5 mm, ld1.0, dense, 20% dose) has mean lesion p below the observed Bx lesion fraction (expected_failure)"
+created     = 2026-10-03
+produced_by = "scripts/patch_msynth/calib_eval.py"

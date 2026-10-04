@@ -1,0 +1,4 @@
+purpose     = "same as the hold-out file but for the main model with the same ld1.0-free calibration set"
+expectation = "main model lifts ld1.0 lesion p above the hold-out model"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/calib_eval.py"

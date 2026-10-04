@@ -1,0 +1,4 @@
+purpose     = "counts, overlap with existing manifests and breast-mask QC summary of the unseen sets"
+expectation = "all phantoms test split; every lesion-absent image duplicates a test image"
+created     = 2026-10-03
+produced_by = "scripts/prep/msynth_unseen.py"

@@ -1,0 +1,32 @@
+slug        = "mammography-lesion-classification-r1B"
+title       = "Round 1, arm B: GMIC retrained on M-SYNTH + minimal saliency-map calibration (B0 vs B1)"
+status      = "active"
+planned_at  = 2026-10-03
+started_at  = 2026-10-03
+design      = "research/mammography-lesion-classification/round-1/designs/B.toml"
+plan        = "research/mammography-lesion-classification/round-1/plan.md"
+hypothesis  = "After retraining on M-SYNTH, a monotone recalibration of GMIC's saliency map (B0) looks calibrated at dataset level on test_p10 but fails per image in p<0.1, because the saliency's low tail is flat. One extra calibrator input, GMIC's own image logit (B1, +1 parameter), cuts whole-breast pixel NLL by >=10% (paired phantom bootstrap p<0.01) and halves the per-image area-ratio error. If it does not, the remaining error is spatial and needs arm A's patch map."
+baseline    = "GMIC zero-shot (NYU top-1 instance and top-5 ensemble, experiments/gmic_zeroshot) and Shen 2019 End2end (DDSM ResNet50) on real data; B0 (aff/iso) vs B1 on M-SYNTH maps"
+
+[metric]
+real_primary = "image-level AUROC, 95% CI from 2,000 patient-level bootstrap replicates, paired DeLong; CBIS-DDSM Mass-Test CC and CMMD mass CC"
+map_primary  = "pixel NLL on W (whole breast, background included), mean per pixel, test_p10 with calibrators fit on cal_p10; paired phantom bootstrap (2,000), p<0.01"
+secondary    = ["pixel Brier (W, Bx)", "ACE / adaptive class-conditional ECE (15 equal-mass bins)", "per-image |log area ratio| (median, IQR)", "lesion-free expected false area", "p<0.1 reliability (20 equal-mass bins, phantom bootstrap band)", "PxAP", "FROC", "stratum FNR"]
+
+[config]
+model            = "third_party/GMIC sample_model_1.p (top-1), architecture unchanged, all modules trained"
+loss             = "GMIC eq. 13 on the malignant channel (mass presence); benign channel weight 0; beta = 10^-4.5; percent_t = 0.02"
+optimiser        = "Adam lr 1e-5, batch 1, grad accumulation 8, bf16 autocast"
+epochs           = 10
+input            = "native 0.085 mm, breast bbox crop in the 2944x1920 GMIC window, background set to 0, per-window standardisation"
+train_val        = "5% of train phantoms (40), stratified density x presence, seed 0"
+map_upsampling   = "bilinear 46x30 -> 2944x1920 window -> native grid; |logit| clamp 16.118 (s in [1e-7, 1-1e-7])"
+fit_subsample    = "all lesion pixels + 1/64 of background breast pixels (weight 64)"
+bx_dilation_mm   = 8
+bootstrap        = "phantom level (M-SYNTH), patient level (real), 2,000 replicates, seed 0"
+
+[links]
+code    = "scripts/gmic_msynth/"
+readme  = "experiments/mammography-lesion-classification-r1B/README.md"
+results = ["experiments/mammography-lesion-classification-r1B/results/msynth_results_main.json", "experiments/mammography-lesion-classification-r1B/results/real_results.json"]
+logs    = "logs/mammography-lesion-classification-r1B_*.log"

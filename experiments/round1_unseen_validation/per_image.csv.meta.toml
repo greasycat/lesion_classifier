@@ -1,0 +1,4 @@
+purpose     = "per (arm, map, calibrator, image) W/Bx pixel sums and image score on the unseen sets"
+expectation = "sums divide to the pooled metrics in results.json"
+created     = 2026-10-03
+produced_by = "scripts/unseen/eval_unseen.py"

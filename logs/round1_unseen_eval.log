@@ -1,0 +1,63 @@
+  cal 300/600 4s
+  cal 600/600 8s
+A refit 8s {"L2_p50": true, "L4_p50": true, "L2_p10": true, "L4_p10": true}
+B refit 25s {"p50": 0.0, "p10": 0.0}
+  A 200/960 12s
+  A 400/960 22s
+  A 600/960 31s
+  A 800/960 40s
+  B 200/960 3s
+  B 400/960 6s
+  B 600/960 9s
+  B 800/960 11s
+{
+ "A_L5_p50": {
+  "n_images_compared": 300,
+  "pixel_counts_equal": true,
+  "max_rel_diff_nll": 4.8400741969878425e-08,
+  "max_rel_diff_brier": 4.6042063495121965e-08
+ },
+ "A_L5_p10": {
+  "n_images_compared": 300,
+  "pixel_counts_equal": true,
+  "max_rel_diff_nll": 4.4864695736279714e-08,
+  "max_rel_diff_brier": 4.915375861891391e-08
+ },
+ "B_B1_p50": {
+  "n_images_compared": 300,
+  "pixel_counts_equal": true,
+  "max_rel_diff_nll": 3.2946245140941244e-06,
+  "max_rel_diff_brier": 4.3077948351788464e-06
+ },
+ "B_B1_p10": {
+  "n_images_compared": 300,
+  "pixel_counts_equal": true,
+  "max_rel_diff_nll": 3.817193377830819e-06,
+  "max_rel_diff_brier": 4.651607253380874e-06
+ }
+}
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+unseen_r9_p50 {'A_L5': (0.017639, 0.9894), 'B_B1': (0.040165, 1.0), 'A_L3': (0.03037, 1.0)}
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+unseen_r9_p10 {'A_L5': (0.004879, 0.9952), 'B_B1': (0.009471, 1.0), 'A_L3': (0.006837, 1.0)}
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+unseen_ld11_lowdose_p50 {'A_L5': (0.010687, 0.9318), 'B_B1': (0.027716, 0.8952), 'A_L3': (0.025927, 0.9001)}
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+unseen_ld11_lowdose_p10 {'A_L5': (0.003254, 0.9204), 'B_B1': (0.006795, 0.8877), 'A_L3': (0.006636, 0.8691)}
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+wrote /home/rongfei/WorkSpace/phd/vision/classifiers/experiments/round1_unseen_validation

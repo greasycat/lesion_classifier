@@ -1,0 +1,4 @@
+purpose     = "train_val fusion BCE and AUROC per epoch, and the selected checkpoint, main retrain"
+expectation = "train_val BCE falls below the prevalence-only 0.637; otherwise the retrain failed"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/train.py --tag main"

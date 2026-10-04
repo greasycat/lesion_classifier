@@ -1,0 +1,22 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# third-party code and weights (pinned in artifacts/README.md, not vendored)
+third_party/
+
+# large binary artifacts: backed up under /data/1TB/breasts/artifacts/classifiers/<date>/
+# with checksums in artifacts/<date>.sha256 (see artifacts/README.md)
+*.pt
+*.pth
+*.h5
+*.npz
+experiments/*/checkpoints/
+experiments/*/preds/
+experiments/mammography-lesion-classification-r1A/results/froc_candidates.csv
+experiments/mammography-lesion-classification-r1A/results/map_per_image_stats.csv
+
+# scratch
+*.tmp
+*.part

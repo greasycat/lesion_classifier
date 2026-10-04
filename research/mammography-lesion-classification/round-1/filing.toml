@@ -1,0 +1,562 @@
+[[paper]]
+id_or_doi = "10.1038/s41598-019-48995-4"
+pdf       = "/home/rongfei/Downloads/shen2019_end2end_allconv_arxiv1708.09427.pdf"
+role      = "Source of truth; patch-to-whole-image End2end baseline on CBIS-DDSM and INbreast with patient-level splits"
+status    = "filed"
+library_id = "1994a4ab424b"
+
+[[paper]]
+id_or_doi = "arXiv:2108.04800"
+pdf       = "/home/rongfei/Downloads/stadnick2021_mammo_metarepository_arxiv2108.04800.pdf"
+role      = "Protocol companion; reproducible scoreboard of five released models on seven datasets with bootstrap CIs"
+status    = "filed"
+library_id = "4b437c60e599"
+
+[[paper]]
+id_or_doi = "10.1109/tmi.2019.2945514"
+pdf       = "/home/rongfei/Downloads/wu2019_dmvcnn_tmi_arxiv1903.08297.pdf"
+role      = "Canonical 4-view multi-view CNN baseline (DMV-CNN) with reader study and released weights"
+status    = "filed"
+library_id = "fa1923861569"
+
+[[paper]]
+id_or_doi = "arXiv:2002.07613"
+pdf       = "/home/rongfei/Downloads/shen2021_gmic_media_arxiv2002.07613.pdf"
+role      = "GMIC global-local weakly supervised classifier; best released model on external sets"
+status    = "filed"
+library_id = "01b1d59f506f"
+
+[[paper]]
+id_or_doi = "10.1038/s41586-019-1799-6"
+pdf       = "/home/rongfei/Downloads/mckinney_2020_nature_ai_breast_screening_1790973735.pdf"
+role      = "Landmark exam-level screening AI with reader study; not reproducible (no public code)"
+status    = "filed"
+library_id = "6c37e94932ad"
+
+[[paper]]
+id_or_doi = "10.1038/s41591-020-01174-9"
+pdf       = "/home/rongfei/Downloads/lotter2021_natmed_arxiv1912.11027.pdf"
+role      = "Annotation-efficient staged detection model across DM and DBT with external validation"
+status    = "filed"
+library_id = "ab40a04217f0"
+
+[[paper]]
+id_or_doi = "10.1126/scitranslmed.aba4373"
+pdf       = "none — paywalled"
+role      = "Mirai future-risk model; marks risk-vs-lesion-classification distinction"
+status    = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "arXiv:2206.10096"
+pdf       = "/home/rongfei/Downloads/chen2022_multiview_transformer_arxiv2206.10096.pdf"
+role      = "4-view transformer fusion beating multi-view CNN on private data"
+status    = "filed"
+library_id = "3202d20b4e49"
+
+[[paper]]
+id_or_doi = "arXiv:2402.16298"
+pdf       = "/home/rongfei/Downloads/sarker2024_mvswint_arxiv2402.16298.pdf"
+role      = "Multi-view Swin transformer on CBIS-DDSM masses and VinDr"
+status    = "filed"
+library_id = "df446215dc38"
+
+[[paper]]
+id_or_doi = "arXiv:2503.19945"
+pdf       = "/home/rongfei/Downloads/petrini2025_multiview_cbis_vindr_arxiv2503.19945.pdf"
+role      = "Official-split CBIS-DDSM and VinDr backbone benchmark with two-view model and DeLong tests"
+status    = "filed"
+library_id = "398ce2afcbdc"
+
+[[paper]]
+id_or_doi = "10.1007/978-3-031-72390-2_59"
+pdf       = "/home/rongfei/Downloads/ghosh2024_mammoclip_arxiv2405.12255.pdf"
+role      = "Mammo-CLIP (MICCAI 2024) mammography vision-language foundation model"
+status    = "filed"
+library_id = "2009972d6066"
+
+[[paper]]
+id_or_doi = "10.1007/978-3-031-96625-5_17"
+pdf       = "/home/rongfei/Downloads/du2024_mama_arxiv2409.18119.pdf"
+role      = "MaMA multi-view multi-scale CLIP pretrained on EMBED"
+status    = "filed"
+library_id = "aad1e08f157a"
+
+[[paper]]
+id_or_doi = "arXiv:2512.00198"
+pdf       = "/home/rongfei/Downloads/ghosh2025_mammofm_arxiv2512.00198.pdf"
+role      = "Mammo-FM, largest mammography foundation model; strongest OOD results"
+status    = "filed"
+library_id = "c3af74ea65a3"
+
+[[paper]]
+id_or_doi = "arXiv:2509.20271"
+pdf       = "/home/rongfei/Downloads/huang2025_versamammo_arxiv2509.20271.pdf"
+role      = "VersaMammo foundation model and 92-task benchmark with FM head-to-head"
+status    = "filed"
+library_id = "a8ff5f17e54b"
+
+[[paper]]
+id_or_doi = "arXiv:2607.10358"
+pdf       = "/home/rongfei/Downloads/nguyen2026_mammo_fm_ood_benchmark_arxiv2607.10358.pdf"
+role      = "15-backbone FM robustness benchmark across 12 external mammography datasets"
+status    = "filed"
+library_id = "cd068bdaf98f"
+
+[[paper]]
+id_or_doi = "10.3390/s26123911"
+pdf       = "/home/rongfei/Downloads/gabbualoy_2026_s26123911.pdf"
+role      = "Counter-evidence: ResNet-50 beats four FMs in-distribution on CBIS-DDSM"
+status    = "filed"
+library_id = "1669e4404b05"
+
+[[paper]]
+id_or_doi = "10.1109/ACCESS.2026.3709667"
+pdf       = "/home/rongfei/Downloads/oyekanmi_2026_access_3709667.pdf"
+role      = "Patient-level-split CBIS-DDSM CNN benchmark, mass vs calc vs unified"
+status    = "filed"
+library_id = "6c342ae025dd"
+
+[[paper]]
+id_or_doi = "10.1038/sdata.2017.177"
+pdf       = "/home/rongfei/Downloads/lee2017_cbis_ddsm_sdata.pdf"
+role      = "CBIS-DDSM dataset paper; defines the official split"
+status    = "filed"
+library_id = "d47ee75f018f"
+
+[[paper]]
+id_or_doi = "10.1038/s41597-023-02100-7"
+pdf       = "/home/rongfei/Downloads/nguyen2023_vindr_mammo_arxiv2203.11205.pdf"
+role      = "VinDr-Mammo dataset; BI-RADS labels only"
+status    = "filed"
+library_id = "4e08c78cfb89"
+
+[[paper]]
+id_or_doi = "10.1148/ryai.220047"
+pdf       = "none — fetch failed (PMC 403)"
+role      = "EMBED dataset; pretraining source behind MaMA and Mammo-FM"
+status    = "metadata-only"
+library_id = ""
+
+
+# --- gap-fill: density-based / semi-supervised (lit/gapfill-density-ssl) ---
+
+[[paper]]
+id_or_doi = "arXiv:1804.09170"
+pdf       = "/home/rongfei/Downloads/Oliver2018_RealisticEvalSSL_1804.09170.pdf"
+role      = "SSL evaluation protocol P.1-P.6; tuned baselines shrink SSL gains"
+status    = "already-filed"
+library_id = "f9678c12314f"
+
+[[paper]]
+id_or_doi = "arXiv:2001.07685"
+pdf       = "/home/rongfei/Downloads/Sohn2020_FixMatch_2001.07685.pdf"
+role      = "Canonical consistency + pseudo-label SSL baseline (FixMatch)"
+status    = "already-filed"
+library_id = "af004e2cf63a"
+
+[[paper]]
+id_or_doi = "arXiv:1912.03263"
+pdf       = "/home/rongfei/Downloads/Grathwohl2020_JEM_1912.03263.pdf"
+role      = "JEM: classifier logits define p(x); hybrid density model using unlabeled data"
+status    = "already-filed"
+library_id = "ec05bd329afd"
+
+[[paper]]
+id_or_doi = "arXiv:1912.13025"
+pdf       = "/home/rongfei/Downloads/Izmailov2020_FlowGMM_1912.13025.pdf"
+role      = "FlowGMM: exact-likelihood SSL with flow + latent Gaussian mixture"
+status    = "already-filed"
+library_id = "849db5898b27"
+
+[[paper]]
+id_or_doi = "arXiv:1810.09136"
+pdf       = "/home/rongfei/Downloads/Nalisnick2019_DeepGenModelsOOD_1810.09136.pdf"
+role      = "Negative control: deep generative likelihood fails at OOD detection"
+status    = "already-filed"
+library_id = "6983c258e221"
+
+[[paper]]
+id_or_doi = "arXiv:1706.04599"
+pdf       = "/home/rongfei/Downloads/Guo2017_Calibration_1706.04599.pdf"
+role      = "Calibration reference: ECE and temperature scaling"
+status    = "already-filed"
+library_id = "3bbd2b636711"
+
+[[paper]]
+id_or_doi = "10.1109/TMI.2020.2995518"
+pdf       = "/home/rongfei/Downloads/Liu2020_SRCMT_2005.07377.pdf"
+role      = "Reference medical SSL classification (SRC-MT Mean Teacher)"
+status    = "already-filed"
+library_id = "3d59fc492243"
+
+[[paper]]
+id_or_doi = "10.1007/s11517-021-02497-6"
+pdf       = "/home/rongfei/Downloads/CalderonRamirez2022_MixMatchMammo_2107.11696.pdf"
+role      = "Mammography MixMatch SSL classification; fragile, underpowered gain"
+status    = "already-filed"
+library_id = "b271b627a6c0"
+
+[[paper]]
+id_or_doi = "10.1016/j.media.2024.103192"
+pdf       = "/home/rongfei/Downloads/Chen2024_BRAIxDet_2301.13418.pdf"
+role      = "Semi-supervised student-teacher mammography lesion detection (BRAIxDet)"
+status    = "already-filed"
+library_id = "c86a67bdb2c7"
+
+[[paper]]
+id_or_doi = "10.1007/s10278-026-02286-3"
+pdf       = "none — paywalled"
+role      = "Dual-teacher SSL encoder transferred to INbreast classifier (abstract only)"
+status    = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "arXiv:2502.03687"
+pdf       = "/home/rongfei/Downloads/Favero2025_DiffusionClassifiersMed_2502.03687.pdf"
+role      = "Diffusion models as medical classifiers; trail discriminative by 4-7 pts"
+status    = "already-filed"
+library_id = "1d371e05eb96"
+
+[[paper]]
+id_or_doi = "10.1109/TMI.2021.3050040"
+pdf       = "none — paywalled"
+role      = "Weakly/self-supervised abnormality reconstruction in mammography (Tardy 2021, abstract only)"
+status    = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1038/s41598-023-29521-z"
+pdf       = "/home/rongfei/Downloads/park_2023_s41598-023-29521-z.pdf"
+role      = "StyleGAN2 normal-only anomaly detection in mammography (Park 2023, abstract only)"
+status    = "filed"
+library_id = "b3005e000864"
+
+[[paper]]
+id_or_doi = "10.1109/jbhi.2025.3638713"
+pdf       = "/home/rongfei/Downloads/Zhang2025_HAND_MammoOOD_2409.11534.pdf"
+role      = "Generative OOD detection for screening mammograms (HAND)"
+status    = "already-filed"
+library_id = "af46bfe06800"
+
+[[paper]]
+id_or_doi = "10.1148/ryai.220146"
+pdf       = "/home/rongfei/Downloads/deVries2023_RyAI_MammoSystems_devries2023_ryai.pdf"
+role      = "Mammography system/software shift; per-site threshold recalibration"
+status    = "filed"
+library_id = "72581fefb7cd"
+
+[[paper]]
+id_or_doi = "10.1016/j.artmed.2022.102386"
+pdf       = "/home/rongfei/Downloads/Garrucho2022_DG_MassDet_2201.11620.pdf"
+role      = "Multi-center multi-scanner domain generalization for mass detection"
+status    = "already-filed"
+library_id = "4e7b28dfda24"
+
+[[paper]]
+id_or_doi = "arXiv:2308.01057"
+pdf       = "/home/rongfei/Downloads/Yang2023_MammoDG_2308.01057.pdf"
+role      = "MammoDG cross-domain classification; checkpoint selected on unseen domain"
+status    = "already-filed"
+library_id = "d13d13cbca44"
+
+[[paper]]
+id_or_doi = "arXiv:2508.15452"
+pdf       = "/home/rongfei/Downloads/Akyuz2025_DoSReMC_2508.15452.pdf"
+role      = "BN+FC-only adaptation against scanner shift (DoSReMC)"
+status    = "already-filed"
+library_id = "ec628751345d"
+
+
+# --- gap-fill 2: Wu-style patch heatmaps (lit/gapfill-patch-heatmap) ---
+
+[[paper]]
+id_or_doi = "arXiv:2106.07049"
+pdf       = "/home/rongfei/Downloads/liu2021_glam_weakly_supervised_hr_segmentation_mammography_arxiv2106.07049.pdf"
+role      = "GLAM: NYU weakly supervised high-res mammography saliency maps, Dice/PxAP"
+status    = "filed"
+library_id = "84e57e5ae2b7"
+
+[[paper]]
+id_or_doi = "arXiv:2009.09282"
+pdf       = "/home/rongfei/Downloads/wu2020_reducing_false_positive_biopsies_local_global_arxiv2009.09282.pdf"
+role      = "NYU follow-up reusing Wu 4-class inverse-weighted patch scheme"
+status    = "already-filed"
+library_id = "beb0a13bca99"
+
+[[paper]]
+id_or_doi = "10.1038/s41598-018-22437-z"
+pdf       = "/home/rongfei/Downloads/ribli2018_detecting_classifying_lesions_mammograms_frcnn_arxiv1707.08401.pdf"
+role      = "Ribli Faster R-CNN mammography detector, DDSM->INbreast, FROC, public code"
+status    = "already-filed"
+library_id = "f6be57fe606f"
+
+[[paper]]
+id_or_doi = "10.1117/1.JMI.6.3.031409"
+pdf       = "none — fetch failed (PMC6381602)"
+role      = "Agarwal patch-CNN mass detector CBIS-DDSM->INbreast, FROC"
+status    = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1016/j.media.2016.07.007"
+pdf       = "/home/rongfei/Downloads/kooi_2017_large_scale_dl_cad_mammography.pdf"
+role      = "Kooi 2017 patch-CNN vs hand-crafted mammography CAD"
+status    = "filed"
+library_id = "b1c2dc627e95"
+
+[[paper]]
+id_or_doi = "arXiv:1606.05718"
+pdf       = "/home/rongfei/Downloads/wang2016_deep_learning_identifying_metastatic_breast_cancer_arxiv1606.05718.pdf"
+role      = "CAMELYON16-winning patch tumor map pipeline"
+status    = "already-filed"
+library_id = "edfbce51cd09"
+
+[[paper]]
+id_or_doi = "arXiv:1703.02442"
+pdf       = "/home/rongfei/Downloads/liu2017_detecting_cancer_metastases_gigapixel_arxiv1703.02442.pdf"
+role      = "Canonical gigapixel tumor probability map; FROC"
+status    = "already-filed"
+library_id = "957255393a2f"
+
+[[paper]]
+id_or_doi = "10.1001/jama.2017.14585"
+pdf       = "none — fetch failed (PMC5820737)"
+role      = "CAMELYON16 challenge report; slide AUC and lesion FROC"
+status    = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1162/089976602753284446"
+pdf       = "none — no OA copy"
+role      = "Saerens 2002 Bayes prior re-weighting and EM prior estimate"
+status    = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "arXiv:1802.03916"
+pdf       = "/home/rongfei/Downloads/lipton2018_bbse_label_shift_black_box_arxiv1802.03916.pdf"
+role      = "BBSE black-box label-shift estimation"
+status    = "already-filed"
+library_id = "ee4641113125"
+
+[[paper]]
+id_or_doi = "arXiv:1901.06852"
+pdf       = "/home/rongfei/Downloads/alexandari2020_bcts_em_label_shift_arxiv1901.06852.pdf"
+role      = "BCTS calibration then EM for label shift"
+status    = "already-filed"
+library_id = "53abe98dec9c"
+
+[[paper]]
+id_or_doi = "10.1145/3433164"
+pdf       = "/home/rongfei/Downloads/esuli2021_sld_reassessment_zenodo4468009.pdf"
+role      = "Esuli et al. 2020: Saerens EM degrades with uncalibrated classifiers"
+status    = "filed"
+library_id = "9718c199a2c3"
+
+[[paper]]
+id_or_doi = "arXiv:2007.07314"
+pdf       = "/home/rongfei/Downloads/menon2021_long_tail_logit_adjustment_arxiv2007.07314.pdf"
+role      = "Logit adjustment; justifies log-prior correction of Wu outputs"
+status    = "already-filed"
+library_id = "734b5e070a76"
+
+[[paper]]
+id_or_doi = "10.1109/TMI.2020.3006437"
+pdf       = "/home/rongfei/Downloads/mehrtash2020_calibration_uncertainty_medical_segmentation_arxiv1911.13273.pdf"
+role      = "SUB-ANCHOR: calibration evaluation protocol for pixel-wise medical maps"
+status    = "already-filed"
+library_id = "e06ad87275ea"
+
+[[paper]]
+id_or_doi = "10.1109/ICCV48922.2021.00681"
+pdf       = "/home/rongfei/Downloads/ding2021_local_temperature_scaling_arxiv2008.05105.pdf"
+role      = "Local (per-pixel) temperature scaling"
+status    = "already-filed"
+library_id = "b20fe0daf72d"
+
+[[paper]]
+id_or_doi = "arXiv:1907.03338"
+pdf       = "/home/rongfei/Downloads/jungo2019_reliability_uncertainty_medical_segmentation_arxiv1907.03338.pdf"
+role      = "Dataset-calibrated maps can be per-subject miscalibrated"
+status    = "already-filed"
+library_id = "9898445d0170"
+
+[[paper]]
+id_or_doi = "10.1007/978-3-030-87193-2_64"
+pdf       = "/home/rongfei/Downloads/popordanoska2021_calibration_unbiased_volume_arxiv2112.12560.pdf"
+role      = "Per-image calibration gives unbiased area; averaging breaks calibration"
+status    = "already-filed"
+library_id = "36f5de27bbe6"
+
+[[paper]]
+id_or_doi = "arXiv:1904.01685"
+pdf       = "/home/rongfei/Downloads/nixon2019_measuring_calibration_deep_learning_arxiv1904.01685.pdf"
+role      = "ECE flaws; adaptive class-conditional bins"
+status    = "already-filed"
+library_id = "5a29bd01bb31"
+
+[[paper]]
+id_or_doi = "10.1038/s41592-020-01008-z"
+pdf       = "/home/rongfei/Downloads/isensee2021_nnunet_arxiv1904.08128.pdf"
+role      = "nnU-Net Gaussian-weighted sliding-window inference"
+status    = "already-filed"
+library_id = "26ccfa9a2a05"
+
+[[paper]]
+id_or_doi = "10.1371/journal.pone.0229839"
+pdf       = "/home/rongfei/Downloads/pielawski2020_hann_windows_patch_segmentation_arxiv1910.07831.pdf"
+role      = "Hann-window weighting of overlapping patches"
+status    = "already-filed"
+library_id = "2c3ea3df38d6"
+
+[[paper]]
+id_or_doi = "10.1016/j.media.2016.10.004"
+pdf       = "/home/rongfei/Downloads/kamnitsas2017_deepmedic_3dcnn_crf_arxiv1603.05959.pdf"
+role      = "DeepMedic: equal class sampling over-segments; CRF post-processing"
+status    = "already-filed"
+library_id = "330c2d12363f"
+
+
+# --- gap-fill 3: 2023+ heatmap/calibration/prior-shift/conformal (lit/gapfill-recent-2023plus) ---
+
+[[paper]]
+id_or_doi = "arXiv:2210.08645"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2210.08645.pdf"
+role      = "3D-GMIC: newest NYU weakly supervised mammography/DBT map; Dice/PxAP, no calibration"
+status    = "already-filed"
+library_id = "1110f6f1d13f"
+
+[[paper]]
+id_or_doi = "arXiv:2211.15646"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2211.15646.pdf"
+role      = "TTLSA: balanced training -> BCTS -> EM prior adaptation, CheXpert"
+status    = "already-filed"
+library_id = "042be5582328"
+
+[[paper]]
+id_or_doi = "10.1007/978-3-031-43898-1_38"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2303.12540.pdf"
+role      = "Godau 2023: prevalence-shift miscalibration; prevalence-weighted affine recalibration"
+status    = "already-filed"
+library_id = "6e5782e0c5d6"
+
+[[paper]]
+id_or_doi = "arXiv:2302.03020"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2302.03020.pdf"
+role      = "RLSbench: relaxed label shift; balance-then-reweight"
+status    = "already-filed"
+library_id = "09cb41c5d60e"
+
+[[paper]]
+id_or_doi = "10.1109/ICCV51070.2023.01505"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2308.08810.pdf"
+role      = "Test-time label-shift adapter under joint covariate+label shift"
+status    = "already-filed"
+library_id = "95654efbed98"
+
+[[paper]]
+id_or_doi = "10.1109/TMI.2026.3673118"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2506.03942.pdf"
+role      = "Barfoot 2026: dense calibration metrics, per-image ACE, ECE critique"
+status    = "already-filed"
+library_id = "6de836c9c394"
+
+[[paper]]
+id_or_doi = "10.1007/978-3-031-72114-4_14"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2403.06759.pdf"
+role      = "Barfoot 2024: mL1-ACE calibration loss (MICCAI)"
+status    = "already-filed"
+library_id = "d974ad11c814"
+
+[[paper]]
+id_or_doi = "10.1016/j.media.2025.103501"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2401.14487.pdf"
+role      = "NACL neighbourhood-aware segmentation calibration"
+status    = "already-filed"
+library_id = "17267c0c6d07"
+
+[[paper]]
+id_or_doi = "10.1038/s41592-023-02151-z"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2206.01653.pdf"
+role      = "Metrics Reloaded: calibration metric selection, proper scoring rules"
+status    = "filed"
+library_id = "56ef8492983a"
+
+[[paper]]
+id_or_doi = "10.1038/s41592-023-02150-0"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2302.01790.pdf"
+role      = "Metric pitfalls: ECE bias at small n, empty references"
+status    = "filed"
+library_id = "2d460eb31d1a"
+
+[[paper]]
+id_or_doi = "10.1007/978-3-031-72664-4_11"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2405.20459.pdf"
+role      = "Kuzucu 2024: detector calibration evaluation pitfalls; post-hoc wins"
+status    = "already-filed"
+library_id = "2d429e10a73d"
+
+[[paper]]
+id_or_doi = "arXiv:2312.06645"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2312.06645.pdf"
+role      = "Detection calibration definition (precision-based)"
+status    = "already-filed"
+library_id = "cfb57968b6bb"
+
+[[paper]]
+id_or_doi = "arXiv:2208.02814"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2208.02814.pdf"
+role      = "Conformal risk control; segmentation FNR guarantee"
+status    = "already-filed"
+library_id = "b0e299f52d7d"
+
+[[paper]]
+id_or_doi = "10.1109/CVPR52733.2024.00396"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2311.11837.pdf"
+role      = "Kandinsky conformal: region-pooled pixel calibration"
+status    = "already-filed"
+library_id = "e2b0a963d560"
+
+[[paper]]
+id_or_doi = "arXiv:2405.05145"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2405.05145.pdf"
+role      = "Conformal pixel prediction sets as uncertainty heatmaps"
+status    = "already-filed"
+library_id = "4e8ddd4386f2"
+
+[[paper]]
+id_or_doi = "10.1007/978-3-032-04965-0_8"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2503.05618.pdf"
+role      = "Conformal morphological-margin sets for medical segmentation"
+status    = "already-filed"
+library_id = "3f74e8620455"
+
+[[paper]]
+id_or_doi = "arXiv:2406.17819"
+pdf       = "/home/rongfei/Downloads/mlc-gf3-arxiv-2406.17819.pdf"
+role      = "Adaptive conditional conformal risk control (polyp recall)"
+status    = "already-filed"
+library_id = "3e6a1fde636b"
+
+[[paper]]
+id_or_doi = "10.1016/j.ejrad.2024.111356"
+pdf       = "none — paywalled"
+role      = "Mammography saliency audit vs radiologist boxes (abstract only)"
+status    = "metadata-only"
+library_id = ""
+
+[[paper]]
+id_or_doi = "10.1038/s41598-024-62324-4"
+pdf       = "/home/rongfei/Downloads/jiang2024_s41598-024-62324-4.pdf"
+role      = "GMIC/GLAM saliency vs readers on missed cancers"
+status    = "filed"
+library_id = "99537e703b92"
+
+[[paper]]
+id_or_doi = "10.1186/s13244-025-01922-w"
+pdf       = "/home/rongfei/Downloads/camurdan2025_insights-imaging_PMC11923329.pdf"
+role      = "Patch-based mammography model with Grad-CAM overlap ratio"
+status    = "filed"
+library_id = "c608cfcaba1d"
+

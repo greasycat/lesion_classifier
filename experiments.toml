@@ -1,0 +1,22 @@
+
+[[experiment]]
+slug     = "mammography-lesion-classification-r1B"
+status   = "active"
+path     = "experiments/mammography-lesion-classification-r1B"
+design   = "research/mammography-lesion-classification/round-1/designs/B.toml"
+summary  = "Round 1 arm B: GMIC (top-1) retrained on M-SYNTH; saliency map calibrated with B0 (aff/iso) vs B1 (+image logit). B1 vs B0-iso on test_p10: -2.8% W NLL, p=0.28 (R2: hypothesis refuted). Real: retrained 0.600 vs zero-shot 0.653 on CMMD (DeLong p=0.003)."
+code     = "scripts/gmic_msynth/"
+results  = ["experiments/mammography-lesion-classification-r1B/results/msynth_results_main.json", "experiments/mammography-lesion-classification-r1B/results/real_results.json"]
+readme   = "experiments/mammography-lesion-classification-r1B/README.md"
+created  = 2026-10-03
+
+[[experiment]]
+slug     = "mammography-lesion-classification-r1A"
+status   = "active"
+path     = "experiments/mammography-lesion-classification-r1A"
+design   = "research/mammography-lesion-classification/round-1/designs/A.toml"
+summary  = "Round 1 arm A: Wu-label vs centre-pixel patch nets on M-SYNTH, map ladder L0-L5. L5 (centre net + prior shift + isotonic) beats calibrated GMIC B1 on W NLL by 47% (test_p10, Holm p<0.01); zero-fit L4 is 13-19% worse than L5 (P2 fails, R2 at p05/p20). Real: CMMD 0.518 vs GMIC zero-shot 0.662 (DeLong p=4e-11)."
+code     = "scripts/patch_msynth/"
+results  = ["experiments/mammography-lesion-classification-r1A/results/msynth_results.json", "experiments/mammography-lesion-classification-r1A/results/real_results.json"]
+readme   = "experiments/mammography-lesion-classification-r1A/README.md"
+created  = 2026-10-03

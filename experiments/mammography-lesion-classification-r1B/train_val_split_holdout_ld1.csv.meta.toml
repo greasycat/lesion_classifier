@@ -1,0 +1,4 @@
+purpose     = "train / train_val assignment for the ld1.0 hold-out retrain (ld1.0 lesion images removed)"
+expectation = "no lesion_density 1.0 lesion-present image remains"
+created     = 2026-10-03
+produced_by = "scripts/gmic_msynth/train.py --tag holdout_ld1 --holdout-ld1"
