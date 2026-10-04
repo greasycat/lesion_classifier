@@ -1,0 +1,8 @@
+purpose     = "P-CBIS unlabelled adaptation pool (CBIS-DDSM Mass-Train), mass_train_lesions"
+expectation = "patient-disjoint from Mass-Test; masks only to exclude real lesions from insertion backgrounds; pathology columns not read by pool consumers"
+created     = 2026-10-04
+produced_by = "scripts/prep/cbis_masstest.py --split train"
+n_rows = 1318
+n_patients = 691
+n_problems = 65
+dropped_test_overlap = []

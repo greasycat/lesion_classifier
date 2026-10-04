@@ -16,7 +16,12 @@ datasets:
     root: cbis-ddsm
     source: https://www.cancerimagingarchive.net/collection/cbis-ddsm/
     paper: d47ee75f018f          # Lee et al. 2017, Sci Data
-    role: real test set (mass, official test split)
+    role: real test set T-CBIS (mass, official test split); round 2 also the unlabelled pool P-CBIS (Mass-Train)
+    # round 2: Mass-Train fetched with `download.py cbis_ddsm --prefix Mass-Training_` into the same root
+    # (the round-1 Mass-Test series list is kept as <root>/series_mass_test.json)
+    ddsm_ics:                         # digitizer / pixel spacing (scripts/prep/ddsm_spacing.py)
+      source: web.archive.org captures of the USF DDSM case pages (live USF servers unreachable 2026-10-04)
+      cache: ddsm_ics                 # relative to root
     tcia:
       collection: CBIS-DDSM
       patient_prefix: [Mass-Test_]   # official split is encoded in PatientID
@@ -28,7 +33,7 @@ datasets:
   cmmd:
     root: cmmd
     source: https://www.cancerimagingarchive.net/collection/cmmd/
-    role: real external test set (mass cases)
+    role: real external test set (mass cases); round 2 split 50/50 by patient into P-CMMD / T-CMMD (scripts/prep/cmmd_split.py)
     tcia:
       collection: CMMD
       patient_prefix: []             # whole collection; mass cases are selected later from the clinical sheet

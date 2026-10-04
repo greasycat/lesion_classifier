@@ -1,0 +1,8 @@
+purpose     = "CBIS-DDSM full mammogram -> DDSM case(s), digitizer and pixel spacing (mm)"
+expectation = "spacing_mm set only where every candidate DDSM case (same-size view, all of the patient's views if possible) has one RESOLUTION; else empty (fall back to the round-1 0.05 mm and flag)"
+created     = 2026-10-04
+produced_by = "scripts/prep/ddsm_spacing.py"
+n_images = 1592
+n_with_spacing = 1589
+n_unique_case = 1527
+n_cached_ddsm_cases = 1917

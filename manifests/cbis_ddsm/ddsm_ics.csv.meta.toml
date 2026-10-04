@@ -1,0 +1,7 @@
+purpose     = "DDSM .ics header per non-normal case x view, parsed from archived DDSM case pages"
+expectation = "one digitizer per case; RESOLUTION 42 (DBA), 43.5 (Howtek), 50 (Lumisys) um"
+created     = 2026-10-04
+produced_by = "scripts/prep/ddsm_spacing.py"
+source = "web.archive.org captures of marathon.csee.usf.edu, figment.csee.usf.edu, www.eng.usf.edu/cvprg"
+n_cases = 1917
+n_unparsed_or_missing = 0

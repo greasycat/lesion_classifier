@@ -1,0 +1,5 @@
+purpose     = "CMMD patient -> P (adaptation pool) / T (test) split, 50/50 stratified by abnormality type"
+expectation = "halves differ by at most one patient per stratum"
+created     = 2026-10-04
+produced_by = "scripts/prep/cmmd_split.py"
+seed = 0

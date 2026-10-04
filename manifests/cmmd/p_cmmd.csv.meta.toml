@@ -1,0 +1,7 @@
+purpose     = "P-CMMD unlabelled adaptation pool: all images of the pool-half patients, no labels"
+expectation = "patient-disjoint from t_cmmd.csv"
+created     = 2026-10-04
+produced_by = "scripts/prep/cmmd_split.py"
+seed = 0
+n_images = 2608
+n_patients = 886

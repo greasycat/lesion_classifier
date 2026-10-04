@@ -1,0 +1,8 @@
+purpose     = "T-CMMD presence test: mass breasts (1) vs calcification-only breasts (0), test-half patients, CC views"
+expectation = "never fitted on; 'both' and contralateral breasts excluded"
+created     = 2026-10-04
+produced_by = "scripts/prep/cmmd_split.py"
+seed = 0
+n_images = 707
+n_patients = 669
+n_mass_images = 576
