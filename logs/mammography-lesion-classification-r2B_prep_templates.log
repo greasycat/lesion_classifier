@@ -1,0 +1,34 @@
+  train: 1000 ld1.0 dose-100 lesion images, 1000 with an ld1.1 twin
+  templates train: 1000 in 174s
+  val: 50 ld1.0 dose-100 lesion images, 50 with an ld1.1 twin
+  templates val: 50 in 10s
+{
+ "ld_pair": [
+  1.0,
+  1.1
+ ],
+ "n_templates": {
+  "train": 1000,
+  "val": 50
+ },
+ "n_by_radius_train": {
+  "5.0": 400,
+  "7.0": 400,
+  "9.0": 200
+ },
+ "frac_abs_inside_window_median": 0.5948852116653667,
+ "frac_abs_inside_window_p05": 0.21457802817509986,
+ "s_unit_mean_on_mask_median": 0.7767736196205015,
+ "s_unit_on_mask_positive_frac": 1.0,
+ "contrast_ratio_c_obs_over_c_unit": {
+  "median": 0.24551975478781618,
+  "iqr": [
+   0.13823823917083342,
+   0.308579901926745
+  ]
+ },
+ "d0": 0.7544802452121838,
+ "dc_removed_abs_median": 0.007665777206677937,
+ "dc_removed_abs_max": 24.575402780939797,
+ "rule": "s_unit has its local DC (median over window breast pixels > 3 mm outside the mask) removed; s(ld) = s_unit * (ld - d0); d0 = 1 - median over train templates of (ld1.0 lesion-minus-ring log contrast) / (s_unit lesion-minus-ring contrast), ring = 3-6 mm annulus around the mask, inside the breast"
+}

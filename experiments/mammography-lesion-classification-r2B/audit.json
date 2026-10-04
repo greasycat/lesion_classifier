@@ -1,0 +1,54 @@
+{
+ "n_hybrid": 50,
+ "n_real": 50,
+ "label": "1 = hybrid, 0 = real Mass-Train mass",
+ "classifier": "frozen ResNet-18 trunk -> GAP (512) -> standardised L2 logistic (C = 1); StratifiedGroupKFold(5) by patient",
+ "trunks": {
+  "gmic_nyu": {
+   "auroc_seed0": 0.8535999999999999,
+   "auroc_seeds_0_9": [
+    0.8535999999999999,
+    0.8039999999999999,
+    0.7812,
+    0.7968,
+    0.7928000000000001,
+    0.8695999999999999,
+    0.8480000000000001,
+    0.8408,
+    0.8472000000000001,
+    0.7996
+   ],
+   "auroc_mean": 0.8233600000000001,
+   "auroc_range": [
+    0.7812,
+    0.8695999999999999
+   ]
+  },
+  "a2": {
+   "auroc_seed0": 0.8399999999999999,
+   "auroc_seeds_0_9": [
+    0.8399999999999999,
+    0.8076000000000001,
+    0.8208000000000001,
+    0.8236,
+    0.832,
+    0.8132,
+    0.8436,
+    0.8272,
+    0.8091999999999999,
+    0.7888000000000001
+   ],
+   "auroc_mean": 0.8206,
+   "auroc_range": [
+    0.7888000000000001,
+    0.8436
+   ]
+  }
+ },
+ "centre_10mm_mean_std": {
+  "hybrid": 1.1924889087677002,
+  "real": 1.0842138528823853
+ },
+ "declared_primary": "gmic_nyu, fold seed 0",
+ "separable_flag_gt_0.9": false
+}

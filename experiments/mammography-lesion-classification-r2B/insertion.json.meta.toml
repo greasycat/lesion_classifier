@@ -1,0 +1,4 @@
+purpose     = "arm B insertion inputs: frame-cache check, gamma_site per pool (fixed grid, skew matched to M-SYNTH train), M-SYNTH lesion templates and d0, hybrid bank composition (b_bank.py)"
+expectation = "pools only, no test image; templates from train / train_val phantoms only"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_prep.py, b_bank.py"

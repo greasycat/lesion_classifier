@@ -1,0 +1,4 @@
+purpose     = "arm B pool-side fits: AdaBN (M-SYNTH context, P-CBIS, P-CMMD), Tent, Saerens EM / BBSE (4a) with the Mass-Train EM truth, 4c affine fits on P-CBIS cal4c"
+expectation = "P6: EM ratio <= 0.6 for B0, toward 1 but < 0.8 for B*; no test image used"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_pool.py"

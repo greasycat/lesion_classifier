@@ -1,0 +1,81 @@
+  cache 200/3836 37s
+  cache 400/3836 81s
+  cache 600/3836 119s
+  cache 800/3836 158s
+  cache 1000/3836 197s
+  cache 1200/3836 229s
+  cache 1400/3836 237s
+  cache 1600/3836 243s
+  cache 1800/3836 249s
+  cache 2000/3836 255s
+  cache 2200/3836 262s
+  cache 2400/3836 269s
+  cache 2600/3836 275s
+  cache 2800/3836 282s
+  cache 3000/3836 289s
+  cache 3200/3836 295s
+  cache 3400/3836 302s
+  cache 3600/3836 309s
+  cache 3800/3836 315s
+frame check [{'pid': 18, 'site': 'cbis', 'bm_equal': True, 'max_rel_quant_err': 7.629510946571827e-06}, {'pid': 548, 'site': 'cbis', 'bm_equal': True, 'max_rel_quant_err': 7.629510037077125e-06}, {'pid': 269, 'site': 'cbis', 'bm_equal': True, 'max_rel_quant_err': 7.648597602383234e-06}, {'pid': 1224, 'site': 'cbis', 'bm_equal': True, 'max_rel_quant_err': 7.629510946571827e-06}, {'pid': 876, 'site': 'cbis', 'bm_equal': True, 'max_rel_quant_err': 7.670050763408653e-06}, {'pid': 759, 'site': 'cbis', 'bm_equal': True, 'max_rel_quant_err': 7.673807886021677e-06}, {'pid': 3289, 'site': 'cmmd', 'bm_equal': True, 'max_rel_quant_err': 8.098311809590086e-06}, {'pid': 3648, 'site': 'cmmd', 'bm_equal': True, 'max_rel_quant_err': 7.987050594238099e-06}, {'pid': 1423, 'site': 'cmmd', 'bm_equal': True, 'max_rel_quant_err': 9.555535143590532e-06}, {'pid': 2702, 'site': 'cmmd', 'bm_equal': True, 'max_rel_quant_err': 7.774441655783448e-06}, {'pid': 2144, 'site': 'cmmd', 'bm_equal': True, 'max_rel_quant_err': 1.097261247196002e-05}, {'pid': 2332, 'site': 'cmmd', 'bm_equal': True, 'max_rel_quant_err': 7.948523489176296e-06}]
+{
+ "grid": [
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  3.0
+ ],
+ "reference_msynth_train": {
+  "n_images": 200,
+  "sigma_log_median": 0.6240333616733551,
+  "skew_mean": -1.315732616186142,
+  "skew_sd": 0.11270488743859988,
+  "mean_log_median": 6.216302871704102
+ },
+ "sites": {
+  "cbis": {
+   "n_images": 300,
+   "mean_skew_by_gamma": [
+    1.1404682917442794,
+    0.2571680552655501,
+    -0.23850307327850412,
+    -0.8280811128928326,
+    -1.206743871346116,
+    -1.7304315044730902
+   ],
+   "distance_by_gamma": [
+    21.7932066989422,
+    13.955922473269737,
+    9.55796653889121,
+    4.326799967383628,
+    0.9670276712658231,
+    3.6795111348908507
+   ],
+   "gamma": 2.0,
+   "at_grid_edge": false
+  },
+  "cmmd": {
+   "n_images": 300,
+   "mean_skew_by_gamma": [
+    2.487515647013982,
+    1.5644137145206332,
+    1.1065366143298645,
+    0.5971717260234679,
+    0.27034923950675877,
+    -0.21696709073963574
+   ],
+   "distance_by_gamma": [
+    33.74519375011206,
+    25.55475983484603,
+    21.492140097612236,
+    16.972683134542276,
+    14.07287555792092,
+    9.749049490379013
+   ],
+   "gamma": 3.0,
+   "at_grid_edge": true
+  }
+ }
+}

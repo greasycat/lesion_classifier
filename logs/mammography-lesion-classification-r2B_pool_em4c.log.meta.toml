@@ -1,0 +1,4 @@
+purpose     = "arm B em4c rerun after the 4c optimiser fix (deviation 8)"
+expectation = "4c fits with a > 0"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_pool.py --stages em4c"

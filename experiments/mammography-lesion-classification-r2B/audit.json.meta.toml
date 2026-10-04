@@ -1,0 +1,4 @@
+purpose     = "arm B realism audit: hybrid vs real Mass-Train mass crops, frozen-trunk logistic, patient-grouped 5-fold CV AUROC"
+expectation = "about 0.5 wanted; > 0.9 flags separability (every B3a gain then carries the caveat)"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_audit.py"

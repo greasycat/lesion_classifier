@@ -1,0 +1,4 @@
+purpose     = "T-CMMD per image: top-N mean and max of the arm B maps (P-CMMD site states)"
+expectation = "scored only"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_real_eval.py"

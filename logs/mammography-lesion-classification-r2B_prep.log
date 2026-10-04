@@ -1,0 +1,70 @@
+  train: 1000 ld1.0 dose-100 lesion images, 1000 with an ld1.1 twin
+  templates train: 1000 in 62s
+  val: 50 ld1.0 dose-100 lesion images, 50 with an ld1.1 twin
+  templates val: 50 in 4s
+{
+ "ld_pair": [
+  1.0,
+  1.1
+ ],
+ "n_templates": {
+  "train": 1000,
+  "val": 50
+ },
+ "n_by_radius_train": {
+  "5.0": 400,
+  "7.0": 400,
+  "9.0": 200
+ },
+ "frac_abs_inside_window_median": 0.4903912732464955,
+ "frac_abs_inside_window_p05": 0.09074871294109116,
+ "s_unit_mean_on_mask_median": 0.7558649562758002,
+ "s_unit_on_mask_positive_frac": 0.864,
+ "contrast_ratio_c_obs_over_c_unit": {
+  "median": 0.24551975478781618,
+  "iqr": [
+   0.13823823917083342,
+   0.30857990192674506
+  ]
+ },
+ "d0": 0.7544802452121838,
+ "rule": "s(ld) = s_unit * (ld - d0); d0 = 1 - median over train templates of (ld1.0 lesion-minus-ring log contrast) / (s_unit lesion-minus-ring contrast), ring = 3-6 mm annulus around the mask, inside the breast"
+}
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2b/b_prep.py", line 115, in cache_one
+    m = rc.ez.read_dicom(str(Path(path).parents[2] / mp))[0] > 0
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/gmic/eval_zeroshot.py", line 89, in read_dicom
+    d = pydicom.dcmread(path)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/pydicom/filereader.py", line 1042, in dcmread
+    fp = open(fp, "rb")
+         ^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/1TB/breasts/cbis-ddsm/dicom/dicom/Mass-Training_P_00018_RIGHT_CC_1/1.3.6.1.4.1.9590.100.1.2.393707185513959554524123170961270881067/00000001.dcm'
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2b/b_prep.py", line 287, in <module>
+    main()
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2b/b_prep.py", line 274, in main
+    info["frame_cache_check"] = run_cache(a.workers)
+                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2b/b_prep.py", line 138, in run_cache
+    for n, _ in enumerate(pool.imap_unordered(cache_one, jobs, chunksize=2)):
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 451, in <genexpr>
+    return (item for chunk in result for item in chunk)
+                              ^^^^^^
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 873, in next
+    raise value
+FileNotFoundError: [Errno 2] No such file or directory: '/data/1TB/breasts/cbis-ddsm/dicom/dicom/Mass-Training_P_00018_RIGHT_CC_1/1.3.6.1.4.1.9590.100.1.2.393707185513959554524123170961270881067/00000001.dcm'

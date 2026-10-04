@@ -1,0 +1,276 @@
+{
+ "templates": {
+  "ld_pair": [
+   1.0,
+   1.1
+  ],
+  "n_templates": {
+   "train": 1000,
+   "val": 50
+  },
+  "n_by_radius_train": {
+   "5.0": 400,
+   "7.0": 400,
+   "9.0": 200
+  },
+  "frac_abs_inside_window_median": 0.5948852116653667,
+  "frac_abs_inside_window_p05": 0.21457802817509986,
+  "s_unit_mean_on_mask_median": 0.7767736196205015,
+  "s_unit_on_mask_positive_frac": 1.0,
+  "contrast_ratio_c_obs_over_c_unit": {
+   "median": 0.24551975478781618,
+   "iqr": [
+    0.13823823917083342,
+    0.308579901926745
+   ]
+  },
+  "d0": 0.7544802452121838,
+  "dc_removed_abs_median": 0.007665777206677937,
+  "dc_removed_abs_max": 24.575402780939797,
+  "rule": "s_unit has its local DC (median over window breast pixels > 3 mm outside the mask) removed; s(ld) = s_unit * (ld - d0); d0 = 1 - median over train templates of (ld1.0 lesion-minus-ring log contrast) / (s_unit lesion-minus-ring contrast), ring = 3-6 mm annulus around the mask, inside the breast"
+ },
+ "frame_cache_check": [
+  {
+   "pid": 18,
+   "site": "cbis",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.629510946571827e-06
+  },
+  {
+   "pid": 548,
+   "site": "cbis",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.629510037077125e-06
+  },
+  {
+   "pid": 269,
+   "site": "cbis",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.648597602383234e-06
+  },
+  {
+   "pid": 1224,
+   "site": "cbis",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.629510946571827e-06
+  },
+  {
+   "pid": 876,
+   "site": "cbis",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.670050763408653e-06
+  },
+  {
+   "pid": 759,
+   "site": "cbis",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.673807886021677e-06
+  },
+  {
+   "pid": 3289,
+   "site": "cmmd",
+   "bm_equal": true,
+   "max_rel_quant_err": 8.098311809590086e-06
+  },
+  {
+   "pid": 3648,
+   "site": "cmmd",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.987050594238099e-06
+  },
+  {
+   "pid": 1423,
+   "site": "cmmd",
+   "bm_equal": true,
+   "max_rel_quant_err": 9.555535143590532e-06
+  },
+  {
+   "pid": 2702,
+   "site": "cmmd",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.774441655783448e-06
+  },
+  {
+   "pid": 2144,
+   "site": "cmmd",
+   "bm_equal": true,
+   "max_rel_quant_err": 1.097261247196002e-05
+  },
+  {
+   "pid": 2332,
+   "site": "cmmd",
+   "bm_equal": true,
+   "max_rel_quant_err": 7.948523489176296e-06
+  }
+ ],
+ "gamma": {
+  "grid": [
+   0.5,
+   0.75,
+   1.0,
+   1.5,
+   2.0,
+   3.0
+  ],
+  "reference_msynth_train": {
+   "n_images": 200,
+   "sigma_log_median": 0.6240333616733551,
+   "skew_mean": -1.315732616186142,
+   "skew_sd": 0.11270488743859988,
+   "mean_log_median": 6.216302871704102
+  },
+  "sites": {
+   "cbis": {
+    "n_images": 300,
+    "mean_skew_by_gamma": [
+     1.1404682917442794,
+     0.2571680552655501,
+     -0.23850307327850412,
+     -0.8280811128928326,
+     -1.206743871346116,
+     -1.7304315044730902
+    ],
+    "distance_by_gamma": [
+     21.7932066989422,
+     13.955922473269737,
+     9.55796653889121,
+     4.326799967383628,
+     0.9670276712658231,
+     3.6795111348908507
+    ],
+    "gamma": 2.0,
+    "at_grid_edge": false
+   },
+   "cmmd": {
+    "n_images": 300,
+    "mean_skew_by_gamma": [
+     2.487515647013982,
+     1.5644137145206332,
+     1.1065366143298645,
+     0.5971717260234679,
+     0.27034923950675877,
+     -0.21696709073963574
+    ],
+    "distance_by_gamma": [
+     33.74519375011206,
+     25.55475983484603,
+     21.492140097612236,
+     16.972683134542276,
+     14.07287555792092,
+     9.749049490379013
+    ],
+    "gamma": 3.0,
+    "at_grid_edge": true
+   }
+  }
+ },
+ "bank": {
+  "gamma_site": {
+   "cbis": 2.0,
+   "cmmd": 3.0
+  },
+  "sigma_ref": 0.6240333616733551,
+  "d0": 0.7544802452121838,
+  "ld_values": [
+   1.0,
+   1.06,
+   1.1
+  ],
+  "gain": "logUniform[0.5, 2]",
+  "recipe_(n_ins,pos_per_lesion,neg_inserted,neg_clean)": {
+   "train_cbis": [
+    3,
+    3,
+    5,
+    4
+   ],
+   "train_cmmd": [
+    1,
+    3,
+    2,
+    1
+   ],
+   "val_cbis": [
+    2,
+    3,
+    3,
+    3
+   ],
+   "val_cmmd": [
+    1,
+    2,
+    1,
+    1
+   ]
+  },
+  "skin_margin_mm": 5,
+  "real_mask_exclusion_mm": 20,
+  "dense_proxy": "5 mm box mean of the framed image > breast median",
+  "train": {
+   "n": 24000,
+   "by_site_label": {
+    "cbis_0": 6000,
+    "cbis_1": 6000,
+    "cmmd_0": 6000,
+    "cmmd_1": 6000
+   },
+   "by_kind": {
+    "pos": 12000,
+    "neg_ins": 7335,
+    "neg_clean": 4665
+   },
+   "n_background_images": {
+    "cbis": 668,
+    "cmmd": 2000
+   },
+   "n_background_patients": {
+    "cbis": 386,
+    "cmmd": 788
+   },
+   "pos_radius_counts": {
+    "5.0": 4707,
+    "7.0": 4872,
+    "9.0": 2421
+   },
+   "minutes": 1.3764637509981792
+  },
+  "val": {
+   "n": 2000,
+   "by_site_label": {
+    "cbis_0": 500,
+    "cbis_1": 500,
+    "cmmd_0": 500,
+    "cmmd_1": 500
+   },
+   "by_kind": {
+    "pos": 1000,
+    "neg_ins": 501,
+    "neg_clean": 499
+   },
+   "n_background_images": {
+    "cbis": 84,
+    "cmmd": 250
+   },
+   "n_background_patients": {
+    "cbis": 54,
+    "cmmd": 89
+   },
+   "pos_radius_counts": {
+    "5.0": 411,
+    "7.0": 408,
+    "9.0": 181
+   },
+   "minutes": 0.19306631882985434
+  },
+  "audit": {
+   "n_real": 50,
+   "n_hybrid": 50,
+   "real_eq_radius_mm_median": 6.820538631580485,
+   "hybrid_radius_counts": {
+    "5.0": 13,
+    "7.0": 22,
+    "9.0": 15
+   }
+  }
+ }
+}

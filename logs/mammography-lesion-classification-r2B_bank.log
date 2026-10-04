@@ -1,0 +1,115 @@
+  train cbis: pos 6000 neg 6000 after pass 1 (32s)
+  train cmmd: pos 6000 neg 6000 after pass 1 (50s)
+train {"n": 24000, "by_site_label": {"cbis_0": 6000, "cbis_1": 6000, "cmmd_0": 6000, "cmmd_1": 6000}, "by_kind": {"pos": 12000, "neg_ins": 7335, "neg_clean": 4665}, "n_background_images": {"cbis": 668, "cmmd": 2000}, "n_background_patients": {"cbis": 386, "cmmd": 788}, "pos_radius_counts": {"5.0": 4707, "7.0": 4872, "9.0": 2421}, "minutes": 1.3764637509981792}
+  val cbis: pos 500 neg 500 after pass 1 (5s)
+  val cmmd: pos 500 neg 500 after pass 1 (7s)
+val {"n": 2000, "by_site_label": {"cbis_0": 500, "cbis_1": 500, "cmmd_0": 500, "cmmd_1": 500}, "by_kind": {"pos": 1000, "neg_ins": 501, "neg_clean": 499}, "n_background_images": {"cbis": 84, "cmmd": 250}, "n_background_patients": {"cbis": 54, "cmmd": 89}, "pos_radius_counts": {"5.0": 411, "7.0": 408, "9.0": 181}, "minutes": 0.19306631882985434}
+{
+ "gamma_site": {
+  "cbis": 2.0,
+  "cmmd": 3.0
+ },
+ "sigma_ref": 0.6240333616733551,
+ "d0": 0.7544802452121838,
+ "ld_values": [
+  1.0,
+  1.06,
+  1.1
+ ],
+ "gain": "logUniform[0.5, 2]",
+ "recipe_(n_ins,pos_per_lesion,neg_inserted,neg_clean)": {
+  "train_cbis": [
+   3,
+   3,
+   5,
+   4
+  ],
+  "train_cmmd": [
+   1,
+   3,
+   2,
+   1
+  ],
+  "val_cbis": [
+   2,
+   3,
+   3,
+   3
+  ],
+  "val_cmmd": [
+   1,
+   2,
+   1,
+   1
+  ]
+ },
+ "skin_margin_mm": 5,
+ "real_mask_exclusion_mm": 20,
+ "dense_proxy": "5 mm box mean of the framed image > breast median",
+ "train": {
+  "n": 24000,
+  "by_site_label": {
+   "cbis_0": 6000,
+   "cbis_1": 6000,
+   "cmmd_0": 6000,
+   "cmmd_1": 6000
+  },
+  "by_kind": {
+   "pos": 12000,
+   "neg_ins": 7335,
+   "neg_clean": 4665
+  },
+  "n_background_images": {
+   "cbis": 668,
+   "cmmd": 2000
+  },
+  "n_background_patients": {
+   "cbis": 386,
+   "cmmd": 788
+  },
+  "pos_radius_counts": {
+   "5.0": 4707,
+   "7.0": 4872,
+   "9.0": 2421
+  },
+  "minutes": 1.3764637509981792
+ },
+ "val": {
+  "n": 2000,
+  "by_site_label": {
+   "cbis_0": 500,
+   "cbis_1": 500,
+   "cmmd_0": 500,
+   "cmmd_1": 500
+  },
+  "by_kind": {
+   "pos": 1000,
+   "neg_ins": 501,
+   "neg_clean": 499
+  },
+  "n_background_images": {
+   "cbis": 84,
+   "cmmd": 250
+  },
+  "n_background_patients": {
+   "cbis": 54,
+   "cmmd": 89
+  },
+  "pos_radius_counts": {
+   "5.0": 411,
+   "7.0": 408,
+   "9.0": 181
+  },
+  "minutes": 0.19306631882985434
+ },
+ "audit": {
+  "n_real": 50,
+  "n_hybrid": 50,
+  "real_eq_radius_mm_median": 6.820538631580485,
+  "hybrid_radius_counts": {
+   "5.0": 13,
+   "7.0": 22,
+   "9.0": 15
+  }
+ }
+}

@@ -1,0 +1,4 @@
+purpose     = "M-SYNTH cal fits used by the real maps: full-view isotonic per net (decl rule), p10 isotonic (stress rows), BCTS on a2_cal_p50 cells for A2 and B3a s0 (4a)"
+expectation = "fit on M-SYNTH a2_cal only, base BN"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_msynth_eval.py"

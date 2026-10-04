@@ -1,0 +1,38 @@
+slug        = "mammography-lesion-classification-r2B"
+title       = "Round 2, arm B: baseline (target statistics) - hybrid real-background fine-tuning (B3a), site AdaBN / Tent (B1c), prior re-estimation (4a) and per-site affine (4c) on A2"
+status      = "active"
+planned_at  = 2026-10-03
+started_at  = 2026-10-04
+design      = "research/mammography-lesion-classification/round-2/designs/B.toml"
+plan        = "research/mammography-lesion-classification/round-2/plan.md"
+protocol    = "experiments/mammography-lesion-classification-r2-phase0/protocol.toml (real data, frozen v1); round-1 M-SYNTH protocol (scripts/patch_msynth/calib_eval.py) in silico"
+hypothesis  = "A2's deficit on real mammograms comes from target statistics: real backgrounds (hybrid insertion) plus site BN statistics (AdaBN) raise T-CBIS CC PxAP by >= 15% relative over A2, concentrated in density 3-4; unlabelled EM prior re-estimation (4a) cannot fix real calibration; only a 2-parameter per-site affine (4c) on a labelled Mass-Train slice brings the median area ratio into [0.5, 2]."
+baseline    = "B0 = A2 = A2_L5 (Phase C, r2C; pre-registered base, fails its own guard vs A1 - flagged); A1 L5 reported alongside"
+real_labels_touched = "CBIS Mass-Train masks (exclusion zones, realism-audit crops, EM truth, 4c fit); never a training target; not synthetic-only"
+
+[outcome]
+c1          = "B* - B0 T-CBIS CC PxAP -0.219 [-0.277, -0.165] (0.051 vs 0.270, -81%), p_holm 0.003: R1, wrong direction; B* below blob 0.088"
+c3          = "B* 4a - decl Bx NLL +3.68 [3.55, 3.84], p_holm 0.003; EM ratio B0 0.31, B* 81 (diverges): P6 fails"
+c4          = "B* 4c - decl Bx NLL +0.322 [0.288, 0.353] (+72%), p_holm 0.003; area ratio 8.12 -> 1.29: P5 fails, R6"
+decomposition = "B1c-site 0.151 > B1c-MS 0.087 (+0.064 [0.037, 0.098]) but both << B0; B3a s0/s1/s2 0.108/0.159/0.126 < B0 (all CIs < 0); Tent collapses (0.013)"
+guard       = "B3a s0-s2 pass vs A2_L5 (W NLL ratio 1.02-1.04; PxAP 0.699-0.713 vs 0.645)"
+audit       = "hybrid vs real AUROC 0.854 (GMIC trunk, seed 0): not > 0.9, far from 0.5"
+secondary   = "B0 4c: Bx NLL 0.891 -> 0.574, area ratio 1.01; T-CMMD B1c-site 0.531 vs B0 0.414 (DeLong p 0.0002); R7 triggered (arm A DR-phys 0.306 > B* 0.051)"
+
+[metric]
+primary     = ["T-CBIS CC PxAP (C1 B* vs B0)", "T-CBIS CC Bx NLL (C3 B* 4a vs decl, C4 B* 4c vs decl)"]
+holm_family = ["C1", "C2", "C3", "C4"]
+co_primary_blocked = "C2 T-CDD CC presence AUROC (no images)"
+guard       = "M-SYNTH test_p10 vs A2_L5: W NLL <= 1.10x, PxAP >= A2 - 0.02 (point estimates), B3a with base BN and L5 refit"
+
+[config]
+nets             = ["b3a_s0", "b3a_s1", "b3a_s2"]
+declared_seed    = 0
+f_pix            = 0.01554
+added_parameters = 9
+
+[links]
+code    = "scripts/r2b/"
+readme  = "experiments/mammography-lesion-classification-r2B/README.md"
+results = ["experiments/mammography-lesion-classification-r2B/results_msynth.json", "experiments/mammography-lesion-classification-r2B/results_real.json"]
+logs    = "logs/mammography-lesion-classification-r2B_*.log"

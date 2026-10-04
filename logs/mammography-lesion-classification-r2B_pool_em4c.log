@@ -1,0 +1,67 @@
+  em4c cbis 500/1228 25s
+  em4c cbis 1000/1228 47s
+cbis {
+ "B0": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 0.0037412677388267567,
+  "em_iters": 40,
+  "pi_bbse_pool": 0.0036468526379895214,
+  "pool_image_prevalence_declared": 1.0,
+  "f_pix_site": 0.0037412677388267567,
+  "n_px": 2828697521.0,
+  "f_pix_true_pooled": 0.012085905528609261,
+  "f_pix_true_mean_of_ratios": 0.014285272404123896,
+  "n_truth_images": 1163,
+  "em_ratio": 0.3095562620418123,
+  "em_ratio_complete_only": 0.3103668518399407,
+  "bbse_ratio": 0.30174426147522343,
+  "mean_q_on_lesion_px": 0.12801920986167017,
+  "mean_q_all_px_complete": 0.005450247371777692
+ },
+ "Bstar": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 0.975837119575178,
+  "em_iters": 157,
+  "pi_bbse_pool": 0.0309227474177676,
+  "pool_image_prevalence_declared": 1.0,
+  "f_pix_site": 0.975837119575178,
+  "n_px": 2828697521.0,
+  "f_pix_true_pooled": 0.012085905528609261,
+  "f_pix_true_mean_of_ratios": 0.014285272404123896,
+  "n_truth_images": 1163,
+  "em_ratio": 80.74174643060185,
+  "em_ratio_complete_only": 80.55114942883118,
+  "bbse_ratio": 2.558579276047503,
+  "mean_q_on_lesion_px": 0.19941658337559606,
+  "mean_q_all_px_complete": 0.07280006146297749
+ },
+ "seconds": 57.806034088134766,
+ "n_images": 1228
+}
+  em4c cmmd 500/2608 12s
+  em4c cmmd 1000/2608 23s
+  em4c cmmd 1500/2608 34s
+  em4c cmmd 2000/2608 46s
+  em4c cmmd 2500/2608 57s
+cmmd {
+ "B0": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 3.070923960137056e-06,
+  "em_iters": 40,
+  "pi_bbse_pool": -0.000568945268589493,
+  "pool_image_prevalence_declared": 0.8147100424328148,
+  "f_pix_site": 3.769345902459893e-06,
+  "n_px": 3655232326.0
+ },
+ "Bstar": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 0.9009069318300068,
+  "em_iters": 65,
+  "pi_bbse_pool": 0.04228360558000458,
+  "pool_image_prevalence_declared": 0.8147100424328148,
+  "f_pix_site": 1.1058006958399562,
+  "n_px": 3655232326.0
+ },
+ "seconds": 59.890382051467896,
+ "n_images": 2608
+}

@@ -1,0 +1,4 @@
+purpose     = "arm B hybrid bank build (+ final templates refresh in an earlier invocation) and audit crops"
+expectation = "6,000 / 6,000 crops per site; 500 / 500 hybrid-val"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_bank.py"

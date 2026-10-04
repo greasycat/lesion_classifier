@@ -1,0 +1,4 @@
+purpose     = "arm B lesion templates with DC removal (intermediate run; the final templates block is from the bank log run)"
+expectation = "d0 in (0, 1)"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_prep.py --stages templates"

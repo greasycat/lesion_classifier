@@ -1,0 +1,4 @@
+purpose     = "POST HOC: A2 vs B3a centre logits on the realism-audit real mass and hybrid crops"
+expectation = "added after real scoring; descriptive only"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_posthoc.py"

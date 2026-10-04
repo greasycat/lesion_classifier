@@ -1,0 +1,4 @@
+purpose     = "arm B first prep attempt: templates (no DC removal) then a crash in the frame cache (wrong Mass-Train mask path); superseded"
+expectation = "failed attempt, kept for the record"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_prep.py --stages templates cache gamma"

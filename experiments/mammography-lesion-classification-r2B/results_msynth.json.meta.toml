@@ -1,0 +1,4 @@
+purpose     = "arm B in-silico results (round-1 protocol): A1/A2/B3a s0-s2 on test_p10 / test_p50, paired phantom bootstrap vs A2_L5 and A1_L5, in-silico guard vs A2_L5, reproduction of Phase C; stress rows (site BN on M-SYNTH, not gated)"
+expectation = "guard as pre-registered in design B.toml; A2_L5 / A1_L5 reproduce Phase C within 1%"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_msynth_eval.py"

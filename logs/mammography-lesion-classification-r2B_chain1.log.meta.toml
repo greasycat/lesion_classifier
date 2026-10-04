@@ -1,0 +1,4 @@
+purpose     = "arm B chain: B3a training x3, M-SYNTH inference, in-silico guard, pool fits (AdaBN, Tent, EM / 4c), stress rows"
+expectation = "guard written before any real number"
+created     = 2026-10-04
+produced_by = "scripts/r2b/run_b.sh train infer_ms msynth pool stress"

@@ -1,0 +1,4 @@
+purpose     = "arm B pool splits stage log"
+expectation = "contamination asserts pass"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_prep.py --stages splits"

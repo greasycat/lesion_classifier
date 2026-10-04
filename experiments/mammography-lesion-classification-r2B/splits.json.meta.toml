@@ -1,0 +1,4 @@
+purpose     = "arm B pool patient splits (P-CBIS bg/hval/cal4c, P-CMMD bg/hval) and contamination asserts"
+expectation = "pools patient-disjoint from the test sets (asserted); split before any model is run"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_prep.py"

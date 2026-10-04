@@ -1,0 +1,338 @@
+=== stage infer_real 2026-10-04T16:07:12-07:00
+  tcbis 24/361 4s
+  tcbis 48/361 10s
+  tcbis 72/361 14s
+  tcbis 96/361 18s
+  tcbis 120/361 24s
+  tcbis 144/361 29s
+  tcbis 168/361 33s
+  tcbis 192/361 37s
+  tcbis 216/361 43s
+  tcbis 240/361 48s
+  tcbis 264/361 52s
+  tcbis 288/361 57s
+  tcbis 312/361 61s
+  tcbis 336/361 66s
+  tcbis 360/361 70s
+  tcbis 361/361 71s
+tcbis {'n': 361, 'site_states': 'cbis', 'breast_mask_mismatch_vs_phase0': 0, 'A2_s100_max_abs_diff_vs_r2C': 0.0}
+  tcmmd 24/1414 2s
+  tcmmd 48/1414 4s
+  tcmmd 72/1414 6s
+  tcmmd 96/1414 8s
+  tcmmd 120/1414 11s
+  tcmmd 144/1414 13s
+  tcmmd 168/1414 14s
+  tcmmd 192/1414 16s
+  tcmmd 216/1414 18s
+  tcmmd 240/1414 20s
+  tcmmd 264/1414 22s
+  tcmmd 288/1414 24s
+  tcmmd 312/1414 27s
+  tcmmd 336/1414 29s
+  tcmmd 360/1414 31s
+  tcmmd 384/1414 33s
+  tcmmd 408/1414 35s
+  tcmmd 432/1414 37s
+  tcmmd 456/1414 39s
+  tcmmd 480/1414 41s
+  tcmmd 504/1414 43s
+  tcmmd 528/1414 45s
+  tcmmd 552/1414 47s
+  tcmmd 576/1414 49s
+  tcmmd 600/1414 51s
+  tcmmd 624/1414 53s
+  tcmmd 648/1414 55s
+  tcmmd 672/1414 57s
+  tcmmd 696/1414 59s
+  tcmmd 720/1414 61s
+  tcmmd 744/1414 63s
+  tcmmd 768/1414 65s
+  tcmmd 792/1414 67s
+  tcmmd 816/1414 70s
+  tcmmd 840/1414 72s
+  tcmmd 864/1414 74s
+  tcmmd 888/1414 76s
+  tcmmd 912/1414 78s
+  tcmmd 936/1414 80s
+  tcmmd 960/1414 81s
+  tcmmd 984/1414 83s
+  tcmmd 1008/1414 86s
+  tcmmd 1032/1414 88s
+  tcmmd 1056/1414 90s
+  tcmmd 1080/1414 92s
+  tcmmd 1104/1414 94s
+  tcmmd 1128/1414 96s
+  tcmmd 1152/1414 98s
+  tcmmd 1176/1414 100s
+  tcmmd 1200/1414 102s
+  tcmmd 1224/1414 104s
+  tcmmd 1248/1414 106s
+  tcmmd 1272/1414 108s
+  tcmmd 1296/1414 110s
+  tcmmd 1320/1414 112s
+  tcmmd 1344/1414 114s
+  tcmmd 1368/1414 116s
+  tcmmd 1392/1414 118s
+  tcmmd 1414/1414 120s
+tcmmd {'n': 1414, 'site_states': 'cmmd', 'breast_mask_mismatch_vs_phase0': 0, 'A2_s100_max_abs_diff_vs_r2C': 0.0}
+=== stage real 2026-10-04T16:14:02-07:00
+  tcbis 50/361 10s
+  tcbis 100/361 20s
+  tcbis 150/361 31s
+  tcbis 200/361 41s
+  tcbis 250/361 52s
+  tcbis 300/361 62s
+  tcbis 350/361 73s
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+reproduction {'A1_L5_pxap': {'r2b': 0.2651560739992662, 'reference': 0.2651560739992662, 'abs_diff': 0.0}, 'A1_L5_cpm': {'r2b': 0.491764705882353, 'reference': 0.491764705882353, 'abs_diff': 0.0}, 'A1_L5_Bx_nll': {'r2b': 1.0137935049040163, 'reference': 1.0137935049040163, 'abs_diff': 0.0}, 'A1_L5_top1_hit': {'r2b': 0.4294478527607362, 'reference': 0.4294478527607362, 'abs_diff': 0.0}, 'A2_L5_pxap': {'r2b': 0.2704419021759342, 'reference': 0.2704419432366129, 'abs_diff': 4.106067869047436e-08}, 'A2_L5_cpm': {'r2b': 0.48, 'reference': 0.48, 'abs_diff': 0.0}, 'A2_L5_Bx_nll': {'r2b': 0.8914861243391553, 'reference': 0.8914855474899641, 'abs_diff': 5.768491911917195e-07}, 'A2_L5_top1_hit': {'r2b': 0.4171779141104294, 'reference': 0.4171779141104294, 'abs_diff': 0.0}}
+  tcmmd 200/1414 12s
+  tcmmd 400/1414 24s
+  tcmmd 600/1414 37s
+  tcmmd 800/1414 50s
+  tcmmd 1000/1414 62s
+  tcmmd 1200/1414 75s
+  tcmmd 1400/1414 87s
+{
+ "holm": {
+  "C1": {
+   "a": "Bstar_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.2773731256346491,
+    -0.16499492168112553
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873
+  },
+  "C3": {
+   "a": "Bstar_4a",
+   "b": "Bstar_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    3.5477908902127364,
+    3.839591023972793
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873
+  },
+  "C4": {
+   "a": "Bstar_4c",
+   "b": "Bstar_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    0.2883992772814768,
+    0.35307162934262304
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873
+  },
+  "C2": {
+   "status": "not run: T-CDD images absent (manifests/cdd_cesm/t_cdd.csv image_present all False); Holm over C1, C3, C4"
+  }
+ },
+ "pred": {
+  "P1": {
+   "pxap_Bstar": 0.05149259394982886,
+   "pxap_B0": 0.2704419021759342,
+   "rel_gain": -0.8095983147007645,
+   "a": "Bstar_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.2773731256346491,
+    -0.16499492168112553
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873,
+   "cpm_Bstar": 0.17294117647058824,
+   "cpm_B0": 0.48,
+   "cpm_paired": {
+    "a": "Bstar_L5",
+    "b": "A2_L5",
+    "metric": "cpm",
+    "diff_ci95": [
+     -0.37177694661679705,
+     -0.25028571428571433
+    ],
+    "p_boot": 0.0009995002498750624
+   },
+   "holds": false
+  },
+  "P2": {
+   "site_vs_ms": {
+    "a": "B1cSite_L5",
+    "b": "B1cMS_L5",
+    "metric": "pxap",
+    "diff_ci95": [
+     0.03657667597905491,
+     0.0981361394633837
+    ],
+    "p_boot": 0.0009995002498750624
+   },
+   "b3a_vs_b0": {
+    "a": "B3a_L5",
+    "b": "A2_L5",
+    "metric": "pxap",
+    "diff_ci95": [
+     -0.21056838603519593,
+     -0.1178604102068472
+    ],
+    "p_boot": 0.0009995002498750624
+   },
+   "pxap_site": 0.15087401065357456,
+   "pxap_ms": 0.08651437130279445,
+   "pxap_b3a": 0.10815352503757607,
+   "holds": false
+  },
+  "P3": {
+   "pxap_34": 0.061289855319712636,
+   "pxap_12": 0.05362337785524998,
+   "A2_pxap_34": 0.16255479549226126,
+   "A2_pxap_12": 0.3789508147580565,
+   "gain_34": -0.10126494017254863,
+   "gain_12": -0.3253274369028065,
+   "did": 0.2240624967302579,
+   "did_ci95": [
+    0.12218406079928432,
+    0.3142057158805579
+   ],
+   "p_boot": 0.0009995002498750624,
+   "gain_34_ci95": [
+    -0.16099464319922913,
+    -0.05952142171051661
+   ],
+   "gain_12_ci95": [
+    -0.405959574995311,
+    -0.24084507971257793
+   ],
+   "holds": true,
+   "direction_only": true
+  },
+  "P4": {
+   "status": "not run (T-CDD absent)"
+  },
+  "P5": {
+   "Bx_nll_decl": 0.4479229388035137,
+   "Bx_nll_4c": 0.7704872462218231,
+   "rel_change": 0.720133486085663,
+   "a": "Bstar_4c",
+   "b": "Bstar_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    0.2883992772814768,
+    0.35307162934262304
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873,
+   "area_ratio_decl": 8.12046636381291,
+   "area_ratio_4c": 1.2942803675067165,
+   "holds": false
+  },
+  "P6": {
+   "Bx_nll_decl": 0.4479229388035137,
+   "Bx_nll_4a": 4.132723871582902,
+   "a": "Bstar_4a",
+   "b": "Bstar_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    3.5477908902127364,
+    3.839591023972793
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873,
+   "area_ratio_4a": 95.87191074844806,
+   "em_ratio_B0": 0.3095562620418123,
+   "em_ratio_Bstar": 80.74174643060185,
+   "holds": false
+  },
+  "P7": {
+   "tent_vs_site_pxap": {
+    "a": "B1cTent_L5",
+    "b": "B1cSite_L5",
+    "metric": "pxap",
+    "diff_ci95": [
+     -0.18264480264347227,
+     -0.10064864975962924
+    ],
+    "p_boot": 0.0009995002498750624
+   },
+   "tent_vs_site_Bx_nll": {
+    "a": "B1cTent_L5",
+    "b": "B1cSite_L5",
+    "metric": "Bx_nll",
+    "diff_ci95": [
+     2.265026299393802,
+     2.6556398946012045
+    ],
+    "p_boot": 0.0009995002498750624
+   },
+   "Bx_nll_tent": 2.9045983351006917,
+   "Bx_nll_site": 0.4331057292928105,
+   "mean_p_lesion_tent": 4.974245963564761e-07,
+   "mean_p_lesion_site": 0.3668266060893975,
+   "holds": false
+  },
+  "R1": true,
+  "R2": false,
+  "R3": false,
+  "R5": false,
+  "R6": true,
+  "R7_cross_arm": {
+   "Bstar_vs_armA_DRphys_pxap": {
+    "a": "Bstar_L5",
+    "b": "A_DRphys_L5",
+    "metric": "pxap",
+    "diff_ci95": [
+     -0.3125362659201004,
+     -0.19816143750297566
+    ],
+    "p_boot": 0.0009995002498750624
+   },
+   "pxap_armA": 0.3064000183776555,
+   "triggered": true
+  }
+ },
+ "pxap_cc": {
+  "A1_L5": 0.2651560739992662,
+  "A2_L5": 0.2704419021759342,
+  "B0_4a": 0.2681659064779685,
+  "B0_4c": 0.2700475319634681,
+  "B1cMS_L5": 0.08651437130279445,
+  "B1cSite_L5": 0.15087401065357456,
+  "B1cTent_L5": 0.013182370612589141,
+  "B3a_L5": 0.10815352503757607,
+  "B3a1_L5": 0.1592319771312165,
+  "B3a2_L5": 0.1261309338704738,
+  "Bstar_L5": 0.05149259394982886,
+  "Bstar_4a": 0.04359123573187281,
+  "Bstar_4c": 0.05119994059726934,
+  "A_DRphys_L5": 0.3064000183776555,
+  "blob": 0.08807212179544396
+ }
+}
+=== done 2026-10-04T16:48:49-07:00

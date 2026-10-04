@@ -1,0 +1,51 @@
+{
+ "contamination": {
+  "pcbis_vs_mass_test_patient_overlap": [],
+  "pcmmd_vs_tcmmd_patient_overlap": [],
+  "asserted_disjoint": true
+ },
+ "rule": {
+  "cbis": "patients split bg 0.6 / hval 0.1 / cal4c 0.3, seed 0, within strata of the patient's view set (CC, MLO, CC+MLO)",
+  "cmmd": "patients split bg 0.9 / hval 0.1, seed 0 (no labels read)"
+ },
+ "excluded_from_bg_hval_cal4c": {
+  "no_spacing": 3,
+  "incomplete_masks_images": 65
+ },
+ "counts": {
+  "cbis_bg": {
+   "patients": 415,
+   "images": 736,
+   "images_usable": 694,
+   "cc_images": 343
+  },
+  "cbis_cal4c": {
+   "patients": 207,
+   "images": 369,
+   "images_usable": 351,
+   "cc_images": 171
+  },
+  "cbis_hval": {
+   "patients": 69,
+   "images": 126,
+   "images_usable": 118,
+   "cc_images": 59
+  },
+  "cmmd_bg": {
+   "patients": 797,
+   "images": 2344,
+   "images_usable": 2344,
+   "cc_images": 1172
+  },
+  "cmmd_hval": {
+   "patients": 89,
+   "images": 264,
+   "images_usable": 264,
+   "cc_images": 132
+  }
+ },
+ "pool_images_for_adabn_tent_em": {
+  "cbis": 1228,
+  "cmmd": 2608
+ }
+}

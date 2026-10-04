@@ -53,3 +53,14 @@ code     = "scripts/r2a/"
 results  = ["experiments/mammography-lesion-classification-r2A/s0_results.json", "experiments/mammography-lesion-classification-r2A/results_msynth.json", "experiments/mammography-lesion-classification-r2A/results_real.json"]
 readme   = "experiments/mammography-lesion-classification-r2A/README.md"
 created  = 2026-10-04
+
+[[experiment]]
+slug     = "mammography-lesion-classification-r2B"
+status   = "active"
+path     = "experiments/mammography-lesion-classification-r2B"
+design   = "research/mammography-lesion-classification/round-2/designs/B.toml"
+summary  = "Round 2 arm B (baseline, target statistics; base A2_L5, flagged). REFUTED: T-CBIS CC PxAP B* (hybrid fine-tune + site AdaBN) 0.051 vs A2 0.270 (C1 -0.219 [-0.277, -0.165], p_holm 0.003, below blob); B3a 0.108, B1c-site 0.151, B1c-MS 0.087, Tent 0.013; 4a and 4c raise B* Bx NLL (C3, C4); B3a passes the in-silico guard (PxAP 0.699 vs 0.645); audit AUROC 0.85. Secondary: 4c on B0 Bx NLL -36%, area ratio 1.01; T-CMMD B1c-site 0.531. T-CDD blocked."
+code     = "scripts/r2b/"
+results  = ["experiments/mammography-lesion-classification-r2B/results_msynth.json", "experiments/mammography-lesion-classification-r2B/results_real.json"]
+readme   = "experiments/mammography-lesion-classification-r2B/README.md"
+created  = 2026-10-04

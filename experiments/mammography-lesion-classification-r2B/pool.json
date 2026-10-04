@@ -1,0 +1,159 @@
+{
+ "contamination_reasserted": true,
+ "adabn": {
+  "msynth_train": {
+   "n_images": 6598,
+   "seconds": 203.13514161109924,
+   "A2_shift_vs_base": {
+    "mean_std_shift": 0.30300157368183134,
+    "first_layer": 1.3747706413269043,
+    "last_layer": 0.19153642654418945,
+    "n_layers": 20
+   }
+  },
+  "cbis": {
+   "n_images": 1228,
+   "seconds": 48.88332152366638,
+   "A2_shift_vs_base": {
+    "mean_std_shift": 0.13593638092279434,
+    "first_layer": 0.7918145656585693,
+    "last_layer": 0.08953996747732162,
+    "n_layers": 20
+   },
+   "B3a_shift_vs_base": {
+    "mean_std_shift": 0.13122556637972593,
+    "first_layer": 0.6623768210411072,
+    "last_layer": 0.08237022161483765,
+    "n_layers": 20
+   }
+  },
+  "cmmd": {
+   "n_images": 2608,
+   "seconds": 59.24020218849182,
+   "A2_shift_vs_base": {
+    "mean_std_shift": 0.12515620645135642,
+    "first_layer": 0.6584750413894653,
+    "last_layer": 0.09889627248048782,
+    "n_layers": 20
+   },
+   "B3a_shift_vs_base": {
+    "mean_std_shift": 0.11312082409858704,
+    "first_layer": 0.5412164926528931,
+    "last_layer": 0.1073695495724678,
+    "n_layers": 20
+   }
+  }
+ },
+ "tent": {
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "betas": [
+   0.9,
+   0.999
+  ],
+  "batch": 4,
+  "passes": 1,
+  "loss": "mean binary entropy of sigmoid(z) over breast cells (cell centre in the breast)",
+  "bn_normalisation": "site running statistics (eval mode), gamma/beta trained",
+  "cbis": {
+   "n_images": 1228,
+   "steps": 307,
+   "entropy_first50": 0.022418166817515156,
+   "entropy_last50": 6.543274957948597e-05,
+   "max_abs_affine_change": 0.06574755907058716,
+   "seconds": 50.04910898208618
+  },
+  "cmmd": {
+   "n_images": 2608,
+   "steps": 652,
+   "entropy_first50": 0.020706971636245727,
+   "entropy_last50": 1.6334212241417844e-05,
+   "max_abs_affine_change": 0.08117684721946716,
+   "seconds": 64.74945616722107
+  }
+ },
+ "em": {
+  "cbis": {
+   "B0": {
+    "pi_src": 0.007428375137898916,
+    "pi_em_pool": 0.0037412677388267567,
+    "em_iters": 40,
+    "pi_bbse_pool": 0.0036468526379895214,
+    "pool_image_prevalence_declared": 1.0,
+    "f_pix_site": 0.0037412677388267567,
+    "n_px": 2828697521.0,
+    "f_pix_true_pooled": 0.012085905528609261,
+    "f_pix_true_mean_of_ratios": 0.014285272404123896,
+    "n_truth_images": 1163,
+    "em_ratio": 0.3095562620418123,
+    "em_ratio_complete_only": 0.3103668518399407,
+    "bbse_ratio": 0.30174426147522343,
+    "mean_q_on_lesion_px": 0.12801920986167017,
+    "mean_q_all_px_complete": 0.005450247371777692
+   },
+   "Bstar": {
+    "pi_src": 0.007428375137898916,
+    "pi_em_pool": 0.975837119575178,
+    "em_iters": 157,
+    "pi_bbse_pool": 0.0309227474177676,
+    "pool_image_prevalence_declared": 1.0,
+    "f_pix_site": 0.975837119575178,
+    "n_px": 2828697521.0,
+    "f_pix_true_pooled": 0.012085905528609261,
+    "f_pix_true_mean_of_ratios": 0.014285272404123896,
+    "n_truth_images": 1163,
+    "em_ratio": 80.74174643060185,
+    "em_ratio_complete_only": 80.55114942883118,
+    "bbse_ratio": 2.558579276047503,
+    "mean_q_on_lesion_px": 0.19941658337559606,
+    "mean_q_all_px_complete": 0.07280006146297749
+   },
+   "seconds": 57.806034088134766,
+   "n_images": 1228
+  },
+  "cmmd": {
+   "B0": {
+    "pi_src": 0.007428375137898916,
+    "pi_em_pool": 3.070923960137056e-06,
+    "em_iters": 40,
+    "pi_bbse_pool": -0.000568945268589493,
+    "pool_image_prevalence_declared": 0.8147100424328148,
+    "f_pix_site": 3.769345902459893e-06,
+    "n_px": 3655232326.0
+   },
+   "Bstar": {
+    "pi_src": 0.007428375137898916,
+    "pi_em_pool": 0.9009069318300068,
+    "em_iters": 65,
+    "pi_bbse_pool": 0.04228360558000458,
+    "pool_image_prevalence_declared": 0.8147100424328148,
+    "f_pix_site": 1.1058006958399562,
+    "n_px": 3655232326.0
+   },
+   "seconds": 59.890382051467896,
+   "n_images": 2608
+  },
+  "rule": "BCTS (a2_cal_p50 cells) posteriors upsampled bilinearly, breast pixels of every pool image, 4,096-bin logit histogram, Saerens EM from pi_src; f_pix_site = pi_em / declared pool image prevalence (P-CBIS 1; P-CMMD 1152/1414 = T-CMMD declared, since P-CMMD labels are not read)"
+ },
+ "fit4c": {
+  "B0": {
+   "a": 0.36710536495536017,
+   "b": -1.2967219982082643,
+   "W_nll_binned_decl": 0.07323527294429417,
+   "W_nll_binned_fit": 0.05172435097717057,
+   "n_px": 805448075.0,
+   "n_lesion_px": 10353579.0,
+   "fit": "damped Newton with backtracking, start (1, 0)"
+  },
+  "Bstar": {
+   "a": 0.2148685280837755,
+   "b": -3.760238250626937,
+   "W_nll_binned_decl": 0.15433612646464778,
+   "W_nll_binned_fit": 0.06643176036316448,
+   "n_px": 805448075.0,
+   "n_lesion_px": 10353579.0,
+   "fit": "damped Newton with backtracking, start (1, 0)"
+  },
+  "rule": "logit' = a * logit(p_decl) + b, W NLL on breast pixels of P-CBIS cal4c images with complete Mass-Train masks (4,096-bin logit histogram), decl = full-view isotonic + shift to prevalence 1"
+ }
+}

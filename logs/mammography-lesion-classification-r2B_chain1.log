@@ -1,0 +1,436 @@
+=== stage train 2026-10-04T15:17:47-07:00
+b3a_s0: train 6598 M-SYNTH images + bank 24000 hybrid crops; selection train_val 4096 + hybrid-val 2000 crops
+start (A2) {'msynth': {'nll': 0.08771871775388718, 'acc': 0.962158203125, 'mean_logit_pos': 6.540735244750977, 'mean_logit_neg': -8.694253921508789}, 'hybrid': {'nll': 2.6426124572753906, 'acc': 0.6100000143051147, 'mean_logit_pos': -3.705315113067627, 'mean_logit_neg': -8.083734512329102}, 'criterion': 1.365165587514639}
+ep 0 step 150/1050 loss 0.4151 lr 9.99e-06 0.3 min (0.128 s/step)
+ep 0 step 300/1050 loss 0.2703 lr 9.97e-06 0.5 min (0.093 s/step)
+ep 0 step 450/1050 loss 0.2377 lr 9.93e-06 0.6 min (0.082 s/step)
+ep 0 step 600/1050 loss 0.2224 lr 9.88e-06 0.8 min (0.077 s/step)
+ep 0 step 750/1050 loss 0.2099 lr 9.81e-06 0.9 min (0.074 s/step)
+ep 0 step 900/1050 loss 0.2096 lr 9.72e-06 1.1 min (0.072 s/step)
+ep 0 step 1050/1050 loss 0.2050 lr 9.62e-06 1.2 min (0.070 s/step)
+selection {'msynth': {'nll': 0.1362345963716507, 'acc': 0.94189453125, 'mean_logit_pos': 5.094383239746094, 'mean_logit_neg': -6.114867210388184}, 'hybrid': {'nll': 0.3769715428352356, 'acc': 0.824999988079071, 'mean_logit_pos': 2.232483386993408, 'mean_logit_neg': -2.4359805583953857}, 'epoch': 0, 'minutes': 1.2328349908192953, 'criterion': 0.25660306960344315}
+ep 1 step 150/1050 loss 0.2020 lr 9.51e-06 1.4 min (0.076 s/step)
+ep 1 step 300/1050 loss 0.2017 lr 9.38e-06 1.6 min (0.069 s/step)
+ep 1 step 450/1050 loss 0.1930 lr 9.23e-06 1.7 min (0.068 s/step)
+ep 1 step 600/1050 loss 0.1858 lr 9.08e-06 1.9 min (0.066 s/step)
+ep 1 step 750/1050 loss 0.1878 lr 8.91e-06 2.1 min (0.066 s/step)
+ep 1 step 900/1050 loss 0.1874 lr 8.73e-06 2.2 min (0.065 s/step)
+ep 1 step 1050/1050 loss 0.1842 lr 8.54e-06 2.3 min (0.063 s/step)
+selection {'msynth': {'nll': 0.13088135421276093, 'acc': 0.939208984375, 'mean_logit_pos': 5.509775161743164, 'mean_logit_neg': -6.38302755355835}, 'hybrid': {'nll': 0.3537268340587616, 'acc': 0.8370000123977661, 'mean_logit_pos': 2.5399181842803955, 'mean_logit_neg': -2.772646427154541}, 'epoch': 1, 'minutes': 2.3586334864298504, 'criterion': 0.24230409413576126}
+ep 2 step 150/1050 loss 0.1801 lr 8.33e-06 2.5 min (0.069 s/step)
+ep 2 step 300/1050 loss 0.1793 lr 8.12e-06 2.7 min (0.068 s/step)
+ep 2 step 450/1050 loss 0.1652 lr 7.89e-06 2.9 min (0.067 s/step)
+ep 2 step 600/1050 loss 0.1766 lr 7.66e-06 3.0 min (0.065 s/step)
+ep 2 step 750/1050 loss 0.1686 lr 7.42e-06 3.2 min (0.065 s/step)
+ep 2 step 900/1050 loss 0.1616 lr 7.17e-06 3.3 min (0.065 s/step)
+ep 2 step 1050/1050 loss 0.1747 lr 6.92e-06 3.5 min (0.063 s/step)
+selection {'msynth': {'nll': 0.22777211666107178, 'acc': 0.92822265625, 'mean_logit_pos': 5.223154067993164, 'mean_logit_neg': -7.101437568664551}, 'hybrid': {'nll': 0.3248264193534851, 'acc': 0.8460000157356262, 'mean_logit_pos': 2.9456381797790527, 'mean_logit_neg': -2.8355512619018555}, 'epoch': 2, 'minutes': 3.4891430457433064, 'criterion': 0.27629926800727844}
+ep 3 step 150/1050 loss 0.1623 lr 6.65e-06 3.7 min (0.075 s/step)
+ep 3 step 300/1050 loss 0.1611 lr 6.39e-06 3.8 min (0.068 s/step)
+ep 3 step 450/1050 loss 0.1671 lr 6.11e-06 4.0 min (0.067 s/step)
+ep 3 step 600/1050 loss 0.1524 lr 5.84e-06 4.2 min (0.066 s/step)
+ep 3 step 750/1050 loss 0.1493 lr 5.56e-06 4.3 min (0.066 s/step)
+ep 3 step 900/1050 loss 0.1565 lr 5.28e-06 4.5 min (0.065 s/step)
+ep 3 step 1050/1050 loss 0.1595 lr 5.00e-06 4.6 min (0.063 s/step)
+selection {'msynth': {'nll': 0.17556408047676086, 'acc': 0.9306640625, 'mean_logit_pos': 5.766895294189453, 'mean_logit_neg': -7.150932312011719}, 'hybrid': {'nll': 0.3115284740924835, 'acc': 0.8539999723434448, 'mean_logit_pos': 3.215035915374756, 'mean_logit_neg': -3.107461929321289}, 'epoch': 3, 'minutes': 4.615947878360748, 'criterion': 0.2435462772846222}
+ep 4 step 150/1050 loss 0.1426 lr 4.72e-06 4.8 min (0.076 s/step)
+ep 4 step 300/1050 loss 0.1570 lr 4.44e-06 5.0 min (0.069 s/step)
+ep 4 step 450/1050 loss 0.1430 lr 4.16e-06 5.1 min (0.067 s/step)
+ep 4 step 600/1050 loss 0.1541 lr 3.89e-06 5.3 min (0.066 s/step)
+ep 4 step 750/1050 loss 0.1460 lr 3.62e-06 5.4 min (0.065 s/step)
+ep 4 step 900/1050 loss 0.1508 lr 3.35e-06 5.6 min (0.065 s/step)
+ep 4 step 1050/1050 loss 0.1526 lr 3.09e-06 5.7 min (0.063 s/step)
+selection {'msynth': {'nll': 0.17996753752231598, 'acc': 0.93115234375, 'mean_logit_pos': 5.875175952911377, 'mean_logit_neg': -7.528656005859375}, 'hybrid': {'nll': 0.3065676689147949, 'acc': 0.8514999747276306, 'mean_logit_pos': 3.3419106006622314, 'mean_logit_neg': -3.384514808654785}, 'epoch': 4, 'minutes': 5.741610093911489, 'criterion': 0.24326760321855545}
+ep 5 step 150/1050 loss 0.1531 lr 2.83e-06 5.9 min (0.076 s/step)
+ep 5 step 300/1050 loss 0.1462 lr 2.58e-06 6.1 min (0.071 s/step)
+ep 5 step 450/1050 loss 0.1352 lr 2.34e-06 6.3 min (0.069 s/step)
+ep 5 step 600/1050 loss 0.1411 lr 2.11e-06 6.4 min (0.067 s/step)
+ep 5 step 750/1050 loss 0.1497 lr 1.88e-06 6.6 min (0.066 s/step)
+ep 5 step 900/1050 loss 0.1437 lr 1.67e-06 6.7 min (0.065 s/step)
+ep 5 step 1050/1050 loss 0.1450 lr 1.47e-06 6.9 min (0.063 s/step)
+selection {'msynth': {'nll': 0.21404971182346344, 'acc': 0.93212890625, 'mean_logit_pos': 5.82428503036499, 'mean_logit_neg': -7.4942193031311035}, 'hybrid': {'nll': 0.3023703992366791, 'acc': 0.8579999804496765, 'mean_logit_pos': 3.335756301879883, 'mean_logit_neg': -3.4453256130218506}, 'epoch': 5, 'minutes': 6.86964567899704, 'criterion': 0.25821005553007126}
+ep 6 step 150/1050 loss 0.1362 lr 1.27e-06 7.1 min (0.073 s/step)
+ep 6 step 300/1050 loss 0.1394 lr 1.09e-06 7.2 min (0.068 s/step)
+ep 6 step 450/1050 loss 0.1458 lr 9.23e-07 7.4 min (0.066 s/step)
+ep 6 step 600/1050 loss 0.1467 lr 7.67e-07 7.5 min (0.066 s/step)
+ep 6 step 750/1050 loss 0.1422 lr 6.25e-07 7.7 min (0.065 s/step)
+ep 6 step 900/1050 loss 0.1385 lr 4.96e-07 7.8 min (0.065 s/step)
+ep 6 step 1050/1050 loss 0.1374 lr 3.81e-07 8.0 min (0.063 s/step)
+selection {'msynth': {'nll': 0.22096870839595795, 'acc': 0.928466796875, 'mean_logit_pos': 5.775455951690674, 'mean_logit_neg': -7.768150806427002}, 'hybrid': {'nll': 0.3013779819011688, 'acc': 0.8600000143051147, 'mean_logit_pos': 3.433753490447998, 'mean_logit_neg': -3.519064426422119}, 'epoch': 6, 'minutes': 7.994774492581685, 'criterion': 0.2611733451485634}
+ep 7 step 150/1050 loss 0.1416 lr 2.81e-07 8.2 min (0.075 s/step)
+ep 7 step 300/1050 loss 0.1402 lr 1.96e-07 8.3 min (0.069 s/step)
+ep 7 step 450/1050 loss 0.1379 lr 1.26e-07 8.5 min (0.067 s/step)
+ep 7 step 600/1050 loss 0.1438 lr 7.10e-08 8.7 min (0.066 s/step)
+ep 7 step 750/1050 loss 0.1382 lr 3.16e-08 8.8 min (0.065 s/step)
+ep 7 step 900/1050 loss 0.1414 lr 7.97e-09 9.0 min (0.065 s/step)
+ep 7 step 1050/1050 loss 0.1356 lr 3.50e-13 9.1 min (0.063 s/step)
+selection {'msynth': {'nll': 0.16236922144889832, 'acc': 0.938232421875, 'mean_logit_pos': 6.152186393737793, 'mean_logit_neg': -7.407500743865967}, 'hybrid': {'nll': 0.29998263716697693, 'acc': 0.862500011920929, 'mean_logit_pos': 3.44570255279541, 'mean_logit_neg': -3.5741946697235107}, 'epoch': 7, 'minutes': 9.117755158742268, 'criterion': 0.23117592930793762}
+done; best {'msynth': {'nll': 0.16236922144889832, 'acc': 0.938232421875, 'mean_logit_pos': 6.152186393737793, 'mean_logit_neg': -7.407500743865967}, 'hybrid': {'nll': 0.29998263716697693, 'acc': 0.862500011920929, 'mean_logit_pos': 3.44570255279541, 'mean_logit_neg': -3.5741946697235107}, 'epoch': 7, 'minutes': 9.117755158742268, 'criterion': 0.23117592930793762}
+b3a_s1: train 6598 M-SYNTH images + bank 24000 hybrid crops; selection train_val 4096 + hybrid-val 2000 crops
+start (A2) {'msynth': {'nll': 0.08771871775388718, 'acc': 0.962158203125, 'mean_logit_pos': 6.540735244750977, 'mean_logit_neg': -8.694253921508789}, 'hybrid': {'nll': 2.6426124572753906, 'acc': 0.6100000143051147, 'mean_logit_pos': -3.705315113067627, 'mean_logit_neg': -8.083734512329102}, 'criterion': 1.365165587514639}
+ep 0 step 150/1050 loss 0.4136 lr 9.99e-06 0.3 min (0.127 s/step)
+ep 0 step 300/1050 loss 0.2659 lr 9.97e-06 0.5 min (0.094 s/step)
+ep 0 step 450/1050 loss 0.2321 lr 9.93e-06 0.6 min (0.082 s/step)
+ep 0 step 600/1050 loss 0.2236 lr 9.88e-06 0.8 min (0.077 s/step)
+ep 0 step 750/1050 loss 0.2103 lr 9.81e-06 0.9 min (0.074 s/step)
+ep 0 step 900/1050 loss 0.2125 lr 9.72e-06 1.1 min (0.072 s/step)
+ep 0 step 1050/1050 loss 0.2141 lr 9.62e-06 1.2 min (0.069 s/step)
+selection {'msynth': {'nll': 0.12464620918035507, 'acc': 0.948486328125, 'mean_logit_pos': 5.24031925201416, 'mean_logit_neg': -6.104345321655273}, 'hybrid': {'nll': 0.377641499042511, 'acc': 0.8209999799728394, 'mean_logit_pos': 2.2881884574890137, 'mean_logit_neg': -2.390171766281128}, 'epoch': 0, 'minutes': 1.2234583497047424, 'criterion': 0.25114385411143303}
+ep 1 step 150/1050 loss 0.1979 lr 9.51e-06 1.4 min (0.073 s/step)
+ep 1 step 300/1050 loss 0.1909 lr 9.38e-06 1.6 min (0.070 s/step)
+ep 1 step 450/1050 loss 0.1976 lr 9.23e-06 1.7 min (0.067 s/step)
+ep 1 step 600/1050 loss 0.1900 lr 9.08e-06 1.9 min (0.066 s/step)
+ep 1 step 750/1050 loss 0.1789 lr 8.91e-06 2.0 min (0.065 s/step)
+ep 1 step 900/1050 loss 0.1809 lr 8.73e-06 2.2 min (0.064 s/step)
+ep 1 step 1050/1050 loss 0.1836 lr 8.54e-06 2.3 min (0.062 s/step)
+selection {'msynth': {'nll': 0.11956027150154114, 'acc': 0.946533203125, 'mean_logit_pos': 5.589863300323486, 'mean_logit_neg': -6.598424911499023}, 'hybrid': {'nll': 0.3467024564743042, 'acc': 0.8345000147819519, 'mean_logit_pos': 2.4984095096588135, 'mean_logit_neg': -2.7783002853393555}, 'epoch': 1, 'minutes': 2.3291366775830586, 'criterion': 0.23313136398792267}
+ep 2 step 150/1050 loss 0.1814 lr 8.33e-06 2.5 min (0.074 s/step)
+ep 2 step 300/1050 loss 0.1711 lr 8.12e-06 2.7 min (0.068 s/step)
+ep 2 step 450/1050 loss 0.1709 lr 7.89e-06 2.8 min (0.066 s/step)
+ep 2 step 600/1050 loss 0.1710 lr 7.66e-06 3.0 min (0.065 s/step)
+ep 2 step 750/1050 loss 0.1673 lr 7.42e-06 3.1 min (0.065 s/step)
+ep 2 step 900/1050 loss 0.1675 lr 7.17e-06 3.3 min (0.065 s/step)
+ep 2 step 1050/1050 loss 0.1637 lr 6.92e-06 3.4 min (0.063 s/step)
+selection {'msynth': {'nll': 0.10791389644145966, 'acc': 0.94921875, 'mean_logit_pos': 5.986114501953125, 'mean_logit_neg': -6.810190677642822}, 'hybrid': {'nll': 0.3276121914386749, 'acc': 0.8500000238418579, 'mean_logit_pos': 2.7923221588134766, 'mean_logit_neg': -3.123986005783081}, 'epoch': 2, 'minutes': 3.451481807231903, 'criterion': 0.2177630439400673}
+ep 3 step 150/1050 loss 0.1747 lr 6.65e-06 3.6 min (0.072 s/step)
+ep 3 step 300/1050 loss 0.1559 lr 6.39e-06 3.8 min (0.068 s/step)
+ep 3 step 450/1050 loss 0.1573 lr 6.11e-06 4.0 min (0.067 s/step)
+ep 3 step 600/1050 loss 0.1574 lr 5.84e-06 4.1 min (0.066 s/step)
+ep 3 step 750/1050 loss 0.1529 lr 5.56e-06 4.3 min (0.065 s/step)
+ep 3 step 900/1050 loss 0.1565 lr 5.28e-06 4.4 min (0.064 s/step)
+ep 3 step 1050/1050 loss 0.1554 lr 5.00e-06 4.6 min (0.063 s/step)
+selection {'msynth': {'nll': 0.1276690810918808, 'acc': 0.947265625, 'mean_logit_pos': 5.995593547821045, 'mean_logit_neg': -7.132763862609863}, 'hybrid': {'nll': 0.30916714668273926, 'acc': 0.8525000214576721, 'mean_logit_pos': 3.0948150157928467, 'mean_logit_neg': -3.2449629306793213}, 'epoch': 3, 'minutes': 4.5709782640139265, 'criterion': 0.21841811388731003}
+ep 4 step 150/1050 loss 0.1526 lr 4.72e-06 4.8 min (0.073 s/step)
+ep 4 step 300/1050 loss 0.1582 lr 4.44e-06 4.9 min (0.068 s/step)
+ep 4 step 450/1050 loss 0.1554 lr 4.16e-06 5.1 min (0.066 s/step)
+ep 4 step 600/1050 loss 0.1522 lr 3.89e-06 5.2 min (0.065 s/step)
+ep 4 step 750/1050 loss 0.1419 lr 3.62e-06 5.4 min (0.065 s/step)
+ep 4 step 900/1050 loss 0.1437 lr 3.35e-06 5.5 min (0.064 s/step)
+ep 4 step 1050/1050 loss 0.1505 lr 3.09e-06 5.7 min (0.063 s/step)
+selection {'msynth': {'nll': 0.14098653197288513, 'acc': 0.938720703125, 'mean_logit_pos': 5.823948860168457, 'mean_logit_neg': -7.460174560546875}, 'hybrid': {'nll': 0.3047279119491577, 'acc': 0.8565000295639038, 'mean_logit_pos': 3.1756348609924316, 'mean_logit_neg': -3.4669392108917236}, 'epoch': 4, 'minutes': 5.693790717919668, 'criterion': 0.22285722196102142}
+ep 5 step 150/1050 loss 0.1483 lr 2.83e-06 5.9 min (0.075 s/step)
+ep 5 step 300/1050 loss 0.1451 lr 2.58e-06 6.1 min (0.070 s/step)
+ep 5 step 450/1050 loss 0.1478 lr 2.34e-06 6.2 min (0.068 s/step)
+ep 5 step 600/1050 loss 0.1407 lr 2.11e-06 6.4 min (0.066 s/step)
+ep 5 step 750/1050 loss 0.1406 lr 1.88e-06 6.5 min (0.065 s/step)
+ep 5 step 900/1050 loss 0.1431 lr 1.67e-06 6.7 min (0.065 s/step)
+ep 5 step 1050/1050 loss 0.1430 lr 1.47e-06 6.8 min (0.063 s/step)
+selection {'msynth': {'nll': 0.19554680585861206, 'acc': 0.929931640625, 'mean_logit_pos': 5.663884162902832, 'mean_logit_neg': -7.501972675323486}, 'hybrid': {'nll': 0.3053224980831146, 'acc': 0.8619999885559082, 'mean_logit_pos': 3.2672274112701416, 'mean_logit_neg': -3.6302478313446045}, 'epoch': 5, 'minutes': 6.827012407779693, 'criterion': 0.25043465197086334}
+ep 6 step 150/1050 loss 0.1456 lr 1.27e-06 7.0 min (0.074 s/step)
+ep 6 step 300/1050 loss 0.1458 lr 1.09e-06 7.2 min (0.067 s/step)
+ep 6 step 450/1050 loss 0.1393 lr 9.23e-07 7.4 min (0.068 s/step)
+ep 6 step 600/1050 loss 0.1470 lr 7.67e-07 7.5 min (0.067 s/step)
+ep 6 step 750/1050 loss 0.1418 lr 6.25e-07 7.7 min (0.066 s/step)
+ep 6 step 900/1050 loss 0.1461 lr 4.96e-07 7.8 min (0.065 s/step)
+ep 6 step 1050/1050 loss 0.1483 lr 3.81e-07 7.9 min (0.063 s/step)
+selection {'msynth': {'nll': 0.20558981597423553, 'acc': 0.928955078125, 'mean_logit_pos': 5.661126136779785, 'mean_logit_neg': -7.827076435089111}, 'hybrid': {'nll': 0.29819050431251526, 'acc': 0.8629999756813049, 'mean_logit_pos': 3.362065315246582, 'mean_logit_neg': -3.6237549781799316}, 'epoch': 6, 'minutes': 7.956941715876261, 'criterion': 0.2518901601433754}
+ep 7 step 150/1050 loss 0.1407 lr 2.81e-07 8.2 min (0.077 s/step)
+ep 7 step 300/1050 loss 0.1396 lr 1.96e-07 8.3 min (0.070 s/step)
+ep 7 step 450/1050 loss 0.1406 lr 1.26e-07 8.5 min (0.067 s/step)
+ep 7 step 600/1050 loss 0.1376 lr 7.10e-08 8.6 min (0.066 s/step)
+ep 7 step 750/1050 loss 0.1387 lr 3.16e-08 8.8 min (0.065 s/step)
+ep 7 step 900/1050 loss 0.1392 lr 7.97e-09 8.9 min (0.065 s/step)
+ep 7 step 1050/1050 loss 0.1413 lr 3.50e-13 9.1 min (0.063 s/step)
+selection {'msynth': {'nll': 0.16469015181064606, 'acc': 0.935302734375, 'mean_logit_pos': 5.952120780944824, 'mean_logit_neg': -7.544804096221924}, 'hybrid': {'nll': 0.29537102580070496, 'acc': 0.8619999885559082, 'mean_logit_pos': 3.4159257411956787, 'mean_logit_neg': -3.5340161323547363}, 'epoch': 7, 'minutes': 9.077603960037232, 'criterion': 0.2300305888056755}
+done; best {'msynth': {'nll': 0.10791389644145966, 'acc': 0.94921875, 'mean_logit_pos': 5.986114501953125, 'mean_logit_neg': -6.810190677642822}, 'hybrid': {'nll': 0.3276121914386749, 'acc': 0.8500000238418579, 'mean_logit_pos': 2.7923221588134766, 'mean_logit_neg': -3.123986005783081}, 'epoch': 2, 'minutes': 3.451481807231903, 'criterion': 0.2177630439400673}
+b3a_s2: train 6598 M-SYNTH images + bank 24000 hybrid crops; selection train_val 4096 + hybrid-val 2000 crops
+start (A2) {'msynth': {'nll': 0.08771871775388718, 'acc': 0.962158203125, 'mean_logit_pos': 6.540735244750977, 'mean_logit_neg': -8.694253921508789}, 'hybrid': {'nll': 2.6426124572753906, 'acc': 0.6100000143051147, 'mean_logit_pos': -3.705315113067627, 'mean_logit_neg': -8.083734512329102}, 'criterion': 1.365165587514639}
+ep 0 step 150/1050 loss 0.4189 lr 9.99e-06 0.3 min (0.129 s/step)
+ep 0 step 300/1050 loss 0.2647 lr 9.97e-06 0.5 min (0.094 s/step)
+ep 0 step 450/1050 loss 0.2372 lr 9.93e-06 0.6 min (0.083 s/step)
+ep 0 step 600/1050 loss 0.2236 lr 9.88e-06 0.8 min (0.078 s/step)
+ep 0 step 750/1050 loss 0.2169 lr 9.81e-06 0.9 min (0.075 s/step)
+ep 0 step 900/1050 loss 0.2134 lr 9.72e-06 1.1 min (0.073 s/step)
+ep 0 step 1050/1050 loss 0.2032 lr 9.62e-06 1.2 min (0.069 s/step)
+selection {'msynth': {'nll': 0.1257670521736145, 'acc': 0.94970703125, 'mean_logit_pos': 5.389543056488037, 'mean_logit_neg': -6.180901050567627}, 'hybrid': {'nll': 0.3815017640590668, 'acc': 0.8220000267028809, 'mean_logit_pos': 2.2191531658172607, 'mean_logit_neg': -2.593432903289795}, 'epoch': 0, 'minutes': 1.2301068385442098, 'criterion': 0.25363440811634064}
+ep 1 step 150/1050 loss 0.2053 lr 9.51e-06 1.4 min (0.072 s/step)
+ep 1 step 300/1050 loss 0.1951 lr 9.38e-06 1.6 min (0.068 s/step)
+ep 1 step 450/1050 loss 0.2009 lr 9.23e-06 1.7 min (0.066 s/step)
+ep 1 step 600/1050 loss 0.1874 lr 9.08e-06 1.9 min (0.065 s/step)
+ep 1 step 750/1050 loss 0.1874 lr 8.91e-06 2.0 min (0.065 s/step)
+ep 1 step 900/1050 loss 0.1839 lr 8.73e-06 2.2 min (0.065 s/step)
+ep 1 step 1050/1050 loss 0.1700 lr 8.54e-06 2.3 min (0.063 s/step)
+selection {'msynth': {'nll': 0.1119631975889206, 'acc': 0.949951171875, 'mean_logit_pos': 5.851213455200195, 'mean_logit_neg': -6.189023971557617}, 'hybrid': {'nll': 0.34310680627822876, 'acc': 0.8414999842643738, 'mean_logit_pos': 2.7817575931549072, 'mean_logit_neg': -2.697899341583252}, 'epoch': 1, 'minutes': 2.346844998995463, 'criterion': 0.22753500193357468}
+ep 2 step 150/1050 loss 0.1749 lr 8.33e-06 2.5 min (0.072 s/step)
+ep 2 step 300/1050 loss 0.1869 lr 8.12e-06 2.7 min (0.068 s/step)
+ep 2 step 450/1050 loss 0.1725 lr 7.89e-06 2.9 min (0.067 s/step)
+ep 2 step 600/1050 loss 0.1739 lr 7.66e-06 3.0 min (0.066 s/step)
+ep 2 step 750/1050 loss 0.1726 lr 7.42e-06 3.2 min (0.065 s/step)
+ep 2 step 900/1050 loss 0.1665 lr 7.17e-06 3.3 min (0.064 s/step)
+ep 2 step 1050/1050 loss 0.1649 lr 6.92e-06 3.4 min (0.063 s/step)
+selection {'msynth': {'nll': 0.11386935412883759, 'acc': 0.947998046875, 'mean_logit_pos': 6.283876895904541, 'mean_logit_neg': -6.868661880493164}, 'hybrid': {'nll': 0.3227478265762329, 'acc': 0.8514999747276306, 'mean_logit_pos': 3.066213369369507, 'mean_logit_neg': -2.871912956237793}, 'epoch': 2, 'minutes': 3.4655977765719097, 'criterion': 0.21830859035253525}
+ep 3 step 150/1050 loss 0.1606 lr 6.65e-06 3.7 min (0.074 s/step)
+ep 3 step 300/1050 loss 0.1538 lr 6.39e-06 3.8 min (0.070 s/step)
+ep 3 step 450/1050 loss 0.1600 lr 6.11e-06 4.0 min (0.069 s/step)
+ep 3 step 600/1050 loss 0.1578 lr 5.84e-06 4.1 min (0.067 s/step)
+ep 3 step 750/1050 loss 0.1597 lr 5.56e-06 4.3 min (0.066 s/step)
+ep 3 step 900/1050 loss 0.1537 lr 5.28e-06 4.4 min (0.065 s/step)
+ep 3 step 1050/1050 loss 0.1580 lr 5.00e-06 4.6 min (0.063 s/step)
+selection {'msynth': {'nll': 0.1752147674560547, 'acc': 0.927978515625, 'mean_logit_pos': 5.675709247589111, 'mean_logit_neg': -7.1884765625}, 'hybrid': {'nll': 0.31403791904449463, 'acc': 0.8550000190734863, 'mean_logit_pos': 3.13105845451355, 'mean_logit_neg': -3.0658044815063477}, 'epoch': 3, 'minutes': 4.586747451623281, 'criterion': 0.24462634325027466}
+ep 4 step 150/1050 loss 0.1568 lr 4.72e-06 4.8 min (0.073 s/step)
+ep 4 step 300/1050 loss 0.1527 lr 4.44e-06 4.9 min (0.068 s/step)
+ep 4 step 450/1050 loss 0.1472 lr 4.16e-06 5.1 min (0.066 s/step)
+ep 4 step 600/1050 loss 0.1479 lr 3.89e-06 5.2 min (0.065 s/step)
+ep 4 step 750/1050 loss 0.1516 lr 3.62e-06 5.4 min (0.065 s/step)
+ep 4 step 900/1050 loss 0.1521 lr 3.35e-06 5.6 min (0.064 s/step)
+ep 4 step 1050/1050 loss 0.1427 lr 3.09e-06 5.7 min (0.063 s/step)
+selection {'msynth': {'nll': 0.1300152689218521, 'acc': 0.944091796875, 'mean_logit_pos': 6.306731700897217, 'mean_logit_neg': -7.57360315322876}, 'hybrid': {'nll': 0.30217796564102173, 'acc': 0.8569999933242798, 'mean_logit_pos': 3.477573871612549, 'mean_logit_neg': -3.3384602069854736}, 'epoch': 4, 'minutes': 5.702843701839447, 'criterion': 0.21609661728143692}
+ep 5 step 150/1050 loss 0.1433 lr 2.83e-06 5.9 min (0.072 s/step)
+ep 5 step 300/1050 loss 0.1449 lr 2.58e-06 6.0 min (0.068 s/step)
+ep 5 step 450/1050 loss 0.1446 lr 2.34e-06 6.2 min (0.066 s/step)
+ep 5 step 600/1050 loss 0.1368 lr 2.11e-06 6.4 min (0.065 s/step)
+ep 5 step 750/1050 loss 0.1411 lr 1.88e-06 6.5 min (0.065 s/step)
+ep 5 step 900/1050 loss 0.1450 lr 1.67e-06 6.7 min (0.065 s/step)
+ep 5 step 1050/1050 loss 0.1457 lr 1.47e-06 6.8 min (0.063 s/step)
+selection {'msynth': {'nll': 0.16557000577449799, 'acc': 0.93212890625, 'mean_logit_pos': 5.842142581939697, 'mean_logit_neg': -7.88520622253418}, 'hybrid': {'nll': 0.30368900299072266, 'acc': 0.8579999804496765, 'mean_logit_pos': 3.3488011360168457, 'mean_logit_neg': -3.434666395187378}, 'epoch': 5, 'minutes': 6.824548757076263, 'criterion': 0.23462950438261032}
+ep 6 step 150/1050 loss 0.1451 lr 1.27e-06 7.0 min (0.075 s/step)
+ep 6 step 300/1050 loss 0.1391 lr 1.09e-06 7.2 min (0.071 s/step)
+ep 6 step 450/1050 loss 0.1416 lr 9.23e-07 7.3 min (0.068 s/step)
+ep 6 step 600/1050 loss 0.1353 lr 7.67e-07 7.5 min (0.067 s/step)
+ep 6 step 750/1050 loss 0.1421 lr 6.25e-07 7.6 min (0.065 s/step)
+ep 6 step 900/1050 loss 0.1403 lr 4.96e-07 7.8 min (0.065 s/step)
+ep 6 step 1050/1050 loss 0.1451 lr 3.81e-07 7.9 min (0.063 s/step)
+selection {'msynth': {'nll': 0.18534791469573975, 'acc': 0.930908203125, 'mean_logit_pos': 5.899341106414795, 'mean_logit_neg': -7.826537132263184}, 'hybrid': {'nll': 0.3029262125492096, 'acc': 0.8600000143051147, 'mean_logit_pos': 3.3515026569366455, 'mean_logit_neg': -3.5126278400421143}, 'epoch': 6, 'minutes': 7.9434557000796, 'criterion': 0.24413706362247467}
+ep 7 step 150/1050 loss 0.1354 lr 2.81e-07 8.1 min (0.076 s/step)
+ep 7 step 300/1050 loss 0.1452 lr 1.96e-07 8.3 min (0.069 s/step)
+ep 7 step 450/1050 loss 0.1413 lr 1.26e-07 8.4 min (0.067 s/step)
+ep 7 step 600/1050 loss 0.1386 lr 7.10e-08 8.6 min (0.066 s/step)
+ep 7 step 750/1050 loss 0.1327 lr 3.16e-08 8.8 min (0.065 s/step)
+ep 7 step 900/1050 loss 0.1390 lr 7.97e-09 8.9 min (0.064 s/step)
+ep 7 step 1050/1050 loss 0.1409 lr 3.50e-13 9.0 min (0.062 s/step)
+selection {'msynth': {'nll': 0.1659022569656372, 'acc': 0.936767578125, 'mean_logit_pos': 6.118805408477783, 'mean_logit_neg': -7.64954948425293}, 'hybrid': {'nll': 0.29552483558654785, 'acc': 0.8629999756813049, 'mean_logit_pos': 3.6103670597076416, 'mean_logit_neg': -3.2916407585144043}, 'epoch': 7, 'minutes': 9.054678241411844, 'criterion': 0.23071354627609253}
+done; best {'msynth': {'nll': 0.1300152689218521, 'acc': 0.944091796875, 'mean_logit_pos': 6.306731700897217, 'mean_logit_neg': -7.57360315322876}, 'hybrid': {'nll': 0.30217796564102173, 'acc': 0.8569999933242798, 'mean_logit_pos': 3.477573871612549, 'mean_logit_neg': -3.3384602069854736}, 'epoch': 4, 'minutes': 5.702843701839447, 'criterion': 0.21609661728143692}
+=== stage infer_ms 2026-10-04T15:47:01-07:00
+  msynth 500/3120 27s
+  msynth 1000/3120 53s
+  msynth 1500/3120 79s
+  msynth 2000/3120 105s
+  msynth 2500/3120 131s
+  msynth 3000/3120 158s
+=== stage msynth 2026-10-04T15:49:54-07:00
+  iso p10 (333 images) 4s
+  iso p50 (600 images) 11s
+  iso full (990 images) 22s
+  BCTS {'A2': {'a': 1.022394065188899, 'b': -3.3732021358176634, 'pi_src': 0.007428375137898916, 'n_cells': 605516, 'bbse_tpr': 0.663405958203646, 'bbse_fpr': 0.0007071335633874527, 'view': 'a2_cal_p50.csv'}, 'B3a': {'a': 0.9454106247557441, 'b': -2.654677450872253, 'pi_src': 0.007428375137898916, 'n_cells': 605516, 'bbse_tpr': 0.7012005335704757, 'bbse_fpr': 0.0006755205334948372, 'view': 'a2_cal_p50.csv'}}
+{
+ "reproduction": {
+  "A2_L5_W_nll": {
+   "r2b": 0.00328734078480801,
+   "phase_c": 0.00328734078480801,
+   "rel_diff": 0.0
+  },
+  "A2_L5_pxap": {
+   "r2b": 0.6445911232492916,
+   "phase_c": 0.6445911232492916,
+   "rel_diff": 0.0
+  },
+  "A1_L5_W_nll": {
+   "r2b": 0.0031405661112367303,
+   "phase_c": 0.0031405661112367303,
+   "rel_diff": 0.0
+  },
+  "A1_L5_pxap": {
+   "r2b": 0.6839075999290755,
+   "phase_c": 0.6839075999290755,
+   "rel_diff": 0.0
+  }
+ },
+ "guard": {
+  "B3a_L5": {
+   "W_nll": 0.0034103595790087537,
+   "W_nll_ratio": 1.0374219779005749,
+   "W_nll_ratio_ci95": [
+    0.9199139657782822,
+    1.152377936348085
+   ],
+   "pxap": 0.6990997434647203,
+   "pxap_diff": 0.05450862021542868,
+   "pxap_diff_ci95": [
+    0.013356711109991905,
+    0.10024224824757869
+   ],
+   "Bx_nll": 0.2759635330083075,
+   "area_ratio_median": 0.9577504560399863,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "B3a1_L5": {
+   "W_nll": 0.003361033687801076,
+   "W_nll_ratio": 1.022417177839799,
+   "W_nll_ratio_ci95": [
+    0.8737172925832437,
+    1.1634649449887664
+   ],
+   "pxap": 0.7125871923812241,
+   "pxap_diff": 0.06799606913193257,
+   "pxap_diff_ci95": [
+    0.028040800777181265,
+    0.11642469067415435
+   ],
+   "Bx_nll": 0.28021161585264737,
+   "area_ratio_median": 0.9913436941425746,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "B3a2_L5": {
+   "W_nll": 0.0034319598317677277,
+   "W_nll_ratio": 1.043992715214697,
+   "W_nll_ratio_ci95": [
+    0.8883652837230867,
+    1.2113725778045221
+   ],
+   "pxap": 0.707770889933873,
+   "pxap_diff": 0.06317976668458147,
+   "pxap_diff_ci95": [
+    0.02724475947859936,
+    0.10573022343346777
+   ],
+   "Bx_nll": 0.29133220692755013,
+   "area_ratio_median": 0.9517253391720942,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  }
+ }
+}
+=== stage pool 2026-10-04T15:52:37-07:00
+  adabn msynth 500/6598 16s
+  adabn msynth 1000/6598 32s
+  adabn msynth 1500/6598 47s
+  adabn msynth 2000/6598 62s
+  adabn msynth 2500/6598 78s
+  adabn msynth 3000/6598 93s
+  adabn msynth 3500/6598 108s
+  adabn msynth 4000/6598 124s
+  adabn msynth 4500/6598 139s
+  adabn msynth 5000/6598 154s
+  adabn msynth 5500/6598 170s
+  adabn msynth 6000/6598 185s
+  adabn msynth 6500/6598 200s
+  adabn cbis 500/1228 21s
+  adabn cbis 1000/1228 40s
+  adabn cmmd 500/2608 12s
+  adabn cmmd 1000/2608 23s
+  adabn cmmd 1500/2608 34s
+  adabn cmmd 2000/2608 46s
+  adabn cmmd 2500/2608 57s
+/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2b/b_pool.py:187: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  hist.append(float(ent))
+  tent cbis step 50/307 entropy 0.0224 11s
+  tent cbis step 100/307 entropy 0.0003 19s
+  tent cbis step 150/307 entropy 0.0002 26s
+  tent cbis step 200/307 entropy 0.0001 34s
+  tent cbis step 250/307 entropy 0.0001 42s
+  tent cbis step 300/307 entropy 0.0001 49s
+  tent cmmd step 50/652 entropy 0.0207 7s
+  tent cmmd step 100/652 entropy 0.0003 11s
+  tent cmmd step 150/652 entropy 0.0001 16s
+  tent cmmd step 200/652 entropy 0.0001 21s
+  tent cmmd step 250/652 entropy 0.0000 26s
+  tent cmmd step 300/652 entropy 0.0001 31s
+  tent cmmd step 350/652 entropy 0.0000 36s
+  tent cmmd step 400/652 entropy 0.0000 41s
+  tent cmmd step 450/652 entropy 0.0000 46s
+  tent cmmd step 500/652 entropy 0.0000 50s
+  tent cmmd step 550/652 entropy 0.0000 55s
+  tent cmmd step 600/652 entropy 0.0000 60s
+  tent cmmd step 650/652 entropy 0.0000 64s
+  em4c cbis 500/1228 26s
+  em4c cbis 1000/1228 50s
+cbis {
+ "B0": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 0.0037412677388267567,
+  "em_iters": 40,
+  "pi_bbse_pool": 0.0036468526379895214,
+  "pool_image_prevalence_declared": 1.0,
+  "f_pix_site": 0.0037412677388267567,
+  "n_px": 2828697521.0,
+  "f_pix_true_pooled": 0.012085905528609261,
+  "f_pix_true_mean_of_ratios": 0.014285272404123896,
+  "n_truth_images": 1163,
+  "em_ratio": 0.3095562620418123,
+  "em_ratio_complete_only": 0.3103668518399407,
+  "bbse_ratio": 0.30174426147522343,
+  "mean_q_on_lesion_px": 0.12801920986167017,
+  "mean_q_all_px_complete": 0.005450247371777692
+ },
+ "Bstar": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 0.975837119575178,
+  "em_iters": 157,
+  "pi_bbse_pool": 0.0309227474177676,
+  "pool_image_prevalence_declared": 1.0,
+  "f_pix_site": 0.975837119575178,
+  "n_px": 2828697521.0,
+  "f_pix_true_pooled": 0.012085905528609261,
+  "f_pix_true_mean_of_ratios": 0.014285272404123896,
+  "n_truth_images": 1163,
+  "em_ratio": 80.74174643060185,
+  "em_ratio_complete_only": 80.55114942883118,
+  "bbse_ratio": 2.558579276047503,
+  "mean_q_on_lesion_px": 0.19941658337559606,
+  "mean_q_all_px_complete": 0.07280006146297749
+ },
+ "seconds": 61.435060262680054,
+ "n_images": 1228
+}
+  em4c cmmd 500/2608 11s
+  em4c cmmd 1000/2608 23s
+  em4c cmmd 1500/2608 33s
+  em4c cmmd 2000/2608 44s
+  em4c cmmd 2500/2608 55s
+cmmd {
+ "B0": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 3.070923960137056e-06,
+  "em_iters": 40,
+  "pi_bbse_pool": -0.000568945268589493,
+  "pool_image_prevalence_declared": 0.8147100424328148,
+  "f_pix_site": 3.769345902459893e-06,
+  "n_px": 3655232326.0
+ },
+ "Bstar": {
+  "pi_src": 0.007428375137898916,
+  "pi_em_pool": 0.9009069318300068,
+  "em_iters": 65,
+  "pi_bbse_pool": 0.04228360558000458,
+  "pool_image_prevalence_declared": 0.8147100424328148,
+  "f_pix_site": 1.1058006958399562,
+  "n_px": 3655232326.0
+ },
+ "seconds": 57.528953552246094,
+ "n_images": 2608
+}
+=== stage stress 2026-10-04T16:01:45-07:00
+  msynth 500/667 33s
+{
+ "Bstar_cbis_L5": [
+  0.00494151889679541,
+  0.48681313774430357
+ ],
+ "Bstar_cmmd_L5": [
+  0.007004126286677884,
+  0.3875264195190986
+ ],
+ "B1cSite_cbis_L5": [
+  0.009781058179527494,
+  0.439594720008601
+ ],
+ "B1cMS_L5": [
+  0.0066574036619310665,
+  0.4016058964909267
+ ],
+ "A2_L5": [
+  0.00328734078480801,
+  0.6445911232492916
+ ],
+ "B3a_L5": [
+  0.0034103595790087537,
+  0.6990997434647203
+ ]
+} {'A2_L5': 0.0, 'B3a_L5': 0.0}
+=== done 2026-10-04T16:04:35-07:00

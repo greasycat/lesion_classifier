@@ -1,0 +1,4 @@
+purpose     = "B3a seed 2: per-epoch selection NLLs (M-SYNTH train_val, hybrid-val) and the chosen epoch"
+expectation = "both NLLs far below 0.693; chosen by the declared mean criterion"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_train.py"

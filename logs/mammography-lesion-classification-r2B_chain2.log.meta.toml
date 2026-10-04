@@ -1,0 +1,4 @@
+purpose     = "arm B real inference and frozen Phase-0 scoring"
+expectation = "A1 / A2 reproduce Phase 0 / Phase C"
+created     = 2026-10-04
+produced_by = "scripts/r2b/run_b.sh infer_real real"

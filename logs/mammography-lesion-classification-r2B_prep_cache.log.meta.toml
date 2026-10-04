@@ -1,0 +1,4 @@
+purpose     = "arm B frame cache + gamma_site stage log (frame check vs Phase 0)"
+expectation = "12/12 masks equal the Phase-0 frame"
+created     = 2026-10-04
+produced_by = "scripts/r2b/b_prep.py --stages cache gamma"
