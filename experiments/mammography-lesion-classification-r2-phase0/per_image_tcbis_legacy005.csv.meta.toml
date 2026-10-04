@@ -1,0 +1,4 @@
+purpose     = "T-CBIS per image x map with the round-1 0.05 mm spacing (A maps + blob)"
+expectation = "sensitivity only (Phase-1a H0 pipeline)"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_eval.py"

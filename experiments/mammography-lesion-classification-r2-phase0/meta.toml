@@ -1,0 +1,26 @@
+slug        = "mammography-lesion-classification-r2-phase0"
+title       = "Round 2, Phase 0: frozen real-data protocol (localization, FROC, approximate lesion-pixel calibration, presence) and round-1 baselines"
+status      = "active"
+started_at  = 2026-10-04
+planned_at  = 2026-10-03
+plan        = "research/mammography-lesion-classification/round-2/plan.md"
+protocol    = "experiments/mammography-lesion-classification-r2-phase0/protocol.toml"
+hypothesis  = "H0: A1's M-SYNTH-trained lesion map carries real localization signal (PxAP above chance and above a non-learned blob floor) but is not calibrated on real lesions; spiculated and <=10 mm masses localize best"
+baseline    = "non-learned multi-scale DoG blob floor; GMIC zero-shot saliency and B1 as references"
+
+[metric]
+primary   = ["T-CBIS CC PxAP (pooled breast pixels of lesion images, chance = lesion-pixel fraction)", "T-CDD CC presence AUROC (blocked: no images)"]
+secondary = ["FROC CPM (7.5 mm NMS, 2 mm dilated hit, FP per lesion image on T-CBIS)", "real Bx NLL / ACE / area ratio (approximate labels)", "T-CMMD presence AUROC", "MLO / all-view T-CBIS", "strata radius / margin / density"]
+
+[config]
+frame        = "acore.real_preprocess at 0.085 mm (chest wall top); masks and all maps moved onto it"
+spacing_cbis = "DDSM .ics digitizer spacing (manifests/cbis_ddsm/spacing.csv); 0.05 mm as sensitivity"
+prior        = "declared: f_pix = 0.01554 x image prevalence (1 on T-CBIS)"
+bootstrap    = "2,000 patient-level replicates, seed 0"
+real_fitting = "none"
+
+[links]
+code    = "scripts/r2/"
+readme  = "experiments/mammography-lesion-classification-r2-phase0/README.md"
+results = ["experiments/mammography-lesion-classification-r2-phase0/results.json"]
+logs    = "logs/r2_phase0_*.log"

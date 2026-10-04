@@ -1,0 +1,4 @@
+purpose     = "T-CBIS FROC candidates per image x map (7.5 mm NMS, top 50, frame pixel coords, lesion_idx = hit lesion or -1)"
+expectation = "frame = 0.085 mm common frame of r2core"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_eval.py"

@@ -1,0 +1,4 @@
+purpose     = "r2core.prepare reproduces acore.real_preprocess (frame, breast mask) and eval_zeroshot.preprocess (native/fit inputs) exactly; zero-shot window geometry per image"
+expectation = "all equal; otherwise the maps would not sit on the mask pixels"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_infer.py (selftest)"

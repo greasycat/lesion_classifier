@@ -1,0 +1,4 @@
+purpose     = "T-CBIS per lesion (missized images excluded): strata + best FROC candidate score per map (-inf = never hit)"
+expectation = "lesion counts once; hit = candidate inside the 2 mm dilated mask"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_eval.py"

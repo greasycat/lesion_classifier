@@ -1,0 +1,4 @@
+purpose     = "counts per stratum of the Phase-0 lesion tables"
+expectation = "radius from corrected spacing; written before any scoring"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_lesions.py"

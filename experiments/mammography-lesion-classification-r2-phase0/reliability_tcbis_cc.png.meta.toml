@@ -1,0 +1,4 @@
+purpose     = "p<0.1 reliability on T-CBIS CC Bx pixels (logit axes, patient-bootstrap band) for A1 L5, A1 L4, B1"
+expectation = "approximate labels (coarse CBIS outlines)"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_eval.py"

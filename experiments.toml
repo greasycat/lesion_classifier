@@ -20,3 +20,14 @@ code     = "scripts/patch_msynth/"
 results  = ["experiments/mammography-lesion-classification-r1A/results/msynth_results.json", "experiments/mammography-lesion-classification-r1A/results/real_results.json"]
 readme   = "experiments/mammography-lesion-classification-r1A/README.md"
 created  = 2026-10-03
+
+[[experiment]]
+slug     = "mammography-lesion-classification-r2-phase0"
+status   = "active"
+path     = "experiments/mammography-lesion-classification-r2-phase0"
+design   = "experiments/mammography-lesion-classification-r2-phase0/protocol.toml"
+summary  = "Round 2 Phase 0: frozen real-data protocol + round-1 baselines. T-CBIS CC PxAP: A1 L5 0.265 [0.206, 0.331] vs chance 0.013, blob 0.088, B1 0.088, GMIC zero-shot 0.091; CPM 0.49. Real Bx NLL 1.01 (M-SYNTH 0.256), area ratio 0.25. T-CMMD mass vs calc-only AUROC < 0.5 for all learned maps (calcifications drive maps; post hoc). T-CDD blocked (no images)."
+code     = "scripts/r2/"
+results  = ["experiments/mammography-lesion-classification-r2-phase0/results.json"]
+readme   = "experiments/mammography-lesion-classification-r2-phase0/README.md"
+created  = 2026-10-04

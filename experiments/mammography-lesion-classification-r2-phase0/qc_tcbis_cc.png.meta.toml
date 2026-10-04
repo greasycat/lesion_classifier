@@ -1,0 +1,4 @@
+purpose     = "visual QC: 8 random T-CBIS CC images (seed 0) on the common frame, maps A1 L5 / B1 / GMIC zero-shot fit / blob with the lesion outline (cyan)"
+expectation = "outline on the visible mass; maps on the same pixels"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_posthoc.py"

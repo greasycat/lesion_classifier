@@ -1,0 +1,78 @@
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+  tcbis_legacy005 50/361 2s
+  tcbis_legacy005 100/361 4s
+  tcbis_legacy005 150/361 6s
+  tcbis_legacy005 200/361 8s
+  tcbis_legacy005 250/361 11s
+  tcbis_legacy005 300/361 13s
+  tcbis_legacy005 350/361 15s
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+  tcmmd 200/1414 2s
+  tcmmd 400/1414 4s
+  tcmmd 600/1414 6s
+  tcmmd 800/1414 8s
+  tcmmd 1000/1414 10s
+  tcmmd 1200/1414 12s
+  tcmmd 1400/1414 14s
+{
+ "a": {
+  "pxap": 0.2651560739992662,
+  "pxap_ci95": [
+   0.2062806923974601,
+   0.33141812495502615
+  ],
+  "chance": 0.012977604575274576,
+  "holds": true
+ },
+ "b": {
+  "a": "A1_L5",
+  "b": "blob",
+  "metric": "pxap",
+  "diff_ci95": [
+   0.11180822423367738,
+   0.24414722754171825
+  ],
+  "p_boot": 0.0009995002498750624,
+  "p_holm": 0.001999000499750125,
+  "holds": true
+ },
+ "c": {
+  "Bx_nll": 1.0137935049040163,
+  "threshold": 0.512,
+  "area_ratio_median": 0.24519386094780174,
+  "holds": true
+ },
+ "d": {
+  "pxap_spiculated": 0.3714347142602117,
+  "pxap_other": 0.22894561195946342,
+  "a": "A1_L5 spiculated",
+  "b": "A1_L5 other",
+  "metric": "pxap",
+  "diff_ci95": [
+   0.0012303413948178273,
+   0.283731407570069
+  ],
+  "p_boot": 0.04897551224387806,
+  "p_holm": 0.04897551224387806,
+  "holds": true
+ },
+ "e": {
+  "status": "not tested: T-CDD images unavailable (TCIA Faspex failing)"
+ }
+}

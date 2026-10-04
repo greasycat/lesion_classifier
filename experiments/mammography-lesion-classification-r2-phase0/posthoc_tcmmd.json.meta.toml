@@ -1,0 +1,4 @@
+purpose     = "POST HOC: T-CMMD presence AUROC by acquisition subset (D1/D2) and pathology"
+expectation = "added after the Phase-0 numbers were seen; descriptive only"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_posthoc.py"

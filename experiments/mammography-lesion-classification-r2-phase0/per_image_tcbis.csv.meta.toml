@@ -1,0 +1,4 @@
+purpose     = "T-CBIS per image x map: breast/lesion pixel counts, top-N/max, per-image pixel AUROC, top-1 hit, W/Bx NLL/Brier sums (probability maps), zero-shot window coverage (corrected spacing)"
+expectation = "scored only; images flagged missized are excluded from primary pixel metrics"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_eval.py"

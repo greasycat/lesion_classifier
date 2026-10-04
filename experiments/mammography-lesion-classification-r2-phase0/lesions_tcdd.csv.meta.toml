@@ -1,0 +1,7 @@
+purpose     = "T-CDD hand-drawn regions on test-half mass images (JPEG pixel boxes)"
+expectation = "no spacing and no images yet (TCIA Faspex failing); used for localization once the JPEGs exist"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_lesions.py"
+n_regions = 502
+n_mass_images_with_region = 156
+n_mass_images = 156

@@ -1,0 +1,6 @@
+purpose     = "T-CBIS mass table for round-2 Phase 0 strata and mask handling (written before any scoring)"
+expectation = "378 masses; 13 mis-sized (rescaled) masks; equivalent radius uses the DDSM .ics spacing"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_lesions.py"
+n_masses = 378
+n_rescaled = 13

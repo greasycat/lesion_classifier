@@ -1,0 +1,4 @@
+purpose     = "round-2 Phase 0 baseline numbers under the frozen protocol (protocol.toml v1)"
+expectation = "every number computed from preds/ by this script; nothing fitted on real data"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_eval.py"

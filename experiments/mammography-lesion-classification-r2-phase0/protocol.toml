@@ -1,0 +1,97 @@
+# purpose:     round-2 Phase 0 real-data protocol, frozen before any round-2 model output (baseline or
+#              mitigation) was computed. Every Phase-1..4 contrast is scored with exactly these sets, maps,
+#              metrics, strata and statistics. Plan: research/mammography-lesion-classification/round-2/plan.md
+# expectation: unchanged after freezing; any later change is a new versioned section, never an edit
+# created:     2026-10-04 (frozen 2026-10-04T06:10-07:00, before scripts/r2/p0_infer.py was first run)
+
+version = 1
+frozen  = 2026-10-04
+
+[sets]
+# All real sets are test-only: nothing below is fitted on them. Splits are by patient (manifests written
+# by the round-2 data tasks, commits 534ae35 and 7baf7a8).
+T-CBIS  = { manifest = "manifests/cbis_ddsm/mass_test.csv", lesions = "manifests/cbis_ddsm/mass_test_lesions.csv", primary_view = "CC", secondary_view = "MLO", images = 361, cc_images = 170, masses = 378, role = "localization + calibration on lesion images (no normals: FP rates are per lesion image and are upper bounds, unannotated findings exist)" }
+T-CDD   = { manifest = "manifests/cdd_cesm/t_cdd.csv", lesions = "manifests/cdd_cesm/lesions.csv", primary_view = "CC", positives = "tcdd_label == 1 (mass)", negatives = "tcdd_label == 0 (normal, strict: pathology Normal, BIRADS 1, no finding)", role = "presence AUROC (co-primary) + localization if hand-drawn regions exist; BLOCKED until the CDD-CESM low-energy JPEGs can be downloaded (TCIA Faspex failing 2026-10-04)" }
+T-CMMD  = { manifest = "manifests/cmmd/t_cmmd.csv", primary_view = "CC", positives = "mass_present == 1 (mass breasts)", negatives = "mass_present == 0 (calcification-only breasts; mass-absent, NOT normal)", role = "presence AUROC (secondary)" }
+
+[spacing]
+T-CBIS = "manifests/cbis_ddsm/spacing.csv spacing_mm (DDSM .ics digitizer: DBA 0.042 / Howtek 0.0435 / Lumisys 0.050 mm); all 361 test images have a value"
+T-CBIS_sensitivity = "round-1 assumption 0.05 mm for every image (A1 maps only; reported as a sensitivity, it is the Phase-1a H0 pipeline)"
+T-CMMD = "DICOM pixel spacing from the manifest (0.0941 mm)"
+T-CDD  = "inferred, flagged: vendor detector pitch (GE 0.100 mm, Hologic 0.070 mm) x native detector rows / JPEG rows; written to the per-image CSV with spacing_inferred = true"
+
+[frame]
+# Every map is evaluated on one common frame per image: arm A's real preprocessing (scripts/patch_msynth/acore.py
+# real_preprocess): content flip (chest wall left), upstream largest-component crop, resample to 0.085 mm by
+# spacing/0.085 (INTER_AREA when shrinking), rotate so the chest wall is on the top edge, breast mask = low fixed
+# threshold (4% of the 0.5-99.5 percentile range), opened, largest component, holes filled.
+grid_mm = 0.085
+lesion_masks = "each CBIS ROI mask goes through the same flip/crop/resize (INTER_AREA on {0,1} floats, >= 0.5)/rotate; lesion pixels = mask AND breast"
+missized_masks = "13 Mass-Test masses whose ROI series has no full-size binary mask (all 13 masks are at 0.870x scale). Primary: every image holding such a mass is excluded from pixel, calibration and FROC metrics and listed. Sensitivity 'rescaled': the 0.870x binary mask is resized (nearest) to the full image and the images are included"
+approximate_labels = "CBIS outlines are coarse and some findings are unannotated: every CBIS pixel/calibration number is labelled approximate, and FP figures are upper bounds"
+
+[maps]
+# Frozen round-1 models with their own saved code and checkpoints (read-only). Declared priors from M-SYNTH cal
+# masks: f_pix = 0.01554 (r1A msynth_results.json). Lesion-image prevalence 1 on T-CBIS.
+A1_L5 = "centre FCN (r1A checkpoints/centre/best.pt) -> L4 at the 'full' prior -> saved isotonic_full_fit['L4'] -> analytic log-prior shift logit(f_pix*prev) - logit(f_pix*2/3) (round-1 P6 rule). PRIMARY map"
+A1_L4 = "centre FCN, sigmoid(z + logit(f_pix*prev) - logit(0.5)) per cell, bilinear upsampling (zero fit)"
+B1    = "r1B checkpoints/main/best.pt run through bcore.to_gmic on the common 0.085 mm frame (M-SYNTH geometry), saliency mapped back with bcore.map_to_native; p = sigmoid(a L + b z + c) with the saved map_fits['full']['B1'], then the same analytic shift logit(f_pix*prev) - logit(f_pix*2/3)"
+GMIC_ZS = "released NYU GMIC (5 models, eval_zeroshot preprocessing, fp32). Map = mean over the 5 models of max(benign, malignant) saliency. Primary variant 'fit' (crop resized to fit the 2944x1920 window, so every breast pixel is covered); 'native' (upstream, no resize; uncovered breast pixels get the map minimum) reported for T-CBIS. Secondary map: malignant channel only. Ranking metrics only (saliency is not a lesion-pixel probability)"
+blob  = "non-learned floor: on the breast-standardised common frame downsampled x4 (0.34 mm), masked normalized-convolution DoG, sigma = r/sqrt(2), k = 1.6, r in {5, 6, 7, 8.5, 10, 12} mm, response = max over r of (G_sigma - G_k*sigma) (bright blobs positive), bilinear back to 0.085 mm. Ranking metrics only"
+probability_maps = ["A1_L5", "A1_L4", "B1"]
+
+[metrics.localization]
+# T-CBIS (and T-CDD positives when available); computed per view set: CC (primary), MLO, all
+pxap = "PRIMARY: pixel average precision pooled over breast pixels of all lesion images (GLAM convention), from 4,096-bin histograms (logit bins on [-17,17] for probability/saliency maps, pooled-quantile bins for blob)"
+chance = "pooled lesion-pixel fraction (lesion px / breast px over lesion images), reported next to every PxAP"
+per_image_auroc = "mean over images of the breast-pixel AUROC (lesion vs non-lesion)"
+top1_hit = "argmax of the map over breast pixels falls inside the union of lesion masks dilated by 2 mm"
+
+[metrics.froc]
+candidates = "map averaged to 0.34 mm, local maxima, greedy NMS with a 7.5 mm suppression radius, top 50 per image"
+hit = "candidate inside a lesion mask dilated by 2 mm; each lesion counted once (its best hit); further hits on an already-hit lesion are ignored (neither TP nor FP)"
+operating_points = [0.125, 0.25, 0.5, 1, 2, 4]
+cpm = "mean sensitivity at 0.25, 0.5, 1, 2, 4 FP per image"
+fp_unit_tcbis = "FP per LESION image (there are no normals), labelled as such"
+fp_unit_tcdd = "FP per image over all images, normals included"
+
+[metrics.calibration]
+maps = "probability maps only (A1_L5, A1_L4, B1); labelled APPROXIMATE on CBIS"
+Bx = "union over the image's lesions of the lesion bounding box dilated 8 mm, AND breast: pixel NLL, Brier, ACE (15 equal-mass bins), mean p vs observed lesion fraction, p<0.1 reliability (10 equal-mass logit bins, patient-bootstrap band)"
+W = "all breast pixels of lesion images: NLL, Brier, per-image area ratio sum(p)/lesion area (median reported)"
+prior = "declared, not fitted: image prevalence 1 on T-CBIS -> pi_pix = f_pix = 0.01554; T-CDD/T-CMMD: the split's own image prevalence (CC: T-CDD 76/164, T-CMMD 576/707)"
+reference = "M-SYNTH test_p10 Bx NLL of A1 L5 = 0.256 (r1A README)"
+
+[metrics.presence]
+score = "PRIMARY: mean of the top-N breast-pixel values, N = round(pi (5/0.085)^2) = 10,871 (round-1 rule); secondary: max pixel"
+extra_rows = "GMIC zero-shot image output (ensemble, max of benign/malignant) and B's fusion logit, labelled as classifier outputs, not maps"
+T-CDD_confounds = "AUROC also within GE only and with hand-cropped images excluded (once the cropped flag can be filled)"
+
+[strata]
+# lesion attributes from the original-frame mask with the corrected spacing; an image enters an image-level
+# stratum only if all of its masses fall in it (multi-mass images with mixed strata are dropped from that
+# stratification and counted)
+radius = "mask equivalent radius sqrt(area/pi): <= 7.5 / 7.5-10 / > 10 mm"
+margin = "spiculated (margin string contains SPICULATED) vs other"
+density = "CBIS breast_density 1-4"
+metrics = "PxAP, top-1 hit, Bx NLL (probability maps); FROC lesion sensitivity per stratum at each map's overall 1-FP-per-image threshold"
+
+[statistics]
+bootstrap = "2,000 patient-level replicates, seed 0, percentile 95% CI; paired contrasts use the same replicate weights"
+auroc = "patient-bootstrap CI + paired DeLong (arm B real_eval implementation)"
+pixel_contrasts = "paired patient bootstrap of the difference, two-sided p = 2 min(P(d>=0), P(d<=0)) with +1 correction (round-1 boot_p)"
+holm_family_phase0 = ["(b) A1_L5 vs blob, PxAP, T-CBIS CC", "(d) A1_L5 PxAP spiculated minus other, T-CBIS CC", "(e) T-CDD CC presence AUROC of A1_L5 vs 0.5 (not testable until T-CDD images exist)"]
+alpha = 0.05
+
+[predictions]
+# plan.md Phase 0, H0
+a = "A1 L5 PxAP on T-CBIS CC: lower 95% CI bound above the lesion-pixel fraction"
+b = "A1 L5 beats blob on T-CBIS CC PxAP (paired, Holm p < 0.05)"
+c = "real Bx NLL of A1 L5 on T-CBIS CC >= 2 x 0.256 AND median area ratio outside [0.5, 2]"
+d = "PxAP spiculated > PxAP other margins (A1 L5, T-CBIS CC)"
+e = "T-CDD CC presence AUROC lower CI bound above 0.5 (A1 L5)"
+if_a_fails = "the map carries no real localization signal; every later phase is judged as starting at chance"
+
+[endpoints]
+co_primary = ["T-CBIS CC PxAP (A1 L5 and every later variant)", "T-CDD CC presence AUROC"]
+secondary  = ["FROC CPM", "real Bx NLL", "T-CMMD CC presence AUROC", "MLO and all-view T-CBIS", "strata"]

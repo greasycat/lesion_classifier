@@ -1,0 +1,185 @@
+{
+ "tcbis": {
+  "CC": {
+   "n_masses": 177,
+   "n_images": 170,
+   "n_patients": 162,
+   "n_masses_rescaled_mask": 7,
+   "n_images_excluded_missized": 7,
+   "radius_stratum": {
+    "7.5-10": 39,
+    "gt10": 20,
+    "le7.5": 118
+   },
+   "margin_class": {
+    "other": 135,
+    "spiculated": 42
+   },
+   "margins_raw": {
+    "(blank)": 7,
+    "CIRCUMSCRIBED": 40,
+    "CIRCUMSCRIBED-ILL_DEFINED": 1,
+    "CIRCUMSCRIBED-MICROLOBULATED": 1,
+    "CIRCUMSCRIBED-MICROLOBULATED-ILL_DEFINED": 2,
+    "CIRCUMSCRIBED-OBSCURED": 1,
+    "CIRCUMSCRIBED-OBSCURED-ILL_DEFINED": 3,
+    "CIRCUMSCRIBED-SPICULATED": 1,
+    "ILL_DEFINED": 40,
+    "ILL_DEFINED-SPICULATED": 1,
+    "MICROLOBULATED": 11,
+    "MICROLOBULATED-ILL_DEFINED": 1,
+    "OBSCURED": 25,
+    "OBSCURED-CIRCUMSCRIBED": 1,
+    "OBSCURED-ILL_DEFINED": 2,
+    "OBSCURED-ILL_DEFINED-SPICULATED": 1,
+    "SPICULATED": 39
+   },
+   "breast_density": {
+    "1": 22,
+    "2": 78,
+    "3": 53,
+    "4": 24
+   },
+   "eq_radius_mm_quartiles": [
+    2.6665046564051647,
+    5.215039783536995,
+    6.363598331156819,
+    8.248077377463835,
+    20.13062114416778
+   ],
+   "eq_radius_mm_legacy005_median": 6.925010590442042,
+   "spacing_mm_images": {
+    "0.042": 4,
+    "0.0435": 73,
+    "0.05": 93
+   }
+  },
+  "MLO": {
+   "n_masses": 201,
+   "n_images": 191,
+   "n_patients": 185,
+   "n_masses_rescaled_mask": 6,
+   "n_images_excluded_missized": 6,
+   "radius_stratum": {
+    "7.5-10": 37,
+    "gt10": 20,
+    "le7.5": 144
+   },
+   "margin_class": {
+    "other": 154,
+    "spiculated": 47
+   },
+   "margins_raw": {
+    "(blank)": 10,
+    "CIRCUMSCRIBED": 47,
+    "CIRCUMSCRIBED-ILL_DEFINED": 1,
+    "CIRCUMSCRIBED-MICROLOBULATED-ILL_DEFINED": 1,
+    "CIRCUMSCRIBED-OBSCURED": 2,
+    "CIRCUMSCRIBED-OBSCURED-ILL_DEFINED": 1,
+    "ILL_DEFINED": 52,
+    "ILL_DEFINED-SPICULATED": 4,
+    "MICROLOBULATED": 10,
+    "MICROLOBULATED-ILL_DEFINED": 1,
+    "OBSCURED": 25,
+    "OBSCURED-CIRCUMSCRIBED": 1,
+    "OBSCURED-ILL_DEFINED": 3,
+    "SPICULATED": 43
+   },
+   "breast_density": {
+    "1": 28,
+    "2": 94,
+    "3": 59,
+    "4": 20
+   },
+   "eq_radius_mm_quartiles": [
+    2.3160995999551344,
+    5.042478924929801,
+    6.27590889961992,
+    7.740662581492704,
+    16.534148252172
+   ],
+   "eq_radius_mm_legacy005_median": 6.687848208289072,
+   "spacing_mm_images": {
+    "0.042": 5,
+    "0.0435": 87,
+    "0.05": 99
+   }
+  },
+  "all": {
+   "n_masses": 378,
+   "n_images": 361,
+   "n_patients": 201,
+   "n_masses_rescaled_mask": 13,
+   "n_images_excluded_missized": 13,
+   "radius_stratum": {
+    "7.5-10": 76,
+    "gt10": 40,
+    "le7.5": 262
+   },
+   "margin_class": {
+    "other": 289,
+    "spiculated": 89
+   },
+   "margins_raw": {
+    "(blank)": 17,
+    "CIRCUMSCRIBED": 87,
+    "CIRCUMSCRIBED-ILL_DEFINED": 2,
+    "CIRCUMSCRIBED-MICROLOBULATED": 1,
+    "CIRCUMSCRIBED-MICROLOBULATED-ILL_DEFINED": 3,
+    "CIRCUMSCRIBED-OBSCURED": 3,
+    "CIRCUMSCRIBED-OBSCURED-ILL_DEFINED": 4,
+    "CIRCUMSCRIBED-SPICULATED": 1,
+    "ILL_DEFINED": 92,
+    "ILL_DEFINED-SPICULATED": 5,
+    "MICROLOBULATED": 21,
+    "MICROLOBULATED-ILL_DEFINED": 2,
+    "OBSCURED": 50,
+    "OBSCURED-CIRCUMSCRIBED": 2,
+    "OBSCURED-ILL_DEFINED": 5,
+    "OBSCURED-ILL_DEFINED-SPICULATED": 1,
+    "SPICULATED": 82
+   },
+   "breast_density": {
+    "1": 50,
+    "2": 172,
+    "3": 112,
+    "4": 44
+   },
+   "eq_radius_mm_quartiles": [
+    2.3160995999551344,
+    5.127668901601219,
+    6.299842979403573,
+    7.915247447060802,
+    20.13062114416778
+   ],
+   "eq_radius_mm_legacy005_median": 6.8021120625210365,
+   "spacing_mm_images": {
+    "0.042": 9,
+    "0.0435": 160,
+    "0.05": 192
+   }
+  },
+  "missized_images": [
+   "dicom/Mass-Test_P_00145_LEFT_CC/1.3.6.1.4.1.9590.100.1.2.417157466613270187342040774840270966760/00000001.dcm",
+   "dicom/Mass-Test_P_00145_LEFT_MLO/1.3.6.1.4.1.9590.100.1.2.259283265213236844915772927081591873003/00000001.dcm",
+   "dicom/Mass-Test_P_00379_LEFT_MLO/1.3.6.1.4.1.9590.100.1.2.317216124410630220004117216344047489299/00000001.dcm",
+   "dicom/Mass-Test_P_00381_LEFT_CC/1.3.6.1.4.1.9590.100.1.2.325293736011893421816901315930122472763/00000001.dcm",
+   "dicom/Mass-Test_P_00381_LEFT_MLO/1.3.6.1.4.1.9590.100.1.2.272184723711385047630954095450427972031/00000001.dcm",
+   "dicom/Mass-Test_P_00699_RIGHT_CC/1.3.6.1.4.1.9590.100.1.2.204033481911004862841422657551673864032/00000001.dcm",
+   "dicom/Mass-Test_P_00699_RIGHT_MLO/1.3.6.1.4.1.9590.100.1.2.338795836012549040207248221723714291947/00000001.dcm",
+   "dicom/Mass-Test_P_00922_RIGHT_CC/1.3.6.1.4.1.9590.100.1.2.350758500711977203105438437652746485768/00000001.dcm",
+   "dicom/Mass-Test_P_00922_RIGHT_MLO/1.3.6.1.4.1.9590.100.1.2.419552524112122749501984836111617727698/00000001.dcm",
+   "dicom/Mass-Test_P_01378_RIGHT_CC/1.3.6.1.4.1.9590.100.1.2.373687394012570965941373994540969979679/00000001.dcm",
+   "dicom/Mass-Test_P_01551_LEFT_CC/1.3.6.1.4.1.9590.100.1.2.140657909213236485612229551402733226044/00000001.dcm",
+   "dicom/Mass-Test_P_01595_LEFT_CC/1.3.6.1.4.1.9590.100.1.2.176197299412099100034183343550119515253/00000001.dcm",
+   "dicom/Mass-Test_P_01595_LEFT_MLO/1.3.6.1.4.1.9590.100.1.2.116480947112670898133535663431673811690/00000001.dcm"
+  ]
+ },
+ "tcdd": {
+  "n_mass_images": 156,
+  "n_mass_images_cc": 76,
+  "n_mass_images_with_region": 156,
+  "n_regions": 502,
+  "images_present": 0
+ }
+}

@@ -1,0 +1,4 @@
+purpose     = "T-CMMD per image: top-N mean and max of every map, zero-shot image output, B fusion logit"
+expectation = "presence: mass vs calcification-only breasts (not normals)"
+created     = 2026-10-04
+produced_by = "scripts/r2/p0_eval.py"
