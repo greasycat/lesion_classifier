@@ -1,0 +1,118 @@
+{
+ "checkpoints_best": {
+  "drreg_s0": {
+   "nll": 0.08662325888872147,
+   "acc": 0.965576171875,
+   "mean_logit_pos": 7.093306064605713,
+   "mean_logit_neg": -8.504016876220703,
+   "epoch": 7,
+   "minutes": 26.68387496471405,
+   "perturbed_nll": 0.255922794342041,
+   "perturbed_acc": 0.920166015625
+  },
+  "drphys_s0": {
+   "nll": 0.09103673696517944,
+   "acc": 0.963623046875,
+   "mean_logit_pos": 7.111805438995361,
+   "mean_logit_neg": -7.934601306915283,
+   "epoch": 7,
+   "minutes": 29.651545735200248,
+   "perturbed_nll": 0.13274337351322174,
+   "perturbed_acc": 0.946533203125
+  },
+  "drphys_s1": {
+   "nll": 0.10104939341545105,
+   "acc": 0.95458984375,
+   "mean_logit_pos": 6.964412212371826,
+   "mean_logit_neg": -8.472306251525879,
+   "epoch": 5,
+   "minutes": 22.703900933265686,
+   "perturbed_nll": 0.14129750430583954,
+   "perturbed_acc": 0.939697265625
+  }
+ },
+ "msynth": {
+  "n_images": 3120,
+  "manifests": [
+   "a2_cal.csv",
+   "test.csv",
+   "a2_train_val.csv"
+  ],
+  "nets": [
+   "drreg_s0",
+   "drphys_s0",
+   "drphys_s1"
+  ]
+ },
+ "cal4b": {
+  "n_cal_images": 990,
+  "conditions": [
+   "id",
+   "full_0",
+   "full_1",
+   "full_2",
+   "full_3",
+   "full_4",
+   "full_5",
+   "full_6",
+   "full_7"
+  ],
+  "nets": [
+   "A2",
+   "drphys_s0"
+  ],
+  "p_full": 0.696969696969697,
+  "lesion_px_by_cond": {
+   "A2": [
+    10971653.0,
+    8202416.0,
+    12497692.0,
+    13586443.0,
+    8882863.0,
+    12253326.0,
+    13667741.0,
+    10842079.0,
+    14473620.0
+   ],
+   "drphys_s0": [
+    10971653.0,
+    8202416.0,
+    12497692.0,
+    13586443.0,
+    8882863.0,
+    12253326.0,
+    13667741.0,
+    10842079.0,
+    14473620.0
+   ]
+  }
+ },
+ "tcbis": {
+  "n": 361,
+  "breast_mask_mismatch_vs_phase0": 0,
+  "A2_s100_max_abs_diff_vs_r2C": 0.0,
+  "h3_gamma_site": 3.0,
+  "h3_gamma_per_image_counts": {
+   "0.5": 0,
+   "0.75": 2,
+   "1.0": 9,
+   "1.5": 27,
+   "2.0": 60,
+   "3.0": 263
+  }
+ },
+ "tcmmd": {
+  "n": 1414,
+  "breast_mask_mismatch_vs_phase0": 0,
+  "A2_s100_max_abs_diff_vs_r2C": 0.0,
+  "h3_gamma_site": 3.0,
+  "h3_gamma_per_image_counts": {
+   "0.5": 0,
+   "0.75": 0,
+   "1.0": 0,
+   "1.5": 1,
+   "2.0": 12,
+   "3.0": 1401
+  }
+ }
+}

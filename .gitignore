@@ -20,3 +20,6 @@ experiments/mammography-lesion-classification-r1A/results/map_per_image_stats.cs
 # scratch
 *.tmp
 *.part
+
+# round 2 arm A: large per-image table (7 MB; regenerable by scripts/r2a/a_s0.py, backed up with the artifacts)
+experiments/mammography-lesion-classification-r2A/s0_per_image.csv

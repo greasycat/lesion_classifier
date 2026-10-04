@@ -42,3 +42,14 @@ code     = "scripts/r2c/"
 results  = ["experiments/mammography-lesion-classification-r2C/results_msynth.json", "experiments/mammography-lesion-classification-r2C/results_real.json"]
 readme   = "experiments/mammography-lesion-classification-r2C/README.md"
 created  = 2026-10-04
+
+[[experiment]]
+slug     = "mammography-lesion-classification-r2A"
+status   = "active"
+path     = "experiments/mammography-lesion-classification-r2A"
+design   = "research/mammography-lesion-classification/round-2/designs/A.toml"
+summary  = "Round 2 arm A (mechanism, target-free; base A2_L5, flagged). S0: Phi_theta cuts A2 test_p10 PxAP 38% (more in dense), probe fails. T-CBIS CC PxAP: DR-phys s0 0.306 vs A2 0.270 (C1 p_holm 0.045) but seed 1 0.233 (not robust); C2 vs DR-reg null (R2); C3 H3 null (R3); C4 4b Bx NLL -2.2% (P4 fails). All pass guard. MLO/all-view: all DR nets beat A2. R5: DR-phys T-CMMD 0.364 < A2 0.414. T-CDD blocked."
+code     = "scripts/r2a/"
+results  = ["experiments/mammography-lesion-classification-r2A/s0_results.json", "experiments/mammography-lesion-classification-r2A/results_msynth.json", "experiments/mammography-lesion-classification-r2A/results_real.json"]
+readme   = "experiments/mammography-lesion-classification-r2A/README.md"
+created  = 2026-10-04

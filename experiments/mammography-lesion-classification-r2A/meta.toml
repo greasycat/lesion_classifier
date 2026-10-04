@@ -1,0 +1,43 @@
+slug        = "mammography-lesion-classification-r2A"
+title       = "Round 2, arm A: mechanism (target-free) - physics-shaped domain randomization (DR-phys) vs generic DR (DR-reg) vs A2, test-time harmonizer H3, shift-aware calibration 4b"
+status      = "active"
+planned_at  = 2026-10-03
+started_at  = 2026-10-04
+design      = "research/mammography-lesion-classification/round-2/designs/A.toml"
+plan        = "research/mammography-lesion-classification/round-2/plan.md"
+protocol    = "experiments/mammography-lesion-classification-r2-phase0/protocol.toml (real data, frozen v1); round-1 M-SYNTH protocol (scripts/patch_msynth/calib_eval.py) in silico"
+hypothesis  = "The M-SYNTH-to-real localization gap of the A2 lesion map is substantially caused by the image-formation chain (intensity transfer curve, detector MTF/noise, pixel pitch/scale, vendor high-frequency enhancement): (i) the chain reproduces the real failure signature on M-SYNTH, (ii) DR-phys raises T-CBIS CC PxAP over A2 and over DR-reg, (iii) a calibrator fit on physics-perturbed M-SYNTH cal lowers real Bx NLL."
+baseline    = "A2 = A2_L5 (Phase C, r2C; pre-registered base, fails its own guard vs A1 - flagged); A1 L5 reported alongside"
+real_labels_touched = "none outside the frozen test masks at scoring time (synthetic-only claim retained)"
+
+[outcome]
+s0          = "P0 a-c hold (PxAP drop 38.4% [31.1, 46.6]; dense 54.5% vs fatty 28.4%; logit contrast -3.8; area ratio 0.72 -> 0.20); P0 d fails (probe 1.04x)"
+c1          = "DR-phys s0 - A2 T-CBIS CC PxAP +0.036 [0.006, 0.062], p_holm 0.045; NOT robust: s1 0.233 < A2 0.270, spread 0.074"
+c2          = "DR-phys - DR-reg +0.022 [-0.005, 0.046], p_holm 0.19 (R2)"
+c3          = "A2+H3 - A2 +0.006 [-0.001, 0.013], p_holm 0.19 (R3); H3 gamma at grid edge 3.0, sanity fails (-11.7%)"
+c4          = "DR-phys 4b vs L5 Bx NLL 0.931 -> 0.910 (-2.2%), p_holm 0.004; P4 (>= 15%) fails"
+guard       = "all nets and calibrators pass vs A2_L5"
+r5          = "triggered: T-CMMD AUROC DR-phys 0.364 vs A2 0.414 (DeLong p 0.033)"
+
+[metric]
+primary     = ["T-CBIS CC PxAP (C1 DR-phys vs A2, C2 DR-phys vs DR-reg, C3 A2+H3 vs A2)", "T-CBIS CC Bx NLL (C4 DR-phys 4b vs DR-phys L5)"]
+holm_family = ["C1", "C2", "C3", "C4"]
+co_primary_blocked = "C5 T-CDD CC presence AUROC (no images)"
+guard       = "M-SYNTH test_p10 vs A2_L5: W NLL <= 1.10x, PxAP >= A2 - 0.02 (point estimates)"
+s0          = "relative PxAP drop >= 25% (mean of 8 draws), density dependence, logit shrinkage, probe ratio >= 2x under unsharp mask"
+
+[config]
+nets            = ["drreg_s0", "drphys_s0", "drphys_s1"]
+dr_prob         = 0.8
+k_draws         = 8
+draw_seed       = 20261004
+noise_model     = "power law alpha = 3.06, c100 = 2.57e-4 (noise_model.json; design risk-1 branch)"
+h3_grid         = [0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
+f_pix           = 0.01554
+added_parameters = 2
+
+[links]
+code    = "scripts/r2a/"
+readme  = "experiments/mammography-lesion-classification-r2A/README.md"
+results = ["experiments/mammography-lesion-classification-r2A/s0_results.json", "experiments/mammography-lesion-classification-r2A/results_msynth.json", "experiments/mammography-lesion-classification-r2A/results_real.json"]
+logs    = "logs/mammography-lesion-classification-r2A_*.log"

@@ -1,0 +1,358 @@
+=== stage s0 2026-10-04T09:59:09-07:00
+iso p10 fit (333 cal images) 3s
+  stress 2000/43355 157s
+  stress 4000/43355 368s
+  stress 6000/43355 598s
+  stress 8000/43355 720s
+  stress 10000/43355 845s
+  stress 12000/43355 972s
+  stress 14000/43355 1083s
+  stress 16000/43355 1194s
+  stress 18000/43355 1332s
+  stress 20000/43355 1482s
+  stress 22000/43355 1628s
+  stress 24000/43355 1759s
+  stress 26000/43355 1890s
+  stress 28000/43355 2023s
+  stress 30000/43355 2151s
+  stress 32000/43355 2278s
+  stress 34000/43355 2406s
+  stress 36000/43355 2531s
+  stress 38000/43355 2654s
+  stress 40000/43355 2769s
+  stress 42000/43355 2885s
+{
+ "rep": {
+  "W_nll": {
+   "s0_identity": 0.00328734078480801,
+   "phase_c": 0.00328734078480801,
+   "rel_diff": 0.0
+  },
+  "pxap": {
+   "s0_identity": 0.6445911232492916,
+   "phase_c": 0.6445911232492916,
+   "rel_diff": 0.0
+  },
+  "Bx_nll": {
+   "s0_identity": 0.2635652691683667,
+   "phase_c": 0.2635652691683667,
+   "rel_diff": 0.0
+  }
+ },
+ "P0": {
+  "a_rel_pxap_drop_mean8": 0.38401712240559516,
+  "a_rel_pxap_drop_ci95": [
+   0.31085383814980005,
+   0.46626571571374087
+  ],
+  "a_holds_ge_25pct": true,
+  "b_rel_drop_by_group": {
+   "fatty+scattered": {
+    "pxap_id": 0.9462312488272802,
+    "pxap_full_mean": 0.6772411001210055,
+    "rel_drop": 0.2842752752455068,
+    "n_lesion_images": 30
+   },
+   "hetero+dense": {
+    "pxap_id": 0.44561222806670614,
+    "pxap_full_mean": 0.20287693523806064,
+    "rel_drop": 0.5447231416466183,
+    "n_lesion_images": 37
+   }
+  },
+  "b_dense_minus_fatty_rel_drop_ci95": [
+   0.12985915068567416,
+   0.3891816811355196
+  ],
+  "b_p_boot": 0.0009995002498750624,
+  "b_holds": true,
+  "c_median_lesion_minus_bg_logit_shift_by_draw": {
+   "full_0": -2.737464427947998,
+   "full_1": -3.721522331237793,
+   "full_2": -0.4586181640625,
+   "full_3": -2.4257259368896484,
+   "full_4": -3.1565680503845215,
+   "full_5": -9.686885833740234,
+   "full_6": -4.650716722011566,
+   "full_7": -3.8227860927581787
+  },
+  "c_median_bg_logit_shift_by_draw": {
+   "full_0": -0.7034282684326172,
+   "full_1": 1.6586575508117676,
+   "full_2": 0.2073817253112793,
+   "full_3": -0.015094757080078125,
+   "full_4": 0.8207550048828125,
+   "full_5": 0.8176512718200684,
+   "full_6": 1.2152776718139648,
+   "full_7": -0.5413665771484375
+  },
+  "c_median_lesion_logit_shift_by_draw": {
+   "full_0": -3.3397066593170166,
+   "full_1": -1.7672897577285767,
+   "full_2": -0.2669563293457031,
+   "full_3": -2.5689014196395874,
+   "full_4": -1.9848593473434448,
+   "full_5": -8.656953811645508,
+   "full_6": -3.132706642150879,
+   "full_7": -3.757692575454712
+  },
+  "c_mean_contrast_shift": -3.832535944879055,
+  "c_area_ratio_median_id": 0.7161002803545345,
+  "c_area_ratio_median_full_mean8": 0.20164107078231194,
+  "c_holds": true,
+  "R0_rel_drop_lt_10pct": false,
+  "R0_no_density_dependence": false
+ },
+ "comp": {
+  "geom": {
+   "rel_pxap_drop_mean8": 0.07209757740860734,
+   "W_nll_ratio_mean8": 1.1082012415960378,
+   "Bx_nll_ratio_mean8": 1.178487320879786,
+   "area_ratio_median_mean8": 0.6032177464349568
+  },
+  "mtf": {
+   "rel_pxap_drop_mean8": 0.021816426126711197,
+   "W_nll_ratio_mean8": 1.2129374018996595,
+   "Bx_nll_ratio_mean8": 1.364610915989378,
+   "area_ratio_median_mean8": 0.46934827621698727
+  },
+  "noise": {
+   "rel_pxap_drop_mean8": 0.04633160268898384,
+   "W_nll_ratio_mean8": 1.0848970674023035,
+   "Bx_nll_ratio_mean8": 1.0264304627969476,
+   "area_ratio_median_mean8": 0.7115044175961487
+  },
+  "curve": {
+   "rel_pxap_drop_mean8": 0.12886380305218803,
+   "W_nll_ratio_mean8": 1.3247946638841224,
+   "Bx_nll_ratio_mean8": 1.213769675089836,
+   "area_ratio_median_mean8": 0.5287185257892271
+  },
+  "sigmoid": {
+   "rel_pxap_drop_mean8": 0.2881917154113596,
+   "W_nll_ratio_mean8": 1.5470946113071955,
+   "Bx_nll_ratio_mean8": 1.6423862376694534,
+   "area_ratio_median_mean8": 0.2182613861908636
+  },
+  "usm": {
+   "rel_pxap_drop_mean8": 0.06438537934658028,
+   "W_nll_ratio_mean8": 1.2005264380204528,
+   "Bx_nll_ratio_mean8": 1.098208740950801,
+   "area_ratio_median_mean8": 0.7202811222131876
+  },
+  "quant": {
+   "rel_pxap_drop_mean8": 0.06359247022737469,
+   "W_nll_ratio_mean8": 1.098084784066742,
+   "Bx_nll_ratio_mean8": 1.0018483220829428,
+   "area_ratio_median_mean8": 0.5894096468916978
+  }
+ }
+}
+  probe 1000/5100 3145s
+  probe 2000/5100 3293s
+  probe 3000/5100 3449s
+  probe 4000/5100 3642s
+  probe 5000/5100 3830s
+{
+ "n_images": 300,
+ "disc_radius_mm": 6.0,
+ "per_condition": {
+  "id": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.20666666666666667,
+   "n": 300,
+   "L4_ratio": 1.0895262483394499,
+   "L4_frac_cluster_gt_clean": 0.4633333333333333
+  },
+  "usm_0": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.25,
+   "n": 300,
+   "L4_ratio": 0.9564718426126424,
+   "L4_frac_cluster_gt_clean": 0.5366666666666666
+  },
+  "usm_1": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.18333333333333332,
+   "n": 300,
+   "L4_ratio": 1.0030548570786937,
+   "L4_frac_cluster_gt_clean": 0.5166666666666667
+  },
+  "usm_2": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.23,
+   "n": 300,
+   "L4_ratio": 1.0636745345651606,
+   "L4_frac_cluster_gt_clean": 0.4633333333333333
+  },
+  "usm_3": {
+   "median_maxp_cluster": 0.0005532002585150495,
+   "median_maxp_clean": 0.00037358056188630656,
+   "ratio": 1.4808057885072925,
+   "frac_cluster_gt_clean": 0.18333333333333332,
+   "n": 300,
+   "L4_ratio": 1.2068301708167863,
+   "L4_frac_cluster_gt_clean": 0.48
+  },
+  "usm_4": {
+   "median_maxp_cluster": 0.0005902672971794614,
+   "median_maxp_clean": 0.0006741317645523221,
+   "ratio": 0.875596327331418,
+   "frac_cluster_gt_clean": 0.22333333333333333,
+   "n": 300,
+   "L4_ratio": 0.9721420370209898,
+   "L4_frac_cluster_gt_clean": 0.52
+  },
+  "usm_5": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.23333333333333334,
+   "n": 300,
+   "L4_ratio": 0.9695791719015501,
+   "L4_frac_cluster_gt_clean": 0.5233333333333333
+  },
+  "usm_6": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.23,
+   "n": 300,
+   "L4_ratio": 1.0374016738996041,
+   "L4_frac_cluster_gt_clean": 0.52
+  },
+  "usm_7": {
+   "median_maxp_cluster": 4.327437116118012e-07,
+   "median_maxp_clean": 4.327437116118012e-07,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.12666666666666668,
+   "n": 300,
+   "L4_ratio": 1.084187804802665,
+   "L4_frac_cluster_gt_clean": 0.4766666666666667
+  },
+  "phys_nogeom_0": {
+   "median_maxp_cluster": 4.327437116118012e-07,
+   "median_maxp_clean": 4.327437116118012e-07,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.13,
+   "n": 300,
+   "L4_ratio": 0.9816309309863603,
+   "L4_frac_cluster_gt_clean": 0.53
+  },
+  "phys_nogeom_1": {
+   "median_maxp_cluster": 0.003091843632099818,
+   "median_maxp_clean": 0.0029942090736697403,
+   "ratio": 1.03260779592469,
+   "frac_cluster_gt_clean": 0.24333333333333335,
+   "n": 300,
+   "L4_ratio": 1.0443867643797053,
+   "L4_frac_cluster_gt_clean": 0.5233333333333333
+  },
+  "phys_nogeom_2": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.20333333333333334,
+   "n": 300,
+   "L4_ratio": 0.9504639735041954,
+   "L4_frac_cluster_gt_clean": 0.48
+  },
+  "phys_nogeom_3": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.15,
+   "n": 300,
+   "L4_ratio": 1.0105298787877641,
+   "L4_frac_cluster_gt_clean": 0.4766666666666667
+  },
+  "phys_nogeom_4": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.21333333333333335,
+   "n": 300,
+   "L4_ratio": 0.992156616901631,
+   "L4_frac_cluster_gt_clean": 0.52
+  },
+  "phys_nogeom_5": {
+   "median_maxp_cluster": 4.327437116118012e-07,
+   "median_maxp_clean": 4.327437116118012e-07,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.10333333333333333,
+   "n": 300,
+   "L4_ratio": 1.0134144578534943,
+   "L4_frac_cluster_gt_clean": 0.5133333333333333
+  },
+  "phys_nogeom_6": {
+   "median_maxp_cluster": 0.0008378942525719982,
+   "median_maxp_clean": 0.0008378942525719982,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.13333333333333333,
+   "n": 300,
+   "L4_ratio": 1.021659326173107,
+   "L4_frac_cluster_gt_clean": 0.5
+  },
+  "phys_nogeom_7": {
+   "median_maxp_cluster": 4.327437116118012e-07,
+   "median_maxp_clean": 4.327437116118012e-07,
+   "ratio": 1.0,
+   "frac_cluster_gt_clean": 0.04,
+   "n": 300,
+   "L4_ratio": 1.0027354187093,
+   "L4_frac_cluster_gt_clean": 0.45
+  }
+ },
+ "ratio_id": 1.0,
+ "ratio_usm_mean8": 1.0445502644798388,
+ "ratio_phys_nogeom_mean8": 1.0040759744905863,
+ "usm_over_id": 1.0445502644798388,
+ "P0_d_holds_ge_2x": false,
+ "secondary_L4_usm_over_id": 0.9514848891132727,
+ "note": "primary = A2_L5 (isotonic, step-shaped at low p, so max-p ties are common); L4 = same ranking before the isotonic step, reported as a resolution aid only"
+}
+=== stage h3 2026-10-04T11:03:17-07:00
+reference {'n_images': 200, 'ratio_p995_p005_median': 14.89516129032258, 'C': 2.7660147415476835, 'skew_mean': -0.4973188820111055, 'skew_sd': 0.10190184991703113, 'logkurt_mean': 0.7173290613809857, 'logkurt_sd': 0.062388352999715777} 1s
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2a/a_h3.py", line 71, in pool_one
+    cr, bm = real_frame(job)
+             ^^^^^^^^^^^^^^^
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2a/a_h3.py", line 63, in real_frame
+    g, crop, _ = rc.frame_geom(img, spacing)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2/r2core.py", line 77, in frame_geom
+    nh, nw = max(1, int(round(crop.shape[0] * s))), max(1, int(round(crop.shape[1] * s)))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: cannot convert float NaN to integer
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2a/a_h3.py", line 167, in <module>
+    main()
+  File "/home/rongfei/WorkSpace/phd/vision/classifiers/scripts/r2a/a_h3.py", line 134, in main
+    mom = np.array(p.map(pool_one, [(j, C) for j in jobs]))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/rongfei/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/multiprocessing/pool.py", line 774, in get
+    raise self._value
+ValueError: cannot convert float NaN to integer

@@ -1,0 +1,4 @@
+purpose     = "full-view isotonic fits (unperturbed L5full per net; 4b for A2 and DR-phys s0) for the real-data maps"
+expectation = "fit on M-SYNTH a2_cal only (4b: identity + 8 fixed Phi_theta draws)"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_msynth_eval.py"

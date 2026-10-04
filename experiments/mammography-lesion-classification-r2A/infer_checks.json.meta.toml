@@ -1,0 +1,4 @@
+purpose     = "arm A inference record: chosen checkpoints, M-SYNTH sets, 4b calibration pass counts, real breast-mask and A2 reproduction checks, H3 gammas"
+expectation = "0 mask mismatches and A2 logits within 1e-2 of r2C, else the script stopped"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_infer.py"

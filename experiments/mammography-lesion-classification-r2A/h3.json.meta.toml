@@ -1,0 +1,4 @@
+purpose     = "H3 harmonizer: constant C and reference moments from M-SYNTH train, gamma per site chosen on the unlabelled P-pools, forward-then-H3 sanity on M-SYNTH test_p10"
+expectation = "sanity PxAP within 5% of A2_L5 unperturbed"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_h3.py"

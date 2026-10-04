@@ -1,0 +1,4 @@
+purpose     = "S0 calcification probe per image x condition: A2_L5 max-p in the 6 mm disc around the synthetic speck cluster, with (cluster) and without (clean, same location) the specks"
+expectation = "synthetic labels only; no real data"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_s0.py"

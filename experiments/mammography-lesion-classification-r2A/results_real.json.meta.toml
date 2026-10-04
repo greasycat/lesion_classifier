@@ -1,0 +1,4 @@
+purpose     = "arm A real-data results under the frozen Phase-0 protocol: Holm family C1-C4 on T-CBIS CC, secondary strata / views / T-CMMD, reproduction of Phase 0 (A1) and Phase C (A2)"
+expectation = "A1 and A2 reproduce exactly; nothing fitted on real data"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_real_eval.py"

@@ -1,0 +1,440 @@
+=== stage infer 2026-10-04T13:53:43-07:00
+  msynth 500/3120 27s
+  msynth 1000/3120 52s
+  msynth 1500/3120 78s
+  msynth 2000/3120 104s
+  msynth 2500/3120 130s
+  msynth 3000/3120 156s
+  cal4b 1000/8910 50s
+  cal4b 2000/8910 118s
+  cal4b 3000/8910 243s
+  cal4b 4000/8910 376s
+  cal4b 5000/8910 455s
+  cal4b 6000/8910 572s
+  cal4b 7000/8910 700s
+  cal4b 8000/8910 801s
+  tcbis 24/361 7s
+  tcbis 48/361 15s
+  tcbis 72/361 22s
+  tcbis 96/361 29s
+  tcbis 120/361 37s
+  tcbis 144/361 45s
+  tcbis 168/361 53s
+  tcbis 192/361 60s
+  tcbis 216/361 69s
+  tcbis 240/361 77s
+  tcbis 264/361 84s
+  tcbis 288/361 92s
+  tcbis 312/361 100s
+  tcbis 336/361 107s
+  tcbis 360/361 115s
+  tcbis 361/361 115s
+tcbis {'n': 361, 'breast_mask_mismatch_vs_phase0': 0, 'A2_s100_max_abs_diff_vs_r2C': 0.0, 'h3_gamma_site': 3.0, 'h3_gamma_per_image_counts': {'0.5': 0, '0.75': 2, '1.0': 9, '1.5': 27, '2.0': 60, '3.0': 263}}
+  tcmmd 24/1414 4s
+  tcmmd 48/1414 8s
+  tcmmd 72/1414 11s
+  tcmmd 96/1414 15s
+  tcmmd 120/1414 19s
+  tcmmd 144/1414 23s
+  tcmmd 168/1414 26s
+  tcmmd 192/1414 30s
+  tcmmd 216/1414 34s
+  tcmmd 240/1414 37s
+  tcmmd 264/1414 41s
+  tcmmd 288/1414 44s
+  tcmmd 312/1414 49s
+  tcmmd 336/1414 52s
+  tcmmd 360/1414 56s
+  tcmmd 384/1414 60s
+  tcmmd 408/1414 64s
+  tcmmd 432/1414 67s
+  tcmmd 456/1414 72s
+  tcmmd 480/1414 75s
+  tcmmd 504/1414 79s
+  tcmmd 528/1414 82s
+  tcmmd 552/1414 86s
+  tcmmd 576/1414 90s
+  tcmmd 600/1414 94s
+  tcmmd 624/1414 97s
+  tcmmd 648/1414 101s
+  tcmmd 672/1414 105s
+  tcmmd 696/1414 109s
+  tcmmd 720/1414 113s
+  tcmmd 744/1414 117s
+  tcmmd 768/1414 121s
+  tcmmd 792/1414 125s
+  tcmmd 816/1414 129s
+  tcmmd 840/1414 133s
+  tcmmd 864/1414 138s
+  tcmmd 888/1414 141s
+  tcmmd 912/1414 145s
+  tcmmd 936/1414 148s
+  tcmmd 960/1414 151s
+  tcmmd 984/1414 155s
+  tcmmd 1008/1414 159s
+  tcmmd 1032/1414 163s
+  tcmmd 1056/1414 166s
+  tcmmd 1080/1414 170s
+  tcmmd 1104/1414 174s
+  tcmmd 1128/1414 178s
+  tcmmd 1152/1414 182s
+  tcmmd 1176/1414 186s
+  tcmmd 1200/1414 190s
+  tcmmd 1224/1414 194s
+  tcmmd 1248/1414 198s
+  tcmmd 1272/1414 202s
+  tcmmd 1296/1414 206s
+  tcmmd 1320/1414 210s
+  tcmmd 1344/1414 213s
+  tcmmd 1368/1414 216s
+  tcmmd 1392/1414 220s
+  tcmmd 1414/1414 224s
+tcmmd {'n': 1414, 'breast_mask_mismatch_vs_phase0': 0, 'A2_s100_max_abs_diff_vs_r2C': 0.0, 'h3_gamma_site': 3.0, 'h3_gamma_per_image_counts': {'0.5': 0, '0.75': 0, '1.0': 0, '1.5': 1, '2.0': 12, '3.0': 1401}}
+=== stage msynth 2026-10-04T14:20:54-07:00
+  iso p10 (333 images) 4s
+  iso p50 (600 images) 11s
+  iso full (990 images) 22s
+test_p10 {'A1_L5': (0.003141, 0.684), 'A2_L5': (0.003287, 0.645), 'DRreg_L5': (0.003194, 0.676), 'DRphys_L5': (0.003075, 0.69), 'DRphys1_L5': (0.003321, 0.654), 'A2_L5full': (0.003258, 0.643), 'DRphys_L5full': (0.003141, 0.677), 'A2_4b': (0.003406, 0.644), 'DRphys_4b': (0.003155, 0.678)}
+test_p50 {'A1_L5': (0.011003, 0.764), 'A2_L5': (0.01117, 0.757), 'DRreg_L5': (0.01125, 0.76), 'DRphys_L5': (0.011433, 0.753), 'DRphys1_L5': (0.011365, 0.754), 'A2_L5full': (0.011036, 0.76), 'DRphys_L5full': (0.011387, 0.754), 'A2_4b': (0.011798, 0.76), 'DRphys_4b': (0.011413, 0.755)}
+{
+ "reproduction": {
+  "A2_L5_W_nll": {
+   "r2a": 0.00328734078480801,
+   "phase_c": 0.00328734078480801,
+   "rel_diff": 0.0
+  },
+  "A2_L5_pxap": {
+   "r2a": 0.6445911232492916,
+   "phase_c": 0.6445911232492916,
+   "rel_diff": 0.0
+  },
+  "A1_L5_W_nll": {
+   "r2a": 0.0031405661112367303,
+   "phase_c": 0.0031405661112367303,
+   "rel_diff": 0.0
+  },
+  "A1_L5_pxap": {
+   "r2a": 0.6839075999290755,
+   "phase_c": 0.6839075999290755,
+   "rel_diff": 0.0
+  }
+ },
+ "guard": {
+  "DRreg_L5": {
+   "W_nll": 0.003193627427151253,
+   "W_nll_ratio": 0.971492655069459,
+   "W_nll_ratio_ci95": [
+    0.894734203466872,
+    1.0442062696374412
+   ],
+   "pxap": 0.6764618993679179,
+   "pxap_diff": 0.03187077611862632,
+   "pxap_diff_ci95": [
+    -0.0032349847611752133,
+    0.07308804414658983
+   ],
+   "Bx_nll": 0.2613538831435259,
+   "area_ratio_median": 0.8744980215896582,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "DRphys_L5": {
+   "W_nll": 0.003074542880861742,
+   "W_nll_ratio": 0.9352674645325231,
+   "W_nll_ratio_ci95": [
+    0.8400960294331706,
+    1.025313790447276
+   ],
+   "pxap": 0.6899452153856385,
+   "pxap_diff": 0.04535409213634689,
+   "pxap_diff_ci95": [
+    0.004341229485575174,
+    0.09167676984911066
+   ],
+   "Bx_nll": 0.26091784704420184,
+   "area_ratio_median": 0.7214054227971187,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "DRphys1_L5": {
+   "W_nll": 0.0033207122271632743,
+   "W_nll_ratio": 1.010151500723468,
+   "W_nll_ratio_ci95": [
+    0.9028623323623621,
+    1.125539390929508
+   ],
+   "pxap": 0.6540584134865347,
+   "pxap_diff": 0.009467290237243131,
+   "pxap_diff_ci95": [
+    -0.0395384012455357,
+    0.0556407122910173
+   ],
+   "Bx_nll": 0.2644228515000291,
+   "area_ratio_median": 0.8525275409598146,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "A2_L5full": {
+   "W_nll": 0.0032583466839051388,
+   "W_nll_ratio": 0.9911800744733058,
+   "W_nll_ratio_ci95": [
+    0.9642545282575445,
+    1.0190017283890895
+   ],
+   "pxap": 0.642971158523063,
+   "pxap_diff": -0.0016199647262286065,
+   "pxap_diff_ci95": [
+    -0.022084473037685216,
+    0.01606889618006574
+   ],
+   "Bx_nll": 0.25938410058626277,
+   "area_ratio_median": 0.5866575344314316,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "DRphys_L5full": {
+   "W_nll": 0.003141250732610282,
+   "W_nll_ratio": 0.9555598090490457,
+   "W_nll_ratio_ci95": [
+    0.8648052232174243,
+    1.0474431659808743
+   ],
+   "pxap": 0.6774975785514985,
+   "pxap_diff": 0.03290645530220693,
+   "pxap_diff_ci95": [
+    -0.013343957919061192,
+    0.08095460199131621
+   ],
+   "Bx_nll": 0.2509459608350245,
+   "area_ratio_median": 0.7116615136646328,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "A2_4b": {
+   "W_nll": 0.003405623536477765,
+   "W_nll_ratio": 1.0359812868250176,
+   "W_nll_ratio_ci95": [
+    0.9907046557405227,
+    1.1017795114263582
+   ],
+   "pxap": 0.643578214444381,
+   "pxap_diff": -0.0010129088049105617,
+   "pxap_diff_ci95": [
+    -0.02148063370826542,
+    0.016648174207910205
+   ],
+   "Bx_nll": 0.24682578657525187,
+   "area_ratio_median": 0.5916625545329591,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  },
+  "DRphys_4b": {
+   "W_nll": 0.0031545719599324023,
+   "W_nll_ratio": 0.9596120896594657,
+   "W_nll_ratio_ci95": [
+    0.8710061274890261,
+    1.054307804405225
+   ],
+   "pxap": 0.678110858554505,
+   "pxap_diff": 0.03351973530521346,
+   "pxap_diff_ci95": [
+    -0.012763166034759974,
+    0.08157066330210402
+   ],
+   "Bx_nll": 0.24586362825931488,
+   "area_ratio_median": 0.7253352358020296,
+   "pass_W_nll": true,
+   "pass_pxap": true,
+   "pass": true
+  }
+ }
+}
+=== stage real 2026-10-04T14:24:49-07:00
+  tcbis 50/361 8s
+  tcbis 100/361 15s
+  tcbis 150/361 24s
+  tcbis 200/361 32s
+  tcbis 250/361 40s
+  tcbis 300/361 48s
+  tcbis 350/361 57s
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+reproduction {'A1_L5_pxap': {'r2a': 0.2651560739992662, 'reference': 0.2651560739992662, 'abs_diff': 0.0}, 'A1_L5_cpm': {'r2a': 0.491764705882353, 'reference': 0.491764705882353, 'abs_diff': 0.0}, 'A1_L5_Bx_nll': {'r2a': 1.0137935049040163, 'reference': 1.0137935049040163, 'abs_diff': 0.0}, 'A1_L5_top1_hit': {'r2a': 0.4294478527607362, 'reference': 0.4294478527607362, 'abs_diff': 0.0}, 'A2_L5_pxap': {'r2a': 0.2704419021759342, 'reference': 0.2704419432366129, 'abs_diff': 4.106067869047436e-08}, 'A2_L5_cpm': {'r2a': 0.48, 'reference': 0.48, 'abs_diff': 0.0}, 'A2_L5_Bx_nll': {'r2a': 0.8914861243391553, 'reference': 0.8914855474899641, 'abs_diff': 5.768491911917195e-07}, 'A2_L5_top1_hit': {'r2a': 0.4171779141104294, 'reference': 0.4171779141104294, 'abs_diff': 0.0}}
+  tcmmd 200/1414 4s
+  tcmmd 400/1414 9s
+  tcmmd 600/1414 13s
+  tcmmd 800/1414 18s
+  tcmmd 1000/1414 22s
+  tcmmd 1200/1414 27s
+  tcmmd 1400/1414 31s
+{
+ "holm": {
+  "C1": {
+   "a": "DRphys_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    0.005707729928223287,
+    0.062407809004805796
+   ],
+   "p_boot": 0.014992503748125937,
+   "p_holm": 0.04497751124437781
+  },
+  "C2": {
+   "a": "DRphys_L5",
+   "b": "DRreg_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.004558093957856947,
+    0.045768179715683074
+   ],
+   "p_boot": 0.10794602698650675,
+   "p_holm": 0.18590704647676162
+  },
+  "C3": {
+   "a": "A2H3_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.000701419360743065,
+    0.01256425223144324
+   ],
+   "p_boot": 0.09295352323838081,
+   "p_holm": 0.18590704647676162
+  },
+  "C4": {
+   "a": "DRphys_4b",
+   "b": "DRphys_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    -0.024512905060285514,
+    -0.017344933853377403
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.00399800099950025
+  }
+ },
+ "pred": {
+  "P1": {
+   "gain": 0.03595811620172129,
+   "a": "DRphys_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    0.005707729928223287,
+    0.062407809004805796
+   ],
+   "p_boot": 0.014992503748125937,
+   "p_holm": 0.04497751124437781,
+   "holds": true,
+   "in_expected_range_0.03_0.08": true,
+   "seed_spread_abs_s0_s1": 0.07381868459462282,
+   "robust_vs_seed_spread": false,
+   "R1_refuted": false
+  },
+  "P2": {
+   "gain": 0.021940277768436156,
+   "a": "DRphys_L5",
+   "b": "DRreg_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.004558093957856947,
+    0.045768179715683074
+   ],
+   "p_boot": 0.10794602698650675,
+   "p_holm": 0.18590704647676162,
+   "holds": false,
+   "DRreg_minus_A2": 0.014017838433285135,
+   "DRreg_within_0.02_of_A2": true,
+   "R2_refuted": true
+  },
+  "P3": {
+   "rel_gain": 0.02117065002168128,
+   "a": "A2H3_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.000701419360743065,
+    0.01256425223144324
+   ],
+   "p_boot": 0.09295352323838081,
+   "p_holm": 0.18590704647676162,
+   "holds": false,
+   "smaller_than_DRphys_gain": true,
+   "R3_refuted": true
+  },
+  "P4": {
+   "Bx_nll_L5": 0.9306275652437888,
+   "Bx_nll_4b": 0.9097295355833522,
+   "rel_change": -0.02245584639969489,
+   "a": "DRphys_4b",
+   "b": "DRphys_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    -0.024512905060285514,
+    -0.017344933853377403
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.00399800099950025,
+   "area_ratio_L5": 0.3350853785835865,
+   "area_ratio_4b": 0.380283571925427,
+   "mean_p_on_lesion_px_L5": 0.16877227547726611,
+   "mean_p_on_lesion_px_4b": 0.17404449594702237,
+   "observed_lesion_fraction_Bx": 0.1849923889428487,
+   "pxap_L5": 0.3064000183776555,
+   "pxap_4b": 0.30701346529675333,
+   "holds": false,
+   "R4_refuted": false
+  },
+  "C5": {
+   "status": "not run: T-CDD images absent (manifests/cdd_cesm/t_cdd.csv image_present all False)"
+  }
+ },
+ "pxap_cc": {
+  "A1_L5": 0.2651560739992662,
+  "A2_L5": 0.2704419021759342,
+  "DRreg_L5": 0.28445974060921936,
+  "DRphys_L5": 0.3064000183776555,
+  "DRphys1_L5": 0.2325813337830327,
+  "DRphys_4b": 0.30701346529675333,
+  "A2_4b": 0.2676904377346281,
+  "A2H3_L5": 0.2761673330380987,
+  "A2H3pi_L5": 0.26702521424562886,
+  "blob": 0.08807212179544396
+ }
+}
+=== done 2026-10-04T14:52:06-07:00

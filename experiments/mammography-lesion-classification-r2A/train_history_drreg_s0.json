@@ -1,0 +1,174 @@
+{
+ "selection_set": "4,096 fixed balanced crops (seed 12345) from manifests/msynth/a2_train_val.csv (= A2's)",
+ "diagnostic_set": "the same centres under DR-phys always on (theta stream seed_off 99); diagnostic only",
+ "aug": "reg",
+ "p": 0.8,
+ "seed": 0,
+ "history": [
+  {
+   "nll": 0.23705719411373138,
+   "acc": 0.927490234375,
+   "mean_logit_pos": 5.675675392150879,
+   "mean_logit_neg": -1.4805018901824951,
+   "epoch": 0,
+   "minutes": 3.413554644584656,
+   "perturbed_nll": 0.36053764820098877,
+   "perturbed_acc": 0.833251953125
+  },
+  {
+   "nll": 0.10104136168956757,
+   "acc": 0.958740234375,
+   "mean_logit_pos": 5.798610687255859,
+   "mean_logit_neg": -6.141354560852051,
+   "epoch": 1,
+   "minutes": 6.749408300717672,
+   "perturbed_nll": 0.27099475264549255,
+   "perturbed_acc": 0.908203125
+  },
+  {
+   "nll": 0.11061500757932663,
+   "acc": 0.9501953125,
+   "mean_logit_pos": 6.374330997467041,
+   "mean_logit_neg": -7.237457275390625,
+   "epoch": 2,
+   "minutes": 10.070235347747802,
+   "perturbed_nll": 0.2947556674480438,
+   "perturbed_acc": 0.9033203125
+  },
+  {
+   "nll": 0.1278052181005478,
+   "acc": 0.935791015625,
+   "mean_logit_pos": 5.954980850219727,
+   "mean_logit_neg": -7.479187965393066,
+   "epoch": 3,
+   "minutes": 13.391714493433634,
+   "perturbed_nll": 0.3141244351863861,
+   "perturbed_acc": 0.893310546875
+  },
+  {
+   "nll": 0.10727950185537338,
+   "acc": 0.953125,
+   "mean_logit_pos": 6.36443567276001,
+   "mean_logit_neg": -8.302936553955078,
+   "epoch": 4,
+   "minutes": 16.7032985885938,
+   "perturbed_nll": 0.25092560052871704,
+   "perturbed_acc": 0.91650390625
+  },
+  {
+   "nll": 0.14131100475788116,
+   "acc": 0.93798828125,
+   "mean_logit_pos": 5.927210330963135,
+   "mean_logit_neg": -8.8287992477417,
+   "epoch": 5,
+   "minutes": 20.039912660916645,
+   "perturbed_nll": 0.2652970552444458,
+   "perturbed_acc": 0.91259765625
+  },
+  {
+   "nll": 0.13068227469921112,
+   "acc": 0.9423828125,
+   "mean_logit_pos": 6.956146240234375,
+   "mean_logit_neg": -8.668743133544922,
+   "epoch": 6,
+   "minutes": 23.366037845611572,
+   "perturbed_nll": 0.31495049595832825,
+   "perturbed_acc": 0.89697265625
+  },
+  {
+   "nll": 0.08662325888872147,
+   "acc": 0.965576171875,
+   "mean_logit_pos": 7.093306064605713,
+   "mean_logit_neg": -8.504016876220703,
+   "epoch": 7,
+   "minutes": 26.68387496471405,
+   "perturbed_nll": 0.255922794342041,
+   "perturbed_acc": 0.920166015625
+  },
+  {
+   "nll": 0.13554903864860535,
+   "acc": 0.942138671875,
+   "mean_logit_pos": 6.875301837921143,
+   "mean_logit_neg": -9.213822364807129,
+   "epoch": 8,
+   "minutes": 30.005110760529835,
+   "perturbed_nll": 0.3259243965148926,
+   "perturbed_acc": 0.90087890625
+  },
+  {
+   "nll": 0.17948079109191895,
+   "acc": 0.929931640625,
+   "mean_logit_pos": 6.370033264160156,
+   "mean_logit_neg": -9.414255142211914,
+   "epoch": 9,
+   "minutes": 33.32213241656621,
+   "perturbed_nll": 0.3521118462085724,
+   "perturbed_acc": 0.90478515625
+  },
+  {
+   "nll": 0.13836729526519775,
+   "acc": 0.946533203125,
+   "mean_logit_pos": 6.9973273277282715,
+   "mean_logit_neg": -9.707727432250977,
+   "epoch": 10,
+   "minutes": 36.65479740699132,
+   "perturbed_nll": 0.3279265761375427,
+   "perturbed_acc": 0.912353515625
+  },
+  {
+   "nll": 0.1449626386165619,
+   "acc": 0.9384765625,
+   "mean_logit_pos": 6.315644264221191,
+   "mean_logit_neg": -9.46025562286377,
+   "epoch": 11,
+   "minutes": 39.97603508234024,
+   "perturbed_nll": 0.2961840033531189,
+   "perturbed_acc": 0.91357421875
+  },
+  {
+   "nll": 0.18864139914512634,
+   "acc": 0.928955078125,
+   "mean_logit_pos": 6.467784881591797,
+   "mean_logit_neg": -9.951234817504883,
+   "epoch": 12,
+   "minutes": 43.29311575492223,
+   "perturbed_nll": 0.3386601209640503,
+   "perturbed_acc": 0.90869140625
+  },
+  {
+   "nll": 0.20972923934459686,
+   "acc": 0.92626953125,
+   "mean_logit_pos": 6.601513862609863,
+   "mean_logit_neg": -9.77746868133545,
+   "epoch": 13,
+   "minutes": 46.61393081347148,
+   "perturbed_nll": 0.34480375051498413,
+   "perturbed_acc": 0.90771484375
+  },
+  {
+   "nll": 0.20274518430233002,
+   "acc": 0.925048828125,
+   "mean_logit_pos": 6.4939680099487305,
+   "mean_logit_neg": -9.877954483032227,
+   "epoch": 14,
+   "minutes": 49.93010950088501,
+   "perturbed_nll": 0.34967920184135437,
+   "perturbed_acc": 0.906982421875
+  }
+ ],
+ "best": {
+  "nll": 0.08662325888872147,
+  "acc": 0.965576171875,
+  "mean_logit_pos": 7.093306064605713,
+  "mean_logit_neg": -8.504016876220703,
+  "epoch": 7,
+  "minutes": 26.68387496471405,
+  "perturbed_nll": 0.255922794342041,
+  "perturbed_acc": 0.920166015625
+ },
+ "gmic_load": {
+  "n_tensors": 120,
+  "missing": [],
+  "unexpected": []
+ }
+}

@@ -1,0 +1,4 @@
+purpose     = "M-SYNTH quantum-noise model from train dose pairs (design risk 1 check): exponent alpha of variance vs stored value, gain c100, dose-law check"
+expectation = "alpha near 1 confirms the linear domain; otherwise DR-phys uses the measured power law (logged deviation)"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_noise.py"

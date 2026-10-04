@@ -1,0 +1,4 @@
+purpose     = "S0 mechanism exposure on A2: stress test (P0 a-c, R0), per-component deltas, calcification probe (P0 d)"
+expectation = "pre-registered in design A.toml; identity reproduces Phase C A2_L5 test_p10"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_s0.py"

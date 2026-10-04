@@ -1,0 +1,4 @@
+purpose     = "S0 per image x condition (identity, 8 full Phi draws, 7 components x 8 draws) on test_p10: W/Bx NLL sums, p sums, top-N, median lesion/background FCN logit"
+expectation = "A2_L5 maps; scored with the round-1 metric code"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_s0.py"

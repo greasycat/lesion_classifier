@@ -1,0 +1,4 @@
+purpose     = "drreg_s0: per-epoch train_val selection NLL/accuracy (unperturbed, chooses the checkpoint) and the perturbed diagnostic NLL"
+expectation = "selection NLL far below 0.693 (A2 best 0.088 at epoch 4); perturbed curve is a diagnostic only"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_train.py"

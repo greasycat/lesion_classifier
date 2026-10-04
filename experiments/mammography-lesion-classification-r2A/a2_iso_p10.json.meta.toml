@@ -1,0 +1,4 @@
+purpose     = "A2 L4->L5 isotonic at p10, refit on a2_cal_p10 from the saved r2C A2 logits (unperturbed)"
+expectation = "identical rule to Phase C (c_msynth_eval cal_pass); reproduces A2_L5 test_p10"
+created     = 2026-10-04
+produced_by = "scripts/r2a/a_s0.py"
