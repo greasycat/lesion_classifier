@@ -1,0 +1,232 @@
+framing    = "mechanism"
+hypothesis = "The M-SYNTH-to-real localization gap of the A2 lesion map is substantially caused by the image-formation chain (intensity transfer curve, detector MTF/noise, pixel pitch/scale, vendor high-frequency enhancement). So (i) pushing M-SYNTH test through that chain reproduces the real-data failure signature in silico, (ii) training A2 under physics-shaped randomization of that chain (DR-phys) raises T-CBIS CC PxAP over both A2 and a matched generic randomization (DR-reg), and (iii) a calibrator fit only on physics-perturbed M-SYNTH cal lowers real Bx NLL."
+model      = """Arm A is target-free. Every net is the A2 recipe: round-1 centre-pixel FCN with the NYU GMIC local-net trunk, the C1b r9 data and C2 train_val selection, 1:1 class-conditionally uniform sampling, the analytic log-prior shift, bilinear stitch. Arm A changes only (a) what the training crops pass through, (b) how real images are mapped at test time and (c) the data the isotonic calibrator is fit on. A2 is the shared Phase-C prerequisite and is not re-specified here.
+
+Stage S0, mechanism exposure. No training; inference only on A2.
+  Physics stress test of M-SYNTH test_p10. Apply K = 8 fixed draws (seeded) of the forward chain Phi_theta defined below, plus the identity, to every test_p10 image and its exact mask. Score A2 L5 under the unchanged Phase-0 metric code. Measure:
+  - PxAP and Bx NLL against the unperturbed value;
+  - the PxAP gradient over M-SYNTH breast density;
+  - median lesion and background logit shift (round-1 FCN-shrinkage diagnostic);
+  - median area ratio.
+  Calcification probe. Insert synthetic calcification-like specks into lesion-free M-SYNTH test images: Gaussian discs of 0.15-0.4 mm, 5-15 per cluster within 10 mm, contrast drawn to match 1-3x the local quantum-noise sigma. Measure the A2 map's max-p at clusters vs matched background locations, with and without Phi_theta (in particular the unsharp-mask component). Labels are synthetic; no real data.
+  This stage tests whether the physics chain can produce the real signature at all (Phase 0: PxAP 0.68 to 0.265; density 1 to 4 gradient 0.51 to 0.16; Bx mean p 0.026 vs 0.185; T-CMMD calcification preference).
+
+Forward chain Phi_theta. Applied per training crop, or per stress-test image, in physical order:
+  (1) Resolution/scale: anatomy scale jitter of +/-15% (covers spacing uncertainty and the >9 mm under-coverage), then acquisition-pitch emulation. Down-sample to a pitch drawn from U(0.05, 0.10) mm with anti-aliasing, then back to 0.085 mm. The mask is warped with the image, and the centre label is re-read after the warp.
+  (2) Detector, in the linear stored-value domain:
+    - Gaussian MTF blur, sigma U(0, 2) px.
+    - Quantum noise with variance proportional to the local signal at a relative dose U(0.2, 1.0): added variance k*v*(1/d - 1), with k estimated once from M-SYNTH flat-region dose pairs (lesion-absent images are identical across lesion settings, so the dose-20..100 pairs give k without any real data).
+    - Additive electronic noise.
+    - Low-amplitude fixed-pattern structure noise, p = 0.3.
+  (3) Processing, monotone and polarity-preserving (the plan's polarity fact holds):
+    - T(v) = [log(1 + v/s) / log(1 + vmax/s)]^gamma, with s log-uniform over 4 decades (linear to strong log) and gamma U(0.5, 2.0). This is Moriakov's (C - log(raw+1))^gamma family written in M-SYNTH's polarity.
+    - Random window/level clipping of 0-2% tails.
+    - Film-like sigmoid H&D curve, p = 0.3 (CBIS).
+    - Unsharp-mask / multi-scale contrast enhancement, p = 0.5: radius U(1, 8) mm, amount U(0, 1.5).
+    - 8-bit quantization, p = 0.5.
+  (4) Per-image breast standardisation recomputed after Phi_theta. The breast mean/std under the drawn theta is taken from an 8x-downsampled copy of the whole image, and crops are read with a 96 px margin so the blur and unsharp-mask kernels see real context.
+
+Nets. All share A2's seed, init, schedule, sampler and selection; only the augmentation differs:
+  - A2: reference, no new augmentation.
+  - DR-reg: SyntheX regular DR, i.e. Gaussian noise sigma U(0.005, 0.1) x range, gamma U(0.7, 1.3), random 90% crop rescaled to 256 (scale 1.0-1.11). This is the matched generic control.
+  - DR-phys: Phi_theta applied with probability 0.8 per crop, identity otherwise.
+  - DR-phys seed 1: variance only, not a contrast.
+  - Optional, last, dropped first if over budget: DR-phys+strong (SyntheX strong DR without inversion).
+
+Test-time harmonizer H3 (plan 1a, applied to A2 only):
+  - Raw-equivalent r = exp(C - x^(1/gamma)) - 1 on the [0, 1]-normalised real breast pixels, re-standardised.
+  - gamma comes from the grid {0.5, 0.75, 1, 1.5, 2, 3}, chosen per site by matching the breast-pixel skewness and kurtosis of P-pool images to M-SYNTH train. It uses the P-CBIS pool for T-CBIS and the P-CMMD pool for T-CMMD, and never test.
+  - A per-image variant (gamma matched on the image's own histogram, no cross-image statistics) is a sensitivity only.
+  - Sanity check: apply the forward chain at the selected gamma to M-SYNTH test, then H3; M-SYNTH PxAP must return to within 5%.
+
+Calibration 4b (shift-aware, target-free):
+  - Isotonic on the stitched-map logit histogram (4,096 bins), pooled over M-SYNTH cal (full prevalence) under the identity plus the same K = 8 fixed Phi_theta draws used for stress testing (Tomani-style perturbed calibration set; Gong-style multiple domains pooled into one map, so no target statistic is needed to choose a domain).
+  - Then the declared analytic shift to image prevalence 1 (pi_t_pix = f_pix = 0.01554), as in Phase 0.
+  - Applied to DR-phys (primary) and A2 (secondary). The plain L5 isotonic (unperturbed cal) is kept for every net as the comparator.
+
+No real label is read, and no real lesion mask is read, except the frozen test masks at scoring time. The arm touches no INbreast or CBIS Mass-Train labels, so it keeps the synthetic-only claim."""
+added_parameters = 2
+# 1. H3 gamma per site (a 1-D grid choice on unlabelled P-pools). It buys an inverse of the processing curve at test time.
+# 2. 4b isotonic map (one monotone, nonparametric map replacing the L5 isotonic; same family, different fit data). It buys calibration that already contains the physics-shift logit shrinkage.
+# Declared, never fitted on any real data: the Phi_theta ranges (scale, pitch, MTF sigma, dose, noise mix, s, gamma, W/L, sigmoid p, unsharp radius/amount, quantization p) and K = 8 stress draws. The noise gain k is estimated once from M-SYNTH dose pairs. Each net has the same parameter count as A2.
+metric     = """Mandated and frozen (Phase 0 protocol.toml v1; plan Fixed decisions; source_of_truth Protocol 2-3).
+Primary localization, T-CBIS CC:
+  - PxAP pooled over breast pixels of lesion images on the common 0.085 mm frame, with the chance lesion-pixel fraction (0.0130) reported next to it;
+  - mean per-image pixel AUROC;
+  - top-1 hit (argmax inside the mask dilated by 2 mm);
+  - FROC, NMS at 7.5 mm, sensitivity at 0.125-4 FP per lesion image, CPM over 0.25-4, labelled an upper bound;
+  - 7 mis-sized-mask CC images excluded; the rescaled-mask variant is a sensitivity check.
+Real calibration (labelled approximate): Bx (mask box dilated 8 mm, AND breast) NLL, Brier, ACE15; mean p vs observed lesion fraction; p<0.1 logit-axis reliability; W NLL; median area ratio.
+Presence:
+  - T-CDD CC AUROC, top-N mean (5 mm disc, N = 10,871 px), max pixel secondary. Co-primary in the plan, but blocked until the CDD-CESM images download.
+  - T-CMMD CC AUROC, labelled 'mass vs calcification preference', not presence (Phase 0 post hoc).
+Strata: radius <=7.5 / 7.5-10 / >10 mm, margin spiculated vs other, density 1-4. MLO and all-view are secondary.
+In-silico guard (plan; Mehrtash): M-SYNTH test_p10 W NLL, Bx NLL and PxAP for every net and calibrator.
+Added (declared as additions, mandated metrics still reported): the S0 stress-test deltas (relative PxAP drop, density slope, logit shift) and the calcification-probe max-p ratio. Both are in-silico only."""
+protocol   = """Source authors' tests first:
+  - Shen 2019 image level: AUROC, 2,000 patient-level bootstrap replicates, paired DeLong.
+  - Mehrtash 2020 map calibration: W and Bx NLL, Brier, ACE.
+  - Pixel and lesion metrics: paired patient-level bootstrap of the difference, 2,000 replicates, seed 0, the same code path as p0_eval.py.
+  - SyntheX design principle: every contrast compares nets on identical real images with all else held fixed, and differs in exactly one factor.
+
+Pre-registered primary contrasts. Holm over this family at alpha 0.05, all on T-CBIS CC:
+  - C1: DR-phys L5 vs A2 L5, PxAP.
+  - C2: DR-phys L5 vs DR-reg L5, PxAP. This is the 'physics-shaped, not just more augmentation' test.
+  - C3: A2+H3 vs A2, PxAP.
+  - C4: DR-phys 4b vs DR-phys L5, Bx NLL.
+  When T-CDD images arrive, C5 (DR-phys vs A2, T-CDD CC presence AUROC, DeLong) is added. The 5-member family is declared now, and the CBIS verdicts are reported both before and after C5 is added.
+
+One pre-declared variant per contrast:
+  - DR-phys seed 0 is primary; seed 1 only gives the seed spread, and the DR-phys vs A2 delta must exceed that spread to be called robust.
+  - No variant is chosen on any test set. Checkpoints are chosen on the M-SYNTH train_val slice of 40 train phantoms, using unperturbed NLL, the same rule as A2. The perturbed train_val curve is logged as a diagnostic only.
+
+Stage order (frozen before any arm-A result is seen):
+  - S0, stress test and calcification probe on A2.
+  - Then H3.
+  - Then train DR-reg, DR-phys s0, DR-phys s1 (and the optional strong variant).
+  - Then L5 and 4b calibration on M-SYNTH cal.
+  - Then the in-silico guard.
+  - Then real scoring.
+
+In-silico guard (plan): each net and calibrator vs A2 L5 on M-SYNTH test_p10. W NLL no more than 10% worse, and PxAP no more than 0.02 lower, by paired phantom bootstrap point estimate. A guard failure is reported. It removes that variant from 'winner' status, but its real numbers are still reported. No replacement variant is drawn.
+
+Secondary, directional, not in Holm:
+  - DR-phys - A2 PxAP gain larger in density 3-4 than in 1-2 (bootstrap of the interaction);
+  - DR-phys T-CMMD AUROC above A2's (DeLong);
+  - the margin and >10 mm strata;
+  - MLO and all-view.
+
+Compute on one RTX 3090, AMP, uv run:
+  - DR-reg, DR-phys s0 and DR-phys s1 at about 0.7 GPU-h each = 2.1 GPU-h.
+  - S0 stress test (test_p10 x 9 conditions) plus calcification probe = about 0.25 GPU-h.
+  - 4b perturbed-cal inference (900 cal images x 9 conditions x 2 nets) = about 0.35 GPU-h.
+  - Real and M-SYNTH re-inference of 5 maps (A2+H3, DR-reg, DR-phys s0/s1, A2 reference rescoring) = about 0.4 GPU-h.
+  - Subtotal about 3.1 GPU-h. The optional DR-phys+strong adds 0.7, for about 3.8 in total.
+  - The A2 build (Phase C, about 0.8 GPU-h) is a prerequisite shared with arm B and is excluded.
+  - The CPU augmentation pipeline must be profiled on 2,000 crops before the first net runs. If it is too slow (GPU utilisation under 50%), crops are pre-rendered at 4 theta draws per memmap tile instead of per crop, and that change is logged."""
+predicts   = """Support for the mechanism requires all of the following.
+P0, reproduction (S0):
+  - The stress chain lowers A2 L5 test_p10 PxAP by at least 25% relative, averaged over the 8 draws.
+  - The drop is larger in the two densest M-SYNTH density classes than in the two least dense ones (same sign as the real gradient).
+  - Lesion logits shrink relative to background, so the median area ratio falls below the unperturbed value.
+  - The calcification probe's max-p ratio (cluster vs background) rises under the unsharp-mask component by at least 2x.
+P1 (C1): DR-phys beats A2 on T-CBIS CC PxAP, Holm p < 0.05, with an expected gain of +0.03 to +0.08 absolute (about 15-30% relative). No parity with M-SYNTH (SyntheX did not reach real-data parity at matched data size).
+P2 (C2): DR-phys beats DR-reg on T-CBIS CC PxAP, Holm p < 0.05. DR-reg itself is within +/-0.02 of A2.
+P3 (C3): A2+H3 raises T-CBIS CC PxAP over A2 by at least 15% relative (Holm p < 0.05). The H3 gain is smaller than the DR-phys gain, because one fixed inverse curve cannot cover film and per-case processing.
+P4 (C4): 4b lowers real Bx NLL vs L5 on DR-phys by at least 15% (Holm p < 0.05), with mean Bx p rising toward the observed fraction. The median area ratio rises but stays below 0.5, because the coverage and outline coarseness parts are not physics. PxAP and AUROC are unchanged (monotone map), and the M-SYNTH test_p10 W NLL guard holds.
+Secondary, directional:
+  - The DR-phys gain is larger in density 3-4 than in density 1-2.
+  - T-CMMD AUROC rises toward or above 0.5 (less calcification firing).
+  - The spiculated-other gap does not shrink.
+  - When T-CDD arrives, the DR-phys gain in presence AUROC there is larger than its CBIS PxAP gain in relative terms (processed FFDM sits further from raw than film does)."""
+refuted_by = """R0, the mechanism is not the gap: the S0 stress chain lowers A2 test_p10 PxAP by less than 10% relative, or it shows no density dependence. A2 would then already be nearly invariant to the physics family, and the real 0.68-to-0.265 gap must be content (lesion morphology, real anatomical backgrounds, size), which favours arm B's framing. In that case P1-P2 are still run and reported, but the arm's claim is withdrawn, not rescued.
+R1: the DR-phys - A2 PxAP paired-difference CI includes 0 or is negative. Physics randomization does not transfer.
+R2: the DR-phys - DR-reg PxAP CI includes 0 or favours DR-reg. Any gain is generic augmentation, not physics-shaped, and the 'physics-shaped' claim is refuted even if P1 holds.
+R3: A2+H3 does not raise PxAP (CI includes 0). The intensity curve is not a deterministic, invertible part of the gap.
+R4: 4b does not lower real Bx NLL (CI includes 0), or it lowers it only by failing the M-SYNTH W NLL guard. The real under-prediction is not the physics-shift logit shrinkage.
+R5, signature contradiction: the DR-phys gain is concentrated in density 1-2 rather than 3-4, or T-CMMD AUROC falls further. Then gains, if any, do not come through the proposed curve/enhancement pathway.
+Guard failure: DR-phys exceeds +10% W NLL or loses more than 0.02 PxAP on M-SYNTH test_p10. Real gains are then reported but cannot be claimed as a non-regressing mitigation."""
+expected_failure = """The baseline A2 should fail where the real image-formation chain departs most from M-SYNTH's raw linear, a-Se chain. Signatures from Phase 0 A1 L5, which A2 inherits:
+  - PxAP falls monotonically with density (0.51 / 0.32 / 0.18 / 0.16 at density 1-4). A transfer-curve mismatch distorts lesion-vs-background contrast as a function of local background level, so it bites hardest in dense breasts.
+  - Systematic under-prediction on real lesions (Bx mean p 0.026 vs observed 0.185; 0 of 8 low-p bins in band; area ratio 0.245). This is the real analogue of round-1's FCN logit shrinkage.
+  - T-CMMD AUROC below 0.5 (0.288). Vendor edge enhancement turns calcifications into the high-contrast compact blobs the net treats as masses.
+DR-phys should repair mainly the density-3/4 cells and the T-CMMD inversion.
+What the arm itself is expected NOT to fix, pre-registered as its own failure:
+  - the >10 mm stratum, where the blob floor (0.382) beats A1 (0.282) and scale jitter only partly helps;
+  - the spiculated (0.371) vs other (0.229) margin gap, since physics cannot synthesise non-spiculated morphology that M-SYNTH lacks;
+  - the absolute real Bx calibration, which stays far from in-silico values because outline coarseness and real prevalence are not physics.
+If S0 shows the stress chain cannot reproduce at least 25% of the PxAP drop, the arm expects to fail across the board."""
+risks      = """1. Polarity and linearity of M-SYNTH stored values. The plan's measured fact is that the lesion is brighter and air is 0, with a heavy-tailed linear range. If the stored value is not proportional to detector signal, the 'linear domain' noise model and the log/gamma family are mis-placed. Mitigation: a cheap check estimates the quantum-noise variance vs mean from M-SYNTH dose pairs before any training. Linear-in-mean variance confirms the domain; otherwise noise is injected after a variance-stabilising transform, and the change is logged.
+2. Identifiability between C1 and C2. DR-phys includes scale jitter and noise that DR-reg partly shares, and DR-phys also has more distinct operations. C2 isolates 'physics shape' only up to augmentation strength. The S0 per-component stress deltas (computed for each component of Phi_theta alone on A2) are reported, so it is visible which component carries the effect. No per-component retraining is in budget.
+3. Power. T-CBIS CC has 163 scored images / 156 patients. The Phase-0 paired PxAP difference CIs were about +/-0.05, so a +0.03 gain may not reach significance. Holm over 4 (later 5) contrasts tightens this further. A null C1 with a positive point estimate is reported as underpowered, not as support.
+4. In-silico guard. Strong processing randomization may cost M-SYNTH W NLL (SyntheX: strong DR can hurt). DR-phys uses p = 0.8 with an identity branch to limit this. A guard failure is reported, not tuned away.
+5. Unsharp-mask and quantization components rest on no dossier evidence (a lit gap). If they drive the effect, the mechanism claim rests on an undocumented processing assumption.
+6. 4b only helps if the perturbation family covers the real shift (synthesis, calibration moderator). The real Bx labels are approximate, so a Bx NLL change partly measures CBIS outline coarseness.
+7. T-CDD blocked: the co-primary presence endpoint, and the 'larger gain on processed FFDM' prediction, cannot be tested until CDD-CESM downloads. T-CMMD cannot stand in, because it measures calcification preference.
+8. CPU throughput: per-crop whole-image standardisation and 96 px margins raise I/O. Round 1 already needed a memmap. The fallback (pre-rendered draws) reduces randomization diversity.
+9. Seed variance: with one extra seed only, a DR-phys vs A2 difference smaller than the seed spread is not called robust.
+10. GPU contention with the user's behaviour study. Jobs queue and never touch round-1 checkpoints or preds."""
+rationale  = """Mechanism framing starts from how a clinical image is formed: M-SYNTH is 'For Processing' raw a-Se output, while CBIS is film and CMMD/CDD are vendor-processed. The first experiment (S0) therefore asks whether that chain alone, applied to M-SYNTH, reproduces the real failure signature (PxAP drop, density gradient, logit shrinkage, calcification firing). Only then does the arm intervene, with matched controls (DR-reg, H3), so each contrast isolates one factor in the SyntheX design."""
+evidence   = [
+  "lit/synthesis.md -> 'What the round-1 context implies' item 2: M-SYNTH/VICTRE is 'For Processing' (Marshall & Bosmans 2022); CMMD is for-presentation; CBIS is digitized film; Moriakov 2023 processing model raw -> (C - log(raw+1))^gamma, vendor processing undisclosed",
+  "lit/synthesis.md -> Convergence stream A: SyntheX realistic simulation + strong DR on a par with CycleGAN and real training; SynthSeg contrast/resolution randomization; mammography detector physics (Mackenzie 2012 MTF/NPS conversion; Badal 2021 a-Se blur, electronic noise, grid) never used for DL",
+  "lit/synthesis.md -> Disclosed contradictions: realism vs Tobin, with subtle masses on SyntheX's side ('keep physics realistic and randomize around it'); calibration fix under shift works if the perturbation family covers the real shift, and processing/detector differences are well characterised",
+  "lit/synthesis.md -> Convergence stream D: Tomani perturb-then-calibrate; Gong multiple calibration domains; none tested on dense maps or mammography",
+  "lit/synthesis.md -> Gap map: no physics-informed detector/processing emulation used as DL augmentation in mammography; no transfer of pixel-level calibration from synthetic to real",
+  "lit/source_of_truth.md -> SyntheX regular DR (noise sigma 0.005-0.1, gamma 0.7-1.3, 90% crop) and strong DR list; finding that ADDA + strong DR deteriorated; scope limit that bone/metal contrast exceeds soft-tissue mass contrast",
+  "lit/source_of_truth.md -> Protocol 1-5: baseline is the unadapted round-1 arm; task-matched localization/presence metrics; Shen bootstrap/DeLong; no test-set fitting; real calibration measured, not inferred (Ovadia)",
+  "lit/literature_matrix.md -> section 3: Mackenzie 2012 (linearize, MTF blur, electronic/quantum/structure noise); Moriakov 2023 processing model; Verboom 2024 raw+processed mixing; Marshall & Bosmans 2022",
+  "lit/literature_matrix.md -> section 5: Ovadia 2019 TS ECE rises with shift; Tomani 2021 perturbation; Gong 2021 multi-domain calibration",
+  "lit/literature_matrix.md -> section 1: SyntheX no real-data parity claim at matched size (plan 1b note on d6229718b5c2)",
+  "round-2/plan.md -> Fixed decisions (A2 base, P-pools, train_val selection, Holm, in-silico guard); Phase 1a H3 and polarity fact; Phase 1b DR-reg / DR-phys / strong; Phase 4b",
+  "experiments/mammography-lesion-classification-r2-phase0/README.md -> frozen protocol, A1 L5 T-CBIS CC PxAP 0.265, density strata 0.51-0.16, Bx mean p 0.026 vs 0.185, area ratio 0.245, T-CMMD AUROC 0.288 with calcification post hoc, >10 mm blob 0.382 vs 0.282, margin 0.371 vs 0.229",
+  "experiments/mammography-lesion-classification-r1A/README.md -> A recipe (NYU trunk, centre target, 1:1 uniform sampling, 15 epochs, best epoch 2, about 35 min); FCN-vs-crop logit shrinkage (lesion -1.18, background +0.59); M-SYNTH test_p10 W NLL 0.00314, Bx NLL 0.256, PxAP 0.684"
+]
+lit_gaps   = [
+  "Vendor processing beyond Moriakov's illustrative log+gamma model is not in the dossier. In particular, the multi-scale contrast enhancement / unsharp masking that DR-phys randomizes (the proposed cause of T-CMMD calcification firing) has no dossier entry, nor do typical radius/amount ranges. The component rests on an undocumented assumption.",
+  "Whether M-SYNTH stored DICOM values are linear in detector signal, offset, or already inverted is not in the dossier. The plan notes only polarity and a heavy-tailed linear range. The placement of the quantum-noise model and the processing family depends on it.",
+  "Numerical MTF/NPS ranges for the M-SYNTH a-Se detector, the DDSM film digitizers and the GE/Hologic/Siemens detectors behind CMMD and CDD-CESM: Mackenzie 2012 and Badal 2021 are abstract-only, so the DR ranges are declared, not sourced.",
+  "Film H&D (sigmoid) curve parameters for DDSM film/digitizer combinations are not in the dossier; the film-like sigmoid branch uses arbitrary ranges.",
+  "Whether M-SYNTH phantoms contain microcalcifications is not stated in the dossier. This is needed to interpret the calcification probe and the T-CMMD inversion.",
+  "No dossier evidence on domain-randomization effect sizes for low-contrast soft-tissue lesions; SyntheX's scope limit says untested. The +0.03 to +0.08 PxAP expectation is extrapolated.",
+  "Tomani 2021 perturbation specifics (perturbation strength schedule, whether the perturbed set is pooled with clean data) and Gong 2021 domain clustering at test time are summarised only at the abstract level in the dossier. 4b pooling is a design choice, not a reproduction.",
+  "Data gap, not literature: CDD-CESM low-energy images are still not downloadable (Faspex HTTP 500), so the co-primary T-CDD presence contrast C5 and the 'larger gain on processed FFDM' prediction cannot be scored."
+]
+
+[data]
+msynth_train     = "manifests/msynth/train.csv plus the r9 train phantoms from Phase C1b (A2 recipe), minus the 40-phantom train_val slice"
+msynth_train_val = "40 train phantoms (Phase C2); checkpoint selection only, unperturbed NLL"
+msynth_cal       = "manifests/msynth/cal*.csv (+ r9 cal); L5 isotonic (unperturbed) and 4b isotonic (identity + 8 fixed Phi_theta draws); never used for selection"
+msynth_test      = "test_p10 for the in-silico guard and the S0 stress test; lesion-free test images for the calcification probe"
+real_pools       = "P-CBIS (CBIS Mass-Train, labels never read, patient-disjoint from Mass-Test) and P-CMMD (adapt half); used ONLY to pick the H3 gamma per site from a 6-point grid by breast-pixel skewness/kurtosis matching. No BN statistics, no priors, no images in training."
+real_test        = "T-CBIS CC (primary, 163 scored images / 156 patients / 170 lesions); T-CBIS MLO and all-view (secondary); T-CMMD CC (mass vs calcification preference, secondary); T-CDD CC (co-primary presence, blocked until download)"
+frame            = "common 0.085 mm frame from acore.real_preprocess with corrected DDSM spacing (Phase 0 protocol.toml v1), unchanged"
+real_labels_touched = "none outside the frozen test masks at scoring time; synthetic-only claim retained"
+
+[training]
+base            = "A2 recipe (Phase C): NYU GMIC local-net trunk, centre-pixel target at (144,144), 1:1 class-conditionally uniform sampling, AdamW (head 1 epoch at 1e-4, then all layers 3e-5 cosine), AMP, batch 64, 67,200 crops/epoch, up to 15 epochs, train_val selection"
+runs            = ["DR-reg seed 0", "DR-phys seed 0 (primary)", "DR-phys seed 1 (variance)", "DR-phys+strong seed 0 (optional, last)"]
+dr_reg          = "SyntheX regular: Gaussian noise sigma U(0.005,0.1) x range; gamma U(0.7,1.3); random 90% crop rescaled (scale 1.0-1.11)"
+dr_phys_order   = "scale jitter +/-15% -> pitch emulation U(0.05,0.10) mm -> MTF blur sigma U(0,2) px -> quantum noise at dose U(0.2,1.0) + electronic + structure (p 0.3) -> T(v)=[log(1+v/s)/log(1+vmax/s)]^gamma, s log-uniform 4 decades, gamma U(0.5,2.0) -> W/L tail clip 0-2% -> film sigmoid p 0.3 -> unsharp mask p 0.5 (radius U(1,8) mm, amount U(0,1.5)) -> 8-bit quantization p 0.5 -> breast standardisation recomputed from 8x-downsampled whole image"
+dr_phys_prob    = 0.8
+crop_margin_px  = 96
+label_rule      = "mask warped with the image; centre label re-read after the geometric step; intensity steps never change the label"
+noise_gain_k    = "estimated once from M-SYNTH lesion-absent dose pairs (images identical across lesion settings); no real data"
+profiling_gate  = "profile 2,000 DR-phys crops before training; if GPU utilisation is under 50%, pre-render 4 theta draws per memmap tile and log the change"
+runner          = "uv run; 1x RTX 3090; never touches round-1 checkpoints or preds; outputs under experiments/mammography-lesion-classification-r2A/"
+
+[harmonizer]
+h3_formula      = "r = exp(C - x^(1/gamma)) - 1 on [0,1]-normalised breast pixels, then breast standardisation"
+h3_gamma_grid   = [0.5, 0.75, 1.0, 1.5, 2.0, 3.0]
+h3_gamma_fit    = "per site on P-pool breast-pixel skewness and kurtosis vs M-SYNTH train; never on test"
+h3_sensitivity  = "per-image gamma from the image's own histogram (no cross-image statistics)"
+h3_sanity       = "forward chain at the chosen gamma on M-SYNTH test then H3: PxAP within 5% of unperturbed"
+applies_to      = "A2 only (contrast C3)"
+
+[calibration]
+l5              = "isotonic on unperturbed M-SYNTH cal stitched-map logit histogram (4,096 bins), then analytic shift to image prevalence 1, pi_t_pix = 0.01554 (Phase 0 convention)"
+shift_aware_4b  = "isotonic on the pooled histogram of M-SYNTH cal under identity + the same 8 fixed Phi_theta draws used in S0, then the same analytic shift; fit on M-SYNTH cal only; no target data"
+applied_to      = ["DR-phys seed 0 (primary, C4)", "A2 (secondary)"]
+monotone_check  = "PxAP and AUROC unchanged by 4b vs L5 (verified)"
+
+[guard]
+reference       = "A2 L5 on M-SYNTH test_p10 (paired phantom bootstrap, 2,000 replicates)"
+w_nll           = "no more than +10% vs A2"
+pxap            = "no more than 0.02 below A2"
+also_reported   = "Bx NLL, median area ratio, for every net and for 4b"
+on_failure      = "report; the variant loses winner status; no replacement variant is drawn"
+
+[stages]
+order = ["S0 stress test + calcification probe on A2 (pre-registered P0/R0)", "H3 gamma on P-pools + sanity", "train DR-reg, DR-phys s0, DR-phys s1 (+ optional strong)", "L5 and 4b calibration on M-SYNTH cal", "in-silico guard", "real scoring on the frozen Phase-0 code path", "Holm over C1-C4 (C5 when T-CDD arrives)"]
+
+[holm]
+family = ["C1 DR-phys vs A2, T-CBIS CC PxAP", "C2 DR-phys vs DR-reg, T-CBIS CC PxAP", "C3 A2+H3 vs A2, T-CBIS CC PxAP", "C4 DR-phys 4b vs DR-phys L5, T-CBIS CC Bx NLL", "C5 DR-phys vs A2, T-CDD CC presence AUROC (DeLong), added when the images arrive"]
+alpha  = 0.05
+
+[budget]
+gpu_hours_core     = 3.1
+gpu_hours_optional = 0.7
+excluded           = "A2 build (Phase C, about 0.8 GPU-h), shared with arm B"
+breakdown          = "3 nets x 0.7 = 2.1; S0 stress + probe 0.25; 4b perturbed-cal inference 0.35; real + M-SYNTH re-inference of 5 maps 0.4"
+
+# lit_gaps: ["Vendor processing beyond Moriakov's illustrative log+gamma model is not in the dossier. In particular, the multi-scale contrast enhancement / unsharp masking that DR-phys randomizes (the proposed cause of T-CMMD calcification firing) has no dossier entry and no typical parameter ranges.","Whether M-SYNTH stored DICOM values are linear in detector signal, offset, or already inverted is not in the dossier (the plan notes only polarity and a heavy-tailed linear range). The placement of the quantum-noise model and the processing family depends on it.","Numerical MTF/NPS ranges for the M-SYNTH a-Se detector, the DDSM film digitizers and the CMMD/CDD-CESM vendor detectors: Mackenzie 2012 and Badal 2021 are abstract-only, so the DR ranges are declared, not sourced.","Film H&D (sigmoid) curve parameters for DDSM film/digitizer combinations are not in the dossier.","Whether M-SYNTH phantoms contain microcalcifications is not stated in the dossier. This is needed to interpret the calcification probe and the T-CMMD inversion.","No dossier evidence on domain-randomization effect sizes for low-contrast soft-tissue lesions (SyntheX scope limit), so the +0.03 to +0.08 PxAP expectation is extrapolated.","Tomani 2021 perturbation-schedule details and Gong 2021 test-time domain assignment are summarised only briefly in the dossier. 4b's pooled-isotonic form is a design choice, not a reproduction.","Data gap: CDD-CESM low-energy images are still not downloadable (Faspex HTTP 500), so the co-primary T-CDD presence contrast C5 and the 'larger gain on processed FFDM' prediction cannot be scored."]

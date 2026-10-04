@@ -1,0 +1,156 @@
+framing    = "baseline"
+hypothesis = "A2's deficit on real mammograms comes from target statistics. Swapping its synthetic backgrounds for real ones (M-SYNTH lesion signals inserted into unlabelled P-pool images, centre-pixel 1:1 sampling kept) and its M-SYNTH BN statistics for each site's P-pool statistics (AdaBN) should raise T-CBIS CC PxAP by at least 15% relative over A2, with the gain concentrated in dense breasts (density 3-4). Unlabelled EM prior re-estimation (4a) cannot fix real calibration, because the real lesion-pixel prior is not shifted. Only a 2-parameter per-site affine fit on a labelled, patient-disjoint Mass-Train slice (4c) brings the median area ratio into [0.5, 2]."
+model      = """Base = A2: the round-1 centre-pixel FCN trained by the A1 recipe plus the Phase C carry-overs (C1b r9 in train/cal, C2 selection on train_val), with the L5 calibration (isotonic on M-SYNTH cal, then the analytic log-prior shift). Arm B changes the inputs and the statistics, not the architecture. Test images go through the frozen Phase 0 frame (acore.real_preprocess, 0.085 mm) with no harmonization; that test-time step belongs to arm A. Variants, each scored on identical real images:
+  B0   = A2, unadapted. This is the reference; A1 L5 is reported next to it.
+  B1c-MS   = A2 with BN running statistics re-estimated from whole-image FCN passes over M-SYNTH TRAIN images. This is a context control: it isolates the FCN-vs-crop deployment-context effect (the round-1 logit shrinkage, lesion -1.18 / background +0.59) from any real-site effect.
+  B1c-site = A2 with BN running statistics re-estimated per site from whole-image passes over that site's P-pool (P-CBIS for T-CBIS, P-CMMD for T-CMMD, P-CDD for T-CDD once images exist). Cumulative average (momentum None), eval mode. Weights unchanged; one BN-statistics file per site.
+  B1c-tent = B1c-site, then Tent: one pass over the P-pool updating only BN gamma/beta by the mean binary entropy of breast-cell probabilities, at batch 4 whole images. Frozen after the pass and never adapted on test batches. Secondary.
+  B3a  = A2 fine-tuned on a 50:50 mix of M-SYNTH crops and hybrid crops (recipe in [training]). Seed 0 is the declared variant; seeds 1 and 2 measure variance only.
+  B*   = B3a seed 0 + B1c-site. This is the arm's single declared deliverable map for the primary contrasts. Calibration: L5 recipe refit on the B3a net's own M-SYNTH cal maps (base BN statistics), applied after the site BN swap.
+  Calibration ladder on B0 and B*, all monotone, so PxAP, FROC and AUROC are unchanged (checked):
+    decl = declared prior, the frozen Phase 0 rule (pi_pix = f_pix 0.01554 x image prevalence).
+    4a   = BCTS on M-SYNTH cal (round-1 L4em recipe), then Saerens EM on the site P-pool pixel posteriors, giving f_pix_site; the analytic log-prior shift then moves the map to that prior. BBSE is the cross-check.
+    4c   = per-site temperature + bias on the map logit (2 parameters), fit by W NLL on the labelled P-CBIS-cal slice. CBIS only; there is no labelled FFDM slice (INbreast not obtained).
+Real labels this arm touches, all outside the test sets and user-approved 2026-10-03: CBIS Mass-Train masks, used to exclude real lesions from insertion backgrounds and negatives, to supply real-mass crops for the realism audit, to give the ground-truth f_pix for the EM diagnostic, and to fit 4c. No real mask is a training target. The arm is therefore NOT 'synthetic-only' and is labelled so."""
+added_parameters = 9
+# gamma_site x2 (P-CBIS, P-CMMD): H3-inverse exponent for the log-domain insertion only, chosen from a fixed grid by moment-matching the P-pool to M-SYNTH. It lets the M-SYNTH lesion signal be added in an approximately raw-log domain.
+# f_pix_site x3 (CBIS, CMMD, CDD): EM-estimated lesion-pixel prior (4a). It tests whether a prior shift explains real miscalibration.
+# BCTS T, b (2): pre-EM calibration on M-SYNTH cal, required for EM (round-1 L4em).
+# 4c T_cbis, b_cbis (2): per-site affine on a labelled Mass-Train slice. It tests whether the residual real miscalibration is affine.
+# Not counted above: BN running statistics per site (about 2 x 4.8k channel values for the ResNet-18 trunk, estimated, not gradient-fitted), and Tent gamma/beta per site (secondary variant only). B3a fine-tuning adds no parameters (same net).
+metric     = """MANDATED and frozen (Phase 0 protocol.toml v1, computed by scripts/r2/p0_eval.py unchanged, on the common 0.085 mm frame):
+  Co-primary 1: T-CBIS CC PxAP, pooled over breast pixels of lesion images (GLAM convention, 4,096 logit bins), with chance (the pooled lesion-pixel fraction) next to it. 7 mis-sized-mask CC images excluded; rescaled-mask sensitivity also reported.
+  Co-primary 2: T-CDD CC presence AUROC, top-N mean (N = 10,871 px, 5 mm disc), max pixel secondary, with patient-bootstrap CI and paired DeLong. BLOCKED until the CDD-CESM JPEGs download; the confound rows (GE only, hand-cropped excluded) as frozen.
+  Secondary, all frozen definitions: FROC CPM and sensitivity at 0.125-4 FP per LESION image on T-CBIS (upper bounds); mean per-image pixel AUROC; top-1 hit; real Bx NLL / Brier / ACE15, mean p vs observed lesion fraction, p<0.1 reliability, W NLL and median area ratio (APPROXIMATE labels); T-CMMD CC mass-vs-calcification-only AUROC (preference, not presence); MLO and all-view T-CBIS; legacy 0.05 mm spacing; strata by radius (<=7.5 / 7.5-10 / >10 mm), margin (spiculated vs other) and density 1-4.
+  In-silico guard (plan): M-SYNTH test_p10 W NLL, Bx NLL and PxAP by the round-1 protocol (Mehrtash; phantom bootstrap).
+  ADDED diagnostic, declared as an addition: EM recovery ratio f_pix_hat / f_pix_true on P-CBIS, where the truth comes from Mass-Train masks over breast pixels of pool lesion images, for B0 and B*. It reads off how far real posteriors are from calibrated without touching test."""
+protocol   = """The source authors' test first: Shen 2019 image-level protocol (2,000-replicate patient-level bootstrap CI, paired DeLong) for presence AUROC, and a paired patient-level bootstrap of the difference (2,000 replicates, seed 0, two-sided p with the +1 correction) for every pixel, FROC and calibration contrast. This is exactly the frozen Phase 0 statistics block.
+Layered rigor:
+(1) Pre-registered primary Holm family for arm B, alpha 0.05:
+    C1 B* vs B0 on T-CBIS CC PxAP;
+    C2 B* vs B0 on T-CDD CC presence AUROC (DeLong; if T-CDD is still blocked at scoring time, C2 is reported as not run and Holm runs over the remaining contrasts, stated, as Phase 0 did);
+    C3 B* 4a vs B* decl on T-CBIS CC Bx NLL;
+    C4 B* 4c vs B* decl on T-CBIS CC Bx NLL.
+(2) Decomposition contrasts, secondary, paired, no Holm: B1c-site vs B1c-MS (site statistics vs deployment context); B1c-site vs B0; B3a vs B0; B* vs B3a; B1c-tent vs B1c-site (PxAP and Bx NLL).
+(3) Density signature, secondary: the gain (B* - B0) PxAP on density 3-4 images minus that on density 1-2 images, by a paired patient bootstrap of the difference-in-differences. Margin and radius interactions are descriptive.
+(4) One declared variant per contrast. Seed 0 is B3a; AdaBN, not Tent, goes into B*; the calibration is fixed as above. Seeds 1-2 report spread only and are never chosen on test. Checkpoint selection never sees real lesions or real test images.
+(5) In-silico guard against A2 on M-SYNTH test_p10, applied to B3a with base BN statistics and the L5 recipe refit on M-SYNTH cal: W NLL <= 1.10 x A2 and PxAP >= A2 - 0.02. Site BN or Tent states are site-specific deployment files. The M-SYNTH deployment keeps the base statistics, so the guard is unaffected by construction; site states applied to M-SYNTH are reported as a stress row, not gated.
+(6) Realism audit before any real scoring: a small CNN (ResNet-18 head, 5-fold CV by patient) separates 50 hybrid crops from 50 real Mass-Train mass crops at matched radius. Report the AUROC. If above 0.9, the hybrid is separable, and every B3a gain is reported with that caveat.
+(7) Contamination checks: P-CBIS is patient-disjoint from Mass-Test (manifest dropped_test_overlap = []), and P-CMMD is disjoint from T-CMMD by the cmmd_split manifest. Both are re-asserted in code before any fit.
+Order: freeze this design, then hybrid bank (CPU), then audit, then train B3a x3, then BN/Tent/EM/4c fits on pools, then the in-silico guard, then real inference, then the frozen p0_eval scoring. No real-test number is looked at before the M-SYNTH guard is written."""
+predicts   = """Support requires P1, P2 and P5; the others refine the claim.
+P1 (C1): B* T-CBIS CC PxAP >= 1.15 x B0 (from about 0.265 to at least about 0.305 if A2 is close to A1), with the paired-difference 95% CI above 0 and Holm p < 0.05. FROC CPM moves the same way.
+P2 (site statistics, not context): B1c-site PxAP > B1c-MS PxAP (paired CI above 0), and B3a PxAP > B0 (paired CI above 0). Both ingredients carry real-site information.
+P3 (background signature): the B* - B0 PxAP gain is larger in density 3-4 than in density 1-2 (difference-in-differences > 0). Phase 0 A1 PxAP falls from 0.51 at density 1 to 0.16 at density 4, so the dense real parenchyma the model never saw is where real backgrounds should pay.
+P4 (C2, when T-CDD exists): B* T-CDD CC presence AUROC > B0 (DeLong Holm p < 0.05), and B* lower CI bound above 0.5.
+P5 (C4): 4c lowers B* T-CBIS CC Bx NLL by at least 30% relative to decl (Holm p < 0.05), and moves the median area ratio into [0.5, 2].
+P6 (C3, predicted negative): 4a does NOT lower Bx NLL. EM's f_pix_hat / f_pix_true on P-CBIS is at most 0.6 for B0, and rises toward 1 for B* without reaching 0.8.
+P7: Tent adds no PxAP over B1c-site (CI covers 0) and has a higher Bx NLL.
+Guard: B3a passes the in-silico guard (W NLL within +10%, PxAP within -0.02 of A2).
+Cross-arm (for the orchestrator, not in B's Holm family): B* beats arm A's declared deliverable on T-CBIS CC PxAP, because target-free physics randomization cannot supply real anatomy statistics."""
+refuted_by = """The arm's claim ('real backgrounds and real statistics are what is missing') is refuted by any of:
+R1: the B* - B0 PxAP paired CI covers 0, or the gain is under 15% relative (C1 fails).
+R2: B1c-site <= B1c-MS on PxAP within CI. The BN effect is then deployment context (FCN vs crop), not real-site statistics, and 1c's 'real statistics' reading is refuted.
+R3: B3a <= B0 on PxAP within CI, AND the density difference-in-differences CI covers 0. Real backgrounds then do not carry the gap.
+R4: B3a fails the in-silico guard (W NLL more than +10% or PxAP more than 0.02 below A2). The real gain is then bought with the in-silico behaviour the user's study depends on, and B* is not deliverable.
+R5: 4a DOES lower Bx NLL (paired p < 0.05) with EM ratio within [0.67, 1.5]. The baseline's 'no prior shift' reading of Phase 0 is then wrong. This refutes the predicted failure, not the arm's headline.
+R6: 4c leaves the median area ratio outside [0.5, 2], or lowers Bx NLL by under 30%. The residual real miscalibration is then not affine in the logit, so a 2-parameter per-site fit is not enough.
+R7 (round level): arm A's target-free deliverable matches or beats B* on T-CBIS CC PxAP (paired CI of B* - A covers 0 or is below 0). Target statistics are then not necessary."""
+expected_failure = """Where the minimally extended baseline should break, and its signature in the numbers:
+(1) Unlabelled prior re-estimation (4a). Phase 0 shows the declared prior is right (real T-CBIS CC lesion-pixel fraction 0.0130 vs declared f_pix 0.0155) while the map under-predicts lesion pixels (Bx mean p 0.026 vs observed 0.185; median area ratio 0.245; 0 of 8 low-p bins in band). EM assumes p(x|y) is invariant, so it reads the shrunken posteriors as a lower prior. Signature: f_pix_hat / f_pix_true <= 0.6 on P-CBIS, a downward shift, and B* 4a Bx NLL >= B* decl Bx NLL, with the area ratio falling further. It is fixed only by the labelled affine (4c).
+(2) Calcification confusion on T-CMMD. Real backgrounds plus BN statistics do not supply 'calcification is not a mass': negatives are sampled uniformly over breast pixels, so calcification pixels are almost never negatives. Signature: the B* T-CMMD CC AUROC upper CI bound stays below 0.5 (A1 L5 is 0.288; blob 0.638). Within P-CMMD backgrounds the pool is unlabelled, so this cannot be targeted without reading CMMD finding labels, which this arm declines.
+(3) Large masses. Inserted radii stop at 9 mm (M-SYNTH 5/7, plus r9 if A2 includes C1b), so B* should stay under-covered at > 10 mm. Signature: area ratio below 0.5 in that stratum, and the blob floor (0.382 at Phase 0) at or above B* there (18 images; a point comparison).
+(4) Tent entropy minimization on a map at about 1.5% pixel prevalence. It drives cells toward the majority class. Signature: mean p on lesion pixels falls versus B1c-site, Bx NLL rises, and PxAP is unchanged within CI."""
+risks      = """(1) Dependency on A2. Phase C has not run. If A2 is not ready or fails its own guard against A1, B runs on A1 with the identical recipe, labelled 'base = A1'; A1-vs-A2 differences then confound the cross-arm comparison unless arm A does the same.
+(2) T-CDD blocked (Faspex HTTP 500). The co-primary C2, P-CDD backgrounds and the T-CDD AdaBN state are all unavailable. The arm then rests on one test site (CBIS, digitized film), and the FFDM claim rests on T-CMMD, which measures mass-vs-calcification preference, not presence. If CDD arrives after training, P-CDD is used only for AdaBN/EM. The insertion recipe stays frozen without P-CDD, so T-CDD is out-of-site for the backgrounds; this is stated.
+(3) Site-matched pool, same dataset as test. P-CBIS shares the scanner/digitizer mix and processing with T-CBIS. A gain may be dataset-specific rather than 'real statistics' in general. T-CMMD with P-CMMD is the only second-site check until T-CDD exists.
+(4) Label noise in negatives. CBIS Mass-Train has unannotated findings (and calcifications not in Mass-Train masks). P-CMMD is unlabelled, so negatives from mass breasts are real masses with probability about f_pix (about 1%). This biases the hybrid negatives slightly toward suppressing real masses, which works against P1 (conservative).
+(5) Insertion physics. Adding a log-domain M-SYNTH difference (lesion vs same-phantom absent) into an H3-inverted real image ignores the scatter and path differences between anatomies. CBIS is film (an H&D curve), not the Moriakov FFDM model. The gain randomization x[0.5, 2] is meant to span this, and the realism audit catches separability. A separable hybrid lets the net learn the insertion artifact rather than the mass.
+(6) Approximate CBIS labels. Coarse outlines put part of the 'under-prediction' into the labels, not the map. This affects C3/C4 and the EM truth; it is the same caveat as Phase 0.
+(7) 4c fit and test are the same dataset (patient-disjoint). Its gain is not evidence for an unseen site, so it is reported for CBIS only.
+(8) Power. 163 CC images / 156 patients; the density 3-4 subset is 71 images, so P3 is low-power and stated as secondary. The bootstrap p floor is about 0.001.
+(9) GPU contention with the user's behaviour study, and round-1 artifacts are read-only. All outputs go to experiments/mammography-lesion-classification-r2B/.
+(10) Cost. The hybrid bank and whole-image AdaBN/EM passes over about 3.8k pool images are I/O-heavy. Pre-render to a uint16 memmap on /data/1TB, as round 1 needed."""
+rationale  = """Baseline framing: keep A2's architecture, loss, centre-pixel 1:1 sampling and analytic-shift calibration untouched, and change only what the target supplies: background pixels, BN statistics, and the prior or affine. The Phase 0 numbers locate the minimal extension's breaking point in advance. The prior is right but the posteriors shrink, so EM must fail and an affine must not. The density gradient (0.51 to 0.16) is the predicted signature of a background deficit."""
+evidence   = [
+  "round-2/lit/source_of_truth.md -> Protocol 1: a mitigation wins only if it beats the unadapted round-1 model on the same real images",
+  "round-2/lit/source_of_truth.md -> Protocol 2-3: task-matched metrics (PxAP/mask hit, presence AUROC needs normals), Shen statistics, paired patient bootstrap for pixel metrics",
+  "round-2/lit/source_of_truth.md -> Protocol 4: BN statistics, prevalence estimates and calibration temperatures fit only on a split disjoint from test; CBIS adapt pool from the official training split",
+  "round-2/lit/source_of_truth.md -> Protocol 5: real calibration must be measured (Ovadia: TS ECE rises with shift)",
+  "round-2/lit/synthesis.md -> Stream B: lesion insertion into real backgrounds is label-preserving; Shaheen 2D reader AUC 0.54 [0.50, 0.66]; Van Camp 2025 synthetic-into-real CEM calcifications >60% malignant detected; Pezeshk blending (CT gains); Cha 2020 improved FROC on the same CBIS test set (mixture only)",
+  "round-2/lit/synthesis.md -> Stream C: DoSReMC, BN layers carry most domain dependence in mammography; Tent; TransCal, DA gains accuracy at the expense of calibration",
+  "round-2/lit/synthesis.md -> Stream D: EM/BBSE label-shift re-estimation applies to prevalence only, not covariate shift; none tested on dense maps",
+  "round-2/lit/synthesis.md -> Contradictions: synthetic alone vs synthetic + real (Van Camp, Cha); insertion into unlabelled real normals keeps the no-real-label design",
+  "round-2/lit/literature_matrix.md -> Section 2 rows Pezeshk 2017, Shaheen 2014, Van Camp 2025, Van Camp 2023 (hybrid taxonomy); Tent row; Quintana 2024 row (gain depends on initialization); TransCal row",
+  "round-2/plan.md -> Fixed decisions (pools, splits, model selection on train_val, in-silico guard), Phase 1c, 3a, 4a, 4c specs, User decisions 2026-10-03 (Mass-Train labels and real-mask use allowed)",
+  "experiments/mammography-lesion-classification-r2-phase0/README.md -> T-CBIS CC results: A1 L5 PxAP 0.265, chance 0.0130, Bx mean p 0.026 vs 0.185, area ratio 0.245, density strata 0.51 to 0.16, >10 mm blob 0.382; T-CMMD inversion post hoc",
+  "experiments/mammography-lesion-classification-r2-phase0/protocol.toml -> frozen sets, frame, metrics, strata, statistics, declared prior f_pix = 0.01554",
+  "experiments/mammography-lesion-classification-r1A/README.md -> centre-net recipe, 35 min / 15 epochs, best epoch 2, L4em matches L5 in silico, EM fails at p05 (0.60), FCN-vs-crop logit shrinkage -1.18 / +0.59",
+  "manifests/cbis_ddsm/mass_train.csv.meta.toml -> P-CBIS 1,231 images / 691 patients, dropped_test_overlap empty, 65 problem rows; manifests/cmmd/p_cmmd.csv.meta.toml -> P-CMMD 2,608 images / 886 patients"
+]
+lit_gaps   = [
+  "Tent hyperparameters (learning rate, optimizer, steps, batch size), and whether Tent or AdaBN has been applied to a dense FCN with zero-filled non-breast regions, are not in the dossier. The design assumes one pass, batch 4 whole images, Tent's published default LR. AdaBN itself is not held (plan notes this).",
+  "DoSReMC's exact adapted layers (BN only vs BN + FC) and its effect size are not in the dossier; only 'BN carries most domain dependence' is.",
+  "No dossier entry covers inserting a simulated lesion signal into digitized FILM (H&D curve) backgrounds. Moriakov's processing model, used for the H3 inverse, is an illustrative FFDM model, so the CBIS insertion domain is unsupported.",
+  "Pezeshk 2017 blending details (domain, boundary handling) are abstract-only, so the log-domain additive insertion rule rests on the plan and on Beer-Lambert reasoning, not on a cited method.",
+  "No dossier entry tests Saerens EM under covariate shift on dense pixel posteriors. The predicted EM under-estimate follows from Phase 0 data plus the label-shift assumption, not from a prior result.",
+  "No dossier entry treats calcifications as a confuser for mass localization maps. The T-CMMD inversion and its predicted persistence rest only on Phase 0 (post hoc).",
+  "Data rather than literature: CDD-CESM images remain undownloadable, so P-CDD backgrounds and the T-CDD co-primary are missing. VinDr or INbreast normals would give a second FFDM background site, but access has not been obtained."
+]
+
+[data]
+base_model   = "A2 (Phase C: C1b + C2, + C1a if it helped), frozen; fallback A1 with the 'base = A1' label (risk 1)"
+msynth_train = "manifests/msynth/train.csv minus the 40-phantom train_val slice (+ r9 train phantoms if A2 used C1b)"
+msynth_val   = "train_val, 40 train phantoms (checkpoint selection)"
+msynth_cal   = "M-SYNTH cal (isotonic L5 refit; BCTS for 4a); never selection"
+msynth_guard = "M-SYNTH test_p10 (W NLL, Bx NLL, PxAP vs A2)"
+pool_cbis    = "manifests/cbis_ddsm/mass_train.csv (P-CBIS, 1,231 images / 691 patients; drop the 65 problem rows). Patient split, seed 0, stratified by view: bg 60% (insertion backgrounds + negatives), hval 10% (hybrid validation backgrounds), cal4c 30% (labelled 4c fit). AdaBN, Tent and EM use all P-CBIS images, unlabelled"
+pool_cmmd    = "manifests/cmmd/p_cmmd.csv (P-CMMD, 2,608 images / 886 patients; no labels read). Patient split, seed 0: bg 90%, hval 10%. AdaBN, Tent and EM use all P-CMMD"
+pool_cdd     = "manifests/cdd_cesm/p_cdd.csv: AdaBN/EM for T-CDD only, if the images arrive; never insertion backgrounds (recipe frozen without it)"
+tests        = ["T-CBIS (manifests/cbis_ddsm/mass_test.csv; CC primary)", "T-CDD (manifests/cdd_cesm/t_cdd.csv; blocked)", "T-CMMD (manifests/cmmd/t_cmmd.csv; secondary)"]
+frame        = "frozen Phase 0 common frame, 0.085 mm (acore.real_preprocess); no test-time harmonization in this arm"
+real_labels_touched = "CBIS Mass-Train masks only: exclusion zones, realism-audit crops, EM truth, 4c fit. No real mask is a training target"
+
+[insertion]
+lesion_source = "M-SYNTH train phantoms (hybrid train) and train_val phantoms (hybrid val): s = log(I_present + 1) - log(I_absent + 1) for the same phantom and dose (absent images pixel-identical across lesion settings, so s is exact), cropped to lesion radius + 10 mm, with the exact mask from M-SYNTH"
+domain        = "real crop -> H3 inverse with the site gamma (log-raw-equivalent = C - x^(1/gamma)) -> add g * s with sign set so the inserted lesion is brighter in the forward image (matches M-SYNTH and real polarity) -> forward map with the same gamma -> per-image breast standardisation as the frame"
+gamma_site    = "one per pool (P-CBIS, P-CMMD), from a fixed grid, chosen by matching the breast-pixel mean/std/skew of the H3-inverted pool to M-SYNTH train; no test images"
+gain          = "g ~ logUniform[0.5, 2] per insertion"
+placement     = "centre on a breast pixel with local (5 mm) intensity above the image's breast median (a dense-tissue proxy for the M-SYNTH location prior), at least 5 mm from the skin edge, and for P-CBIS at least 20 mm outside every Mass-Train mask"
+radii         = "M-SYNTH radii as available (5, 7, + 9 mm if r9 is in A2); native 0.085 mm, no rescale"
+bank          = "pre-rendered on CPU: 24,000 hybrid crops of 256 px (12k CBIS-bg, 12k CMMD-bg) as a uint16 memmap, plus 2,000 hybrid-val crops from hval patients with train_val lesions"
+audit         = "50 hybrid vs 50 real Mass-Train mass crops at matched radius; small CNN, 5-fold patient CV; report the AUROC (want about 0.5; > 0.9 flags separability)"
+
+[training]
+init          = "A2 checkpoint"
+mix           = "each batch 50% M-SYNTH crops (A1 centre-pixel sampling) and 50% hybrid crops; hybrid half 50:50 CBIS:CMMD backgrounds"
+labels        = "centre-pixel target (crop pixel 144,144) from the exact inserted mask; hybrid negatives centred on non-lesion breast pixels of bg images (with or without an insertion), excluding P-CBIS Mass-Train masks dilated 20 mm"
+sampling      = "class-conditionally uniform, 1:1 in BOTH halves, so pi_s = 0.5 exactly and the analytic prior shift of A1/A2 stays valid"
+optimizer     = "AdamW, all layers lr 1e-5, cosine, AMP fp16, batch 64, 67,200 crops/epoch, 8 epochs"
+augment       = "A1 augment (h/v flip, +/-10% intensity, dose-noise jitter); no added DR (that is arm A)"
+selection     = "per-epoch NLL on fixed balanced crops: 4,096 from train_val + 2,000 hybrid-val; criterion = mean of the two NLLs, declared in advance; never real lesions, never M-SYNTH cal, never test"
+seeds         = [0, 1, 2]
+declared_seed = 0
+runner        = "uv run; scripts/r2/b_*.py; outputs in experiments/mammography-lesion-classification-r2B/"
+
+[adaptation]
+adabn         = "whole-image FCN passes over the pool in the frozen frame, BN momentum None (cumulative), train mode for BN only, no grad; one state file per site; also the M-SYNTH-train context control (B1c-MS)"
+tent          = "from B1c-site: one pass over the pool, BN gamma/beta only, loss = mean binary entropy of breast-cell probabilities, batch 4 whole images, Tent default LR; frozen afterwards"
+order         = "B* = B3a seed 0 -> AdaBN-site -> L5 calibration (isotonic refit on M-SYNTH cal with base BN) -> decl / 4a / 4c"
+
+[calibration]
+decl = "frozen Phase 0 rule: pi_pix = f_pix 0.01554 x the split's declared image prevalence (T-CBIS 1; T-CDD 76/164; T-CMMD 576/707)"
+em   = "4a: BCTS on M-SYNTH cal, then Saerens EM on site P-pool pixel posteriors (4,096-bin logit histogram, breast pixels) -> f_pix_site; analytic shift to f_pix_site x the test split's declared image prevalence; BBSE cross-check"
+affine = "4c: logit' = a * logit + b fit by W NLL on P-CBIS cal4c lesion images (labelled), CBIS only; never on test"
+check  = "monotone calibrators leave PxAP/FROC/AUROC unchanged: asserted on the score tables"
+
+[compute]
+gpu_hours_total = 3.3
+hybrid_bank_and_audit = "CPU bank; about 0.1 GPU-h audit"
+train_B3a     = "3 seeds x about 0.35 GPU-h (8 epochs, about 2.4 min/epoch from round 1, plus I/O margin) = about 1.05 GPU-h"
+pool_passes   = "AdaBN (CBIS, CMMD, M-SYNTH ctx) + Tent + EM posteriors over about 3.8k pool images on B0 and B* = about 0.45 GPU-h"
+inference     = "about 7 maps (B0, B1c-MS, B1c-site, B1c-tent, B3a s0-s2, B*) on T-CBIS all views + legacy, T-CMMD, M-SYNTH cal+test_p10 = about 1.5 GPU-h"
+margin        = "about 0.7 GPU-h held back for T-CDD inference if the images arrive (4 maps)"
+scoring       = "CPU, scripts/r2/p0_eval.py unchanged plus the EM / 4c fits"
+
+# lit_gaps: ["Tent hyperparameters (learning rate, optimizer, steps, batch size), and whether Tent or AdaBN has been applied to a dense FCN with zero-filled non-breast regions, are not in the dossier. The design assumes one pass, batch 4 whole images, Tent's published default LR. AdaBN itself is not held.","DoSReMC's exact adapted layers (BN only vs BN + FC) and its effect size are not in the dossier.","No dossier entry covers inserting a simulated lesion signal into digitized FILM (H&D curve) backgrounds. Moriakov's processing model, used for the H3 inverse, is an illustrative FFDM model, so the CBIS insertion domain is unsupported.","Pezeshk 2017 blending details (domain, boundary handling) are abstract-only, so the log-domain additive insertion rule rests on the plan and on Beer-Lambert reasoning, not on a cited method.","No dossier entry tests Saerens EM under covariate shift on dense pixel posteriors. The predicted EM under-estimate follows from Phase 0 data plus the label-shift assumption, not from a prior result.","No dossier entry treats calcifications as a confuser for mass localization maps. The T-CMMD inversion and its predicted persistence rest only on Phase 0 (post hoc).","Data rather than literature: CDD-CESM images remain undownloadable, so P-CDD backgrounds and the T-CDD co-primary are missing. VinDr or INbreast normals would give a second FFDM background site, but access has not been obtained."]
