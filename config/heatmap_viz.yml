@@ -4,12 +4,13 @@
 style: figure          # figure: axes, title, colorbar | stimulus: native-resolution overlay PNG, no axes (for participants)
 layout: side_by_side   # figure only: overlay | side_by_side | map
 cmap: inferno
-scale: linear          # linear | log (log shows the low tail; uses log_floor when vmin <= 0)
+scale: log             # log: every candidate region visible, colour still = absolute p | linear: only high p visible
 vmin: 0.0
 vmax: 1.0
-log_floor: 0.0001
-alpha: 0.6             # overlay opacity at full colour (p = vmax)
+log_floor: 0.001       # log scale lower end (p below it is not coloured)
+alpha: 0.7             # overlay opacity at full colour (p = vmax)
 alpha_by_p: true       # opacity grows with p, so low values fade out (false: flat opacity, low p paints the image dark)
+alpha_gamma: 0.5       # opacity = alpha * norm(p)^gamma; below 1 keeps faint candidates visible
 threshold: 0.0         # p below this is left uncoloured
 window: [1.0, 99.5]    # mammogram display window, percentiles of breast pixels
 contour: true          # outline the true lesion if known (figure style only; never drawn in stimulus style)

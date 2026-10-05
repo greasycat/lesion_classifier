@@ -179,12 +179,13 @@ class VizConfig:
     style: str = "figure"          # figure (axes, title, colorbar) | stimulus (native-resolution overlay, no axes)
     layout: str = "side_by_side"   # figure only: overlay | side_by_side (image | overlay) | map
     cmap: str = "inferno"
-    scale: str = "linear"          # linear | log
+    scale: str = "log"             # log (shows every candidate region) | linear (only high p is visible)
     vmin: float = 0.0              # linear lower bound; log: lower bound used when vmin <= 0 -> log_floor
     vmax: float = 1.0
-    log_floor: float = 1e-4
-    alpha: float = 0.6             # overlay opacity at full colour
+    log_floor: float = 1e-3
+    alpha: float = 0.7             # overlay opacity at full colour
     alpha_by_p: bool = True        # scale opacity with normalised p, so low p fades out instead of darkening the image
+    alpha_gamma: float = 0.5       # opacity = alpha * norm(p) ** alpha_gamma; < 1 keeps faint candidates visible
     threshold: float = 0.0         # pixels with p below this are not coloured
     window: tuple = (1.0, 99.5)    # display window of the mammogram, percentiles of breast pixels
     contour: bool = True           # outline the true lesion when its mask is known (figure style only)
@@ -224,6 +225,12 @@ def _norm(cfg):
     return Normalize(vmin=cfg.vmin, vmax=cfg.vmax, clip=True)
 
 
+def _unit(cfg, p):
+    """p -> colour position in [0, 1] under the configured norm (NaN and below-floor values -> 0)."""
+    n = np.asarray(_norm(cfg)(np.nan_to_num(p, nan=0.0) + 1e-12), dtype=np.float64)
+    return np.clip(np.nan_to_num(n, nan=0.0), 0.0, 1.0)
+
+
 def _bbox(bm, pad):
     ys, xs = np.nonzero(bm)
     return slice(max(ys.min() - pad, 0), ys.max() + pad + 1), slice(max(xs.min() - pad, 0), xs.max() + pad + 1)
@@ -239,10 +246,10 @@ def overlay_rgb(m, cfg):
     import matplotlib
     g = _gray(m["image"], m["breast"], cfg.window)
     p = m["prob"]
-    n = np.asarray(_norm(cfg)(np.maximum(p, 1e-12)), dtype=np.float32)
+    n = _unit(cfg, p)
     col = matplotlib.colormaps[cfg.cmap](n)[..., :3]
-    a = cfg.alpha * (n if cfg.alpha_by_p else 1.0) * (m["breast"] & (p >= cfg.threshold))
-    rgb = (1 - a[..., None]) * g[..., None] + a[..., None] * col
+    a = cfg.alpha * (n ** cfg.alpha_gamma if cfg.alpha_by_p else 1.0) * (m["breast"] & (p >= cfg.threshold))
+    rgb = np.clip((1 - a[..., None]) * g[..., None] + a[..., None] * col, 0, 1)
     if cfg.crop:
         rs, cs = _bbox(m["breast"], cfg.pad)
         rgb = rgb[rs, cs]
@@ -268,7 +275,7 @@ def render(m, cfg=None):
             if kind == "overlay":
                 alpha = cfg.alpha
                 if cfg.alpha_by_p:  # fade low p to transparent instead of painting it dark
-                    alpha = cfg.alpha * np.nan_to_num(np.asarray(_norm(cfg)(np.nan_to_num(pm[rs, cs], nan=0) + 1e-12)), nan=0.0)
+                    alpha = cfg.alpha * _unit(cfg, pm[rs, cs]) ** cfg.alpha_gamma
             h = ax.imshow(pm[rs, cs], cmap=cfg.cmap, norm=_norm(cfg), alpha=alpha)
             if cfg.colorbar:
                 fig.colorbar(h, ax=ax, fraction=0.046, label="p(lesion)")
