@@ -1,0 +1,21 @@
+# Default visual configuration for scripts/behavior/msynth_heatmap.py and notebooks/preview_heatmaps.ipynb.
+# Any key can be overridden on the CLI with --set key=value (e.g. --set style=stimulus alpha=0.5 scale=log).
+
+style: figure          # figure: axes, title, colorbar | stimulus: native-resolution overlay PNG, no axes (for participants)
+layout: side_by_side   # figure only: overlay | side_by_side | map
+cmap: inferno
+scale: linear          # linear | log (log shows the low tail; uses log_floor when vmin <= 0)
+vmin: 0.0
+vmax: 1.0
+log_floor: 0.0001
+alpha: 0.6             # overlay opacity at full colour (p = vmax)
+alpha_by_p: true       # opacity grows with p, so low values fade out (false: flat opacity, low p paints the image dark)
+threshold: 0.0         # p below this is left uncoloured
+window: [1.0, 99.5]    # mammogram display window, percentiles of breast pixels
+contour: true          # outline the true lesion if known (figure style only; never drawn in stimulus style)
+contour_color: cyan
+crop: true             # crop to the breast bounding box
+pad: 40
+colorbar: true
+title: true
+dpi: 120

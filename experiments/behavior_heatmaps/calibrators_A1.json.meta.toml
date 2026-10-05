@@ -1,0 +1,4 @@
+purpose     = "per-view isotonic calibrators + analytic log-prior shifts for the A1 L5 behaviour-study heatmaps (views p05, p10, p20, p50, full)"
+expectation = "refit with arm A's own calib_eval.cal_pass on the saved round-1 cal predictions; 'full' equals the round-1 saved fit exactly (check_full_matches_round1 = true); a map recomputed from the checkpoint equals the saved-prediction map (max |diff| 0)"
+created     = 2026-10-04
+produced_by = "scripts/behavior/msynth_heatmap.py fit"
