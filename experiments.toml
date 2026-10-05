@@ -64,3 +64,14 @@ code     = "scripts/r2b/"
 results  = ["experiments/mammography-lesion-classification-r2B/results_msynth.json", "experiments/mammography-lesion-classification-r2B/results_real.json"]
 readme   = "experiments/mammography-lesion-classification-r2B/README.md"
 created  = 2026-10-04
+
+[[experiment]]
+slug     = "mammography-lesion-classification-r2X"
+status   = "active"
+path     = "experiments/mammography-lesion-classification-r2X"
+design   = "research/mammography-lesion-classification/round-2/plan.md"
+summary  = "Round 2 extras (base A2_L5). Phase 2 REFUTED: hval-declared F* = F3 (LLRD 0.3) T-CBIS CC PxAP 0.237 vs A2 0.270 (C1 -0.033 [-0.067, -0.001], p_holm 0.047); F1 0.248, F2 0.192; F3 helps MLO/all-view only. 3b (CBIS Mass-Train carve-out, not synthetic-only): RM real-mask fine-tune 0.371 (C2 +0.100 [0.058, 0.144], p_holm 0.003; CPM 0.680; T-CMMD 0.582) but fails the in-silico guard (W NLL 1.13x); 4c raises RM Bx NLL 0.443 -> 0.495 (C3, P3 fails) while cutting A2 0.891 -> 0.574. T-CDD blocked."
+code     = "scripts/r2x/"
+results  = ["experiments/mammography-lesion-classification-r2X/results_msynth.json", "experiments/mammography-lesion-classification-r2X/selection.json", "experiments/mammography-lesion-classification-r2X/results_real.json"]
+readme   = "experiments/mammography-lesion-classification-r2X/README.md"
+created  = 2026-10-04

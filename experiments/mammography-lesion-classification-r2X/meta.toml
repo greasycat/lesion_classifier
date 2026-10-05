@@ -1,0 +1,42 @@
+slug        = "mammography-lesion-classification-r2X"
+title       = "Round 2, extras: Phase 2 freeze ladder (F1/F2/F3 on the NYU GMIC trunk) and Phase 3b labeled real carve-out (CBIS Mass-Train: hval selection, 4c per-site affine, RM real-mask fine-tune)"
+status      = "active"
+planned_at  = 2026-10-04
+started_at  = 2026-10-04
+plan        = "research/mammography-lesion-classification/round-2/plan.md (Phase 2, Phase 3b, Phase 4c; User decisions 2026-10-03)"
+protocol    = "experiments/mammography-lesion-classification-r2-phase0/protocol.toml (real data, frozen v1); round-1 M-SYNTH protocol (scripts/patch_msynth/calib_eval.py) in silico"
+hypothesis  = "(Phase 2) early filters and their normalisation learned on real NYU mammograms transfer better than M-SYNTH-tuned ones: a frozen / low-LR early trunk (F*) raises T-CBIS CC PxAP over A2 within the in-silico guard. (Phase 3b) same-dataset real masks (RM) raise PxAP by >= +0.05, and a per-site affine (4c) fit on a labeled Mass-Train slice cuts RM's real Bx NLL by >= 30% with the area ratio in [0.5, 2]."
+baseline    = "A2 = A2_L5 (Phase C, r2C; = F0 of the freeze ladder; fails its own guard vs A1 - flagged); A1 L5 reported alongside"
+real_labels_touched = "CBIS Mass-Train masks (P-CBIS, patient-disjoint from Mass-Test; user-approved 2026-10-03): hval = selection, cal4c = 4c fit, bg = RM training targets. F1-F3 trained synthetic-only; RM and every 4c map are not synthetic-only"
+
+[outcome]
+selection   = "hval (all views) PxAP: A2 0.146, F1 0.142, F2 0.099, F3 0.177 -> F* = F3, RM base = F3 (all F pass the guard)"
+c1          = "F* (F3) - A2 T-CBIS CC PxAP -0.033 [-0.067, -0.001], p_holm 0.047: P1 fails, R1 (wrong direction); F1 [-0.064, 0.015], F2 [-0.131, -0.029]; F3 beats A2 on MLO [0.031, 0.093] and all views"
+c2          = "RM - A2 PxAP +0.100 [0.058, 0.144], p_holm 0.003: P2 holds (> 0.074 seed bar); RM 0.371, CPM 0.680, T-CMMD CC AUROC 0.582; RM fails the in-silico guard (W NLL 1.133x)"
+c3          = "RM 4c vs RM L5 Bx NLL 0.443 -> 0.495 (+11.7%), p_holm 0.003: P3 fails, R3; area ratio 2.22 -> 1.31; 4c on A2 0.891 -> 0.574 and F3 0.936 -> 0.567"
+c4          = "not run: T-CDD images absent"
+guard       = "F1 / F2 / F3 pass; RM fails (W NLL 1.133x A2)"
+reproduction = "A1_L5 exact, A2_L5 within 5.8e-7, A2_4c = arm B B0_4c exactly; in-silico A1/A2 exact"
+
+[metric]
+primary     = ["T-CBIS CC PxAP (C1 F* vs A2, C2 RM vs A2)", "T-CBIS CC Bx NLL (C3 RM 4c vs RM L5)"]
+holm_family = ["C1", "C2", "C3"]
+co_primary_blocked = "C4 T-CDD CC presence AUROC (no images)"
+guard       = "M-SYNTH test_p10 vs A2_L5: W NLL <= 1.10x, PxAP >= A2 - 0.02 (point estimates)"
+seed_bar    = 0.074
+
+[config]
+nets        = ["f1", "f2", "f3", "rm"]
+frozen_f1   = ["conv1", "bn1", "layer1"]
+frozen_f2   = ["conv1", "bn1", "layer1", "layer2"]
+llrd_f3     = 0.3
+rm_trainable = ["layer4", "head"]
+rm_lr       = 1e-5
+rm_epochs   = 4
+f_pix       = 0.01554
+
+[links]
+code    = "scripts/r2x/"
+readme  = "experiments/mammography-lesion-classification-r2X/README.md"
+results = ["experiments/mammography-lesion-classification-r2X/results_msynth.json", "experiments/mammography-lesion-classification-r2X/selection.json", "experiments/mammography-lesion-classification-r2X/results_real.json"]
+logs    = "logs/mammography-lesion-classification-r2X_*.log"

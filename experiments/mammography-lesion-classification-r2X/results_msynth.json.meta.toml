@@ -1,0 +1,4 @@
+purpose     = "r2X in-silico results (round-1 protocol): every net's L5 on test_p10 / test_p50, paired phantom bootstrap vs A2_L5 and A1_L5, in-silico guard vs A2_L5, reproduction of Phase C"
+expectation = "guard as pre-registered in the r2X README; A2_L5 / A1_L5 reproduce Phase C within 1%"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_msynth_eval.py"

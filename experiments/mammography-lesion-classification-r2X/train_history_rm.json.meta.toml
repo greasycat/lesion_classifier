@@ -1,0 +1,4 @@
+purpose     = "RM: per-epoch selection NLL and chosen epoch; frozen-stage check vs F3 checkpoint"
+expectation = "selection NLL far below 0.693; frozen stages unchanged (max abs diff 0)"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_train.py"

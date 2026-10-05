@@ -1,0 +1,4 @@
+purpose     = "P-CBIS cal4c images with complete Mass-Train masks: framed lesion / background pixel counts (sampler weights)"
+expectation = "every P-CBIS Mass-Train image carries >= 1 mass, so lesion_area > 0; patients disjoint from T-CBIS (asserted)"
+created     = 2026-10-04
+produced_by = "scripts/r2x/xshared.py"

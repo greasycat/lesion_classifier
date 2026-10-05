@@ -1,0 +1,135 @@
+{
+ "variant": "RM",
+ "selection": "mean of NLL on A2's 4,096 train_val crops (seed 12345) and on 4,096 fixed real crops from P-CBIS hval patients (seed 12345)",
+ "init": "F3 checkpoint",
+ "frozen": [
+  "conv1",
+  "bn1",
+  "layer1",
+  "layer2",
+  "layer3"
+ ],
+ "groups": [
+  [
+   "all trainable",
+   1.0
+  ]
+ ],
+ "n_trainable": 8394241,
+ "n_params": 11170753,
+ "epochs": 4,
+ "start": {
+  "msynth": {
+   "nll": 0.10162542760372162,
+   "acc": 0.958984375,
+   "mean_logit_pos": 5.906206130981445,
+   "mean_logit_neg": -7.894487380981445
+  },
+  "real": {
+   "nll": 1.5910632610321045,
+   "acc": 0.65576171875,
+   "mean_logit_pos": -2.0464975833892822,
+   "mean_logit_neg": -8.292679786682129
+  },
+  "criterion": 0.846344344317913
+ },
+ "history": [
+  {
+   "msynth": {
+    "nll": 0.12858277559280396,
+    "acc": 0.943359375,
+    "mean_logit_pos": 4.496066093444824,
+    "mean_logit_neg": -4.616690158843994
+   },
+   "real": {
+    "nll": 0.27885329723358154,
+    "acc": 0.87548828125,
+    "mean_logit_pos": 2.7792584896087646,
+    "mean_logit_neg": -2.954789161682129
+   },
+   "criterion": 0.20371803641319275,
+   "epoch": 0,
+   "minutes": 2.101701009273529
+  },
+  {
+   "msynth": {
+    "nll": 0.12639616429805756,
+    "acc": 0.94580078125,
+    "mean_logit_pos": 4.607271194458008,
+    "mean_logit_neg": -4.964531898498535
+   },
+   "real": {
+    "nll": 0.2664129436016083,
+    "acc": 0.884765625,
+    "mean_logit_pos": 3.0962717533111572,
+    "mean_logit_neg": -3.10866641998291
+   },
+   "criterion": 0.19640455394983292,
+   "epoch": 1,
+   "minutes": 4.138749206066132
+  },
+  {
+   "msynth": {
+    "nll": 0.12475284934043884,
+    "acc": 0.9443359375,
+    "mean_logit_pos": 4.5545854568481445,
+    "mean_logit_neg": -5.441627025604248
+   },
+   "real": {
+    "nll": 0.26685604453086853,
+    "acc": 0.884033203125,
+    "mean_logit_pos": 2.99356746673584,
+    "mean_logit_neg": -3.30676007270813
+   },
+   "criterion": 0.1958044469356537,
+   "epoch": 2,
+   "minutes": 6.182036137580871
+  },
+  {
+   "msynth": {
+    "nll": 0.12465497851371765,
+    "acc": 0.94580078125,
+    "mean_logit_pos": 4.545560836791992,
+    "mean_logit_neg": -5.464841842651367
+   },
+   "real": {
+    "nll": 0.2657868266105652,
+    "acc": 0.88671875,
+    "mean_logit_pos": 3.005908250808716,
+    "mean_logit_neg": -3.2219834327697754
+   },
+   "criterion": 0.19522090256214142,
+   "epoch": 3,
+   "minutes": 8.220309484004975
+  }
+ ],
+ "best": {
+  "msynth": {
+   "nll": 0.12465497851371765,
+   "acc": 0.94580078125,
+   "mean_logit_pos": 4.545560836791992,
+   "mean_logit_neg": -5.464841842651367
+  },
+  "real": {
+   "nll": 0.2657868266105652,
+   "acc": 0.88671875,
+   "mean_logit_pos": 3.005908250808716,
+   "mean_logit_neg": -3.2219834327697754
+  },
+  "criterion": 0.19522090256214142,
+  "epoch": 3,
+  "minutes": 8.220309484004975
+ },
+ "frozen_check": {
+  "modules": [
+   "conv1",
+   "bn1",
+   "layer1",
+   "layer2",
+   "layer3"
+  ],
+  "n_tensors": 90,
+  "max_abs_diff": 0.0,
+  "reference": "F3 checkpoint"
+ }
+}

@@ -1,0 +1,4 @@
+purpose     = "r2X real-data results under the frozen Phase-0 protocol: Holm family C1-C3 on T-CBIS CC, secondary per-F / strata / views / T-CMMD, reproduction of Phase 0 (A1), Phase C (A2) and arm B (A2_4c), arm A / arm B / r2X side-by-side"
+expectation = "A1, A2 and A2_4c reproduce exactly; nothing fitted on real test data"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_real_eval.py"

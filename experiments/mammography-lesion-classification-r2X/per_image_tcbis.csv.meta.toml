@@ -1,0 +1,4 @@
+purpose     = "T-CBIS per image x map (Phase-0 columns) for the r2X maps"
+expectation = "scored only; missized images excluded from the primary pixel metrics in results_real.json"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_real_eval.py"

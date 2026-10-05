@@ -1,0 +1,4 @@
+purpose     = "T-CMMD per image: top-N mean and max of the r2X maps"
+expectation = "scored only"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_real_eval.py"

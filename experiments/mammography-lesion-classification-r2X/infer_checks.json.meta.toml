@@ -1,0 +1,4 @@
+purpose     = "r2X inference record: chosen checkpoints, M-SYNTH sets, real breast-mask and A2 reproduction checks, P-CBIS hval/cal4c passes"
+expectation = "0 mask mismatches and A2 logits within 1e-2 of r2C, else the script stopped"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_infer.py"

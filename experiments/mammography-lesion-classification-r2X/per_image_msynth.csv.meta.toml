@@ -1,0 +1,4 @@
+purpose     = "r2X M-SYNTH per image x view x map: W/Bx pixel counts, NLL/Brier sums, p sums, top-N mean"
+expectation = "test_p10 (guard) and test_p50 (context)"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_msynth_eval.py"

@@ -1,0 +1,164 @@
+  tcbis 50/361 9s
+  tcbis 100/361 16s
+  tcbis 150/361 26s
+  tcbis 200/361 34s
+  tcbis 250/361 43s
+  tcbis 300/361 52s
+  tcbis 350/361 61s
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+/home/rongfei/WorkSpace/phd/vision/classifiers/.venv/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+reproduction {'A1_L5_pxap': {'r2x': 0.2651560739992662, 'reference': 0.2651560739992662, 'reference_map': 'A1_L5', 'abs_diff': 0.0}, 'A1_L5_cpm': {'r2x': 0.491764705882353, 'reference': 0.491764705882353, 'reference_map': 'A1_L5', 'abs_diff': 0.0}, 'A1_L5_Bx_nll': {'r2x': 1.0137935049040163, 'reference': 1.0137935049040163, 'reference_map': 'A1_L5', 'abs_diff': 0.0}, 'A1_L5_top1_hit': {'r2x': 0.4294478527607362, 'reference': 0.4294478527607362, 'reference_map': 'A1_L5', 'abs_diff': 0.0}, 'A2_L5_pxap': {'r2x': 0.2704419021759342, 'reference': 0.2704419432366129, 'reference_map': 'A2_L5', 'abs_diff': 4.106067869047436e-08}, 'A2_L5_cpm': {'r2x': 0.48, 'reference': 0.48, 'reference_map': 'A2_L5', 'abs_diff': 0.0}, 'A2_L5_Bx_nll': {'r2x': 0.8914861243391553, 'reference': 0.8914855474899641, 'reference_map': 'A2_L5', 'abs_diff': 5.768491911917195e-07}, 'A2_L5_top1_hit': {'r2x': 0.4171779141104294, 'reference': 0.4171779141104294, 'reference_map': 'A2_L5', 'abs_diff': 0.0}, 'A2_4c_pxap': {'r2x': 0.2700475319634681, 'reference': 0.2700475319634681, 'reference_map': 'B0_4c', 'abs_diff': 0.0}, 'A2_4c_cpm': {'r2x': 0.48, 'reference': 0.48, 'reference_map': 'B0_4c', 'abs_diff': 0.0}, 'A2_4c_Bx_nll': {'r2x': 0.5744975620812648, 'reference': 0.5744975620812648, 'reference_map': 'B0_4c', 'abs_diff': 0.0}, 'A2_4c_top1_hit': {'r2x': 0.4171779141104294, 'reference': 0.4171779141104294, 'reference_map': 'B0_4c', 'abs_diff': 0.0}}
+  tcmmd 200/1414 3s
+  tcmmd 400/1414 7s
+  tcmmd 600/1414 10s
+  tcmmd 800/1414 14s
+  tcmmd 1000/1414 17s
+  tcmmd 1200/1414 21s
+  tcmmd 1400/1414 25s
+{
+ "holm": {
+  "C1": {
+   "a": "F3_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.0666919262806793,
+    -0.0008660166205119077
+   ],
+   "p_boot": 0.04697651174412794,
+   "p_holm": 0.04697651174412794
+  },
+  "C2": {
+   "a": "RM_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    0.057978422216571505,
+    0.14404994349836384
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873
+  },
+  "C3": {
+   "a": "RM_4c",
+   "b": "RM_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    0.03841309313796001,
+    0.06541874573870378
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873
+  },
+  "C4": {
+   "status": "not run: T-CDD images absent (manifests/cdd_cesm/t_cdd.csv image_present all False)"
+  }
+ },
+ "pred": {
+  "P1": {
+   "f_star": "F3",
+   "gain": -0.03294720522002087,
+   "a": "F3_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    -0.0666919262806793,
+    -0.0008660166205119077
+   ],
+   "p_boot": 0.04697651174412794,
+   "p_holm": 0.04697651174412794,
+   "holds": false,
+   "robust_vs_seed_bar_0.074": false,
+   "R1_backbone_not_bottleneck": true
+  },
+  "P2": {
+   "rm_base": "F3",
+   "gain": 0.10024477904645274,
+   "a": "RM_L5",
+   "b": "A2_L5",
+   "metric": "pxap",
+   "diff_ci95": [
+    0.057978422216571505,
+    0.14404994349836384
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873,
+   "holds": true,
+   "robust_vs_seed_bar_0.074": true,
+   "R2": false
+  },
+  "P3": {
+   "Bx_nll_L5": 0.4433046445587366,
+   "Bx_nll_4c": 0.4952908710645902,
+   "rel_change": 0.11726975375500626,
+   "a": "RM_4c",
+   "b": "RM_L5",
+   "metric": "Bx_nll",
+   "diff_ci95": [
+    0.03841309313796001,
+    0.06541874573870378
+   ],
+   "p_boot": 0.0009995002498750624,
+   "p_holm": 0.0029985007496251873,
+   "area_ratio_L5": 2.2235654768858297,
+   "area_ratio_4c": 1.312840752468027,
+   "pxap_L5": 0.37068668122238696,
+   "pxap_4c": 0.3705247539340589,
+   "holds": false,
+   "R3": true
+  }
+ },
+ "pxap_cc": {
+  "A1_L5": 0.2651560739992662,
+  "A2_L5": 0.2704419021759342,
+  "F1_L5": 0.2478302910962551,
+  "F2_L5": 0.19198158130874532,
+  "F3_L5": 0.23749469695591335,
+  "RM_L5": 0.37068668122238696,
+  "A2_4c": 0.2700475319634681,
+  "F3_4c": 0.23726333254603418,
+  "RM_4c": 0.3705247539340589,
+  "A_DRphys_L5": 0.3064000183776555,
+  "blob": 0.08807212179544396
+ }
+}

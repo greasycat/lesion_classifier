@@ -1,0 +1,4 @@
+purpose     = "labeled P-CBIS carve-out: hval PxAP per net (selection), declared F* and RM base, 4c fits on cal4c"
+expectation = "A2 4c reproduces arm B's B0 fit (a 0.367, b -1.297); F* declared before any test score"
+created     = 2026-10-04
+produced_by = "scripts/r2x/x_pool.py"
