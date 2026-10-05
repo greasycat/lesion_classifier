@@ -401,4 +401,4 @@ Each is compared with A2 on T-CBIS (PxAP primary), T-CDD and T-CMMD, and must pa
 | Round-1 winner | **Arm A** carried into round 2; GMIC (B) is a reference only. The round-1 gate (`/validate-experiment`, `/audit-claims`, `decision.md`) still runs before anything from round 1 is claimed. |
 | Labeled real data outside the test sets | **All three allowed:** INbreast for calibration/model selection (so INbreast is not a test set); a CBIS-DDSM **Mass-Train** slice (patient-disjoint from Mass-Test) for per-site recalibration; **real-mask training** permitted. The "synthetic-only" claim therefore applies only to arms that don't use it; every arm states which real labels it touched. |
 | Normals for the presence test | **CDD-CESM low-energy** (masses and normals from the same dataset). Vendor/cropping confound to be reported. |
-| Round-2 compute | **Not yet.** No round-2 GPU jobs until the user says go (behaviour study in progress). Planning, downloads and code may proceed only if the user asks. |
+| Round-2 compute | **Go given 2026-10-04** ("run the round-2 dynamic workflow"); held until then for the behaviour study. Round-1 outputs stay read-only. |
