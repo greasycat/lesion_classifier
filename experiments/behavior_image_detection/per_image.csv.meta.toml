@@ -1,0 +1,4 @@
+purpose     = "per-image detection of A1 L5 on M-SYNTH: per_image.csv"
+expectation = "image AUROC reproduces round 1; cal-fitted P calibrated on test"
+created     = 2026-10-04
+produced_by = "scripts/behavior/image_detection_eval.py"
