@@ -1,0 +1,4 @@
+purpose     = "A1 L5 probability distributions on M-SYNTH test (image P, 2.7 mm patch P, flagged patches): p_hist.png"
+expectation = "lesion patches/images at high P, background low with a thin tail"
+created     = 2026-10-05
+produced_by = "scripts/behavior/p_histograms.py"

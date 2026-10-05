@@ -44,3 +44,16 @@ r5 0.88 / 0.78, r7 0.99 / 0.98; lesion density 1.0 0.87 / 0.76, 1.06 0.96 / 0.93
   `P_shift` under-states P at low prevalence (p05 mean 0.018), so the image calibrator must be fit per view.
 - Unseen 9 mm lesions are easier to *detect* (AUROC 0.99) but P is under-confident (slope 1.9–2.9).
 - The weak cases are dense / heterogeneous breasts with 5 mm, density-1.0 lesions.
+
+## Probability distributions (`scripts/behavior/p_histograms.py`, `p_hist.png`, `p_hist_summary.csv`)
+Patch = 32 x 32 px (2.7 mm) block of the map; a lesion patch is >= 50 % lesion pixels.
+| view | cut | background patches flagged | lesion patches flagged | patch precision | lesion-free images with any flag | flags per lesion-free image |
+|---|---|---|---|---|---|---|
+| p10 | 0.1 | 0.13 % | 73 % | 0.42 | 15 % | 0.69 |
+| p10 | 0.3 | 0.026 % | 61 % | 0.75 | 1.7 % | 0.07 |
+| p10 | 0.5 | 0.007 % | 54 % | 0.90 | 1.0 % | 0.04 |
+| p50 | 0.1 | 0.71 % | 81 % | 0.42 | 44 % | 3.9 |
+| p50 | 0.3 | 0.12 % | 69 % | 0.78 | 8.5 % | 0.35 |
+| p50 | 0.5 | 0.04 % | 59 % | 0.90 | 2.0 % | 0.08 |
+- Lesion images carry more "background" flags than lesion-free ones, but at test_p10 98-100 % of those touch the lesion
+  (within 2 patches): the map spills over the lesion rim; it is not flagging elsewhere.
