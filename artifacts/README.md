@@ -6,6 +6,7 @@ Each snapshot is copied to the data drive and its SHA-256 list is committed here
 | Snapshot | Location | Files | Size | Contents |
 |---|---|---|---|---|
 | 2026-10-04 | `/data/1TB/breasts/artifacts/classifiers/2026-10-04/` | 69 | 1.4 GB | round-1 checkpoints (arm A centre/wu/centre_holdout_ld1, arm B main/holdout_ld1; best + last), all `preds/`, arm A `froc_candidates.csv` and `map_per_image_stats.csv`, Shen 2019 End2end weights |
+| 2026-10-04-r2 | `/data/1TB/breasts/artifacts/classifiers/2026-10-04-r2/` | 83 | 3.1 GB | round-2 checkpoints (r2A drphys_s0/s1, drreg_s0; r2B b3a_s0..s2 + `pool_states.pt`; r2C a2; r2X f1/f2/f3/rm; best + last), all r2 `preds/`, and every other file over 5 MB under `experiments/*-r2*`; SHA-256 list `artifacts/2026-10-04-r2.sha256` |
 
 Verify a snapshot against the working tree or restore from it:
 
@@ -16,7 +17,7 @@ rsync -a /data/1TB/breasts/artifacts/classifiers/2026-10-04/ ./   # restore
 ```
 
 All ten checkpoints were load-tested with `torch.load` on 2026-10-04 (arm A nets 11.18 M parameters each,
-arm B GMIC 14.12 M).
+arm B GMIC 14.12 M). All 23 round-2 `.pt` files were load-tested with `torch.load` on 2026-10-04 (22 nets at 11.18 M parameters each; `r2B/checkpoints/pool_states.pt` holds no tensors).
 
 ## Third-party code (not vendored; `third_party/` is git-ignored)
 
