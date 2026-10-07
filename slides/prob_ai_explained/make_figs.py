@@ -80,16 +80,44 @@ save(fig, "task.png")
 
 # ---------------------------------------------------------------- 2. classification (incremental)
 rng = np.random.default_rng(1)
-fig, ax = plt.subplots(figsize=(6, 3.2))
-base(ax)
 from scipy.ndimage import binary_erosion  # noqa: E402
-inner = binary_erosion(bm, iterations=200)
-ys, xs = np.nonzero(inner)
-far = np.hypot(ys - cy, xs - cx) * PX > 30
-k = np.argmin(np.abs(np.hypot(ys - cy, xs - cx) * PX - 40) + (~far) * 1e9)
-for (r, c), col in (((cy, cx), "red"), ((ys[k], xs[k]), "deepskyblue")):
-    ax.add_patch(Rectangle((c - 144 - cs.start, r - 144 - rs.start), 256, 256, fill=False, ec=col, lw=2))
-    ax.plot(c - cs.start, r - rs.start, "+", color=col, ms=10, mew=2)
+
+
+def grid(ax, r0, r1, c0, c1, dr=0, dc=0, **kw):
+    """Model cell grid (32 px = 2.7 mm) over image rows r0:r1, cols c0:c1; dr/dc = axes offset of the shown crop."""
+    kw = {"color": "white", "lw": 0.3, "alpha": 0.35} | kw
+    for r in range(-(-r0 // 32) * 32, r1 + 1, 32):
+        ax.plot([c0 - dc, c1 - dc], [r - dr, r - dr], **kw)
+    for c in range(-(-c0 // 32) * 32, c1 + 1, 32):
+        ax.plot([c - dc, c - dc], [r0 - dr, r1 - dr], **kw)
+
+
+def cell_box(ax, i, j, col, dr, dc, lw=2):
+    ax.add_patch(Rectangle((j * 32 - dc, i * 32 - dr), 32, 32, fc=col, alpha=0.45, ec=col, lw=lw))
+
+
+li, lj = cy // 32, cx // 32
+fig, axs = plt.subplots(1, 2, figsize=(9.5, 4.0), gridspec_kw={"width_ratios": [1.6, 1]})
+ax = axs[0]
+base(ax)
+grid(ax, rs.start, rs.stop, cs.start, cs.stop, rs.start, cs.start, lw=0.25, alpha=0.3)
+Z = 6                                                       # zoom half-size in cells
+i0 = int(np.clip(li - Z, 0, 1500 // 32 - 2 * Z - 1))      # keep the zoom window inside the image
+j0 = int(np.clip(lj - Z, 0, 3000 // 32 - 2 * Z - 1))
+zr, zc = slice(i0 * 32, (i0 + 2 * Z + 1) * 32), slice(j0 * 32, (j0 + 2 * Z + 1) * 32)
+ni, nj = next((li + a, lj + b) for a, b in ((3, -4), (3, 4), (-3, -4), (-3, 4), (4, 0))     # normal cell inside the zoom
+              if i0 < li + a < i0 + 2 * Z and j0 < lj + b < j0 + 2 * Z
+              and bm[(li + a) * 32 + 16, (lj + b) * 32 + 16] and not lm[(li + a) * 32 + 16, (lj + b) * 32 + 16])
+ax.add_patch(Rectangle((zc.start - cs.start, zr.start - rs.start), zc.stop - zc.start, zr.stop - zr.start, fill=False,
+                       ec="yellow", lw=1.5))
+ax = axs[1]
+ax.imshow(gray[zr, zc], cmap="gray", vmin=0, vmax=1)
+ax.contour(lm[zr, zc], levels=[0.5], colors="cyan", linewidths=1.2)
+grid(ax, zr.start, zr.stop, zc.start, zc.stop, zr.start, zc.start, lw=0.6, alpha=0.6)
+cell_box(ax, li, lj, "red", zr.start, zc.start)
+cell_box(ax, ni, nj, "deepskyblue", zr.start, zc.start)
+ax.set_axis_off()
+ax.set_title("2.7 mm cells", fontsize=11)
 save(fig, "cls_1_patch.png")
 
 tr = pd.read_csv(ROOT / "manifests/msynth/train.csv")
@@ -102,6 +130,7 @@ for ax, r in zip(axs[0], les.itertuples()):
     rr, cc = eval(r.lesion_rc)
     g = mh._gray(a, b, (1.0, 99.5))
     ax.imshow(g[rr - 128:rr + 128, cc - 128:cc + 128], cmap="gray", vmin=0, vmax=1)
+    ax.add_patch(Rectangle((112, 112), 32, 32, fill=False, ec="red", lw=1.5))
 for ax, r in zip(axs[1], free.itertuples()):
     a = mh.acore.load_msynth(r.image)
     b = model.breast(r.image, a)
@@ -110,6 +139,7 @@ for ax, r in zip(axs[1], free.itertuples()):
     rr, cc = ys[k], xs[k]
     g = mh._gray(a, b, (1.0, 99.5))
     ax.imshow(g[rr - 128:rr + 128, cc - 128:cc + 128], cmap="gray", vmin=0, vmax=1)
+    ax.add_patch(Rectangle((112, 112), 32, 32, fill=False, ec="deepskyblue", lw=1.5))
 for ax in axs.ravel():
     ax.set_xticks([]), ax.set_yticks([])
 axs[0, 0].set_ylabel("lesion", color="red", fontsize=13)
@@ -124,6 +154,7 @@ base(ax)
 cell = np.kron(raw_cells, np.ones((32, 32)))[:1500, :3000]
 cell = np.where(bm, cell, np.nan)[rs, cs]
 h = ax.imshow(cell, cmap=CMAP, vmin=0, vmax=1, alpha=0.75 * np.nan_to_num(cell) ** 0.5)
+grid(ax, rs.start, rs.stop, cs.start, cs.stop, rs.start, cs.start, lw=0.25, alpha=0.3)
 fig.colorbar(h, ax=ax, fraction=0.03, label="score")
 save(fig, "cls_3_cells.png")
 

@@ -62,10 +62,10 @@
     \includegraphics<4>[width=\linewidth]{cls_4_smooth.png}
     \column{0.38\textwidth}
     \begin{itemize}
-      \item<1-> Look at one small patch (2.2\,cm) at a time
-      \item<2-> Learn from examples: is the patch centre lesion?
+      \item<1-> Split the image into a grid of 2.7\,mm cells
+      \item<2-> Learn from examples: is this cell lesion? (judged with $\sim$2\,cm around it)
       \item<2-> Shown \alert{50/50} lesion / normal in training
-      \item<3-> Slide over the image: one score per 2.7\,mm cell
+      \item<3-> Every cell gets a score
       \item<4-> Blend neighbouring cells $\rightarrow$ smooth score map
     \end{itemize}
   \end{columns}
