@@ -213,4 +213,50 @@
   \end{itemize}
 \end{frame}
 
+% ------------------------------------------------------------------------------------------------
+\appendix
+\section{Appendix}
+
+\begin{frame}[fragile]{Calibration pseudocode: fit (offline, once per base rate)}
+\fontsize{7.5}{8.6}\selectfont
+\begin{verbatim}
+# z[i,j]: raw score (log-odds) per 2.7 mm cell, trained on 50/50 patches
+# cal split: held-out images with known lesion masks (never train, never test)
+
+f_pix  = mean over cal lesion images of (lesion area / breast area)    # about 0.0155
+pi_pix = base_rate(view) * f_pix                                       # p10: about 0.0016
+shift  = logit(pi_pix) - logit(0.5)          # Bayes: 50/50 training prior -> real prior
+
+hist = 4096 log-odds bins on [-17, 17], each (n_pixels, n_lesion_pixels)
+for image in cal_subset(view):               # cal_p10: 10 % lesion images
+    p = upsample_bilinear(sigmoid(z + shift))
+    for pixel in breast(image):
+        b = bin_of(logit(p[pixel]))
+        hist[b].n_pixels += 1;  hist[b].n_lesion_pixels += is_lesion(pixel)
+
+curve = IsotonicRegression(x = bin centres, y = n_lesion_pixels / n_pixels,
+                           weights = n_pixels)          # monotone: score -> probability
+save(shift, curve)
+# p05: reuse the p20 fit, then post_shift = logit(pi_pix(p05)) - logit(pi_pix(p20))
+\end{verbatim}
+\end{frame}
+
+\begin{frame}[fragile]{Calibration pseudocode: apply (every image)}
+\small
+\begin{verbatim}
+function calibrate(z, view):
+    shift, curve, post_shift = load(view)
+    p = upsample_bilinear(sigmoid(z + shift))     # 1. base-rate correction
+    q = interpolate(logit(p), curve.x, curve.y)   # 2. empirical correction
+    if post_shift != 0:                           # p05 only
+        q = sigmoid(logit(q) + post_shift)
+    return q                                      # P(lesion | base rate)
+
+heatmap = where(breast, calibrate(z, view), 0)
+\end{verbatim}
+\vspace{2mm}
+\footnotesize Both steps preserve order: rankings, AUROC and top-$k$ places do not change.
+Code: \texttt{scripts/behavior/msynth\_heatmap.py} (\texttt{fit}, \texttt{HeatmapModel.calibrate}).
+\end{frame}
+
 \end{document}

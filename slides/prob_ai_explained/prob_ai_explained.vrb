@@ -1,0 +1,16 @@
+\frametitle{Calibration pseudocode: apply (every image)}
+\small
+\begin{verbatim}
+function calibrate(z, view):
+    shift, curve, post_shift = load(view)
+    p = upsample_bilinear(sigmoid(z + shift))     # 1. base-rate correction
+    q = interpolate(logit(p), curve.x, curve.y)   # 2. empirical correction
+    if post_shift != 0:                           # p05 only
+        q = sigmoid(logit(q) + post_shift)
+    return q                                      # P(lesion | base rate)
+
+heatmap = where(breast, calibrate(z, view), 0)
+\end{verbatim}
+\vspace{2mm}
+\footnotesize Both steps preserve order: rankings, AUROC and top-$k$ places do not change.
+Code: \texttt{scripts/behavior/msynth\_heatmap.py} (\texttt{fit}, \texttt{HeatmapModel.calibrate}).
