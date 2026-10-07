@@ -96,7 +96,11 @@ Test whether people adapt their reliance to the aid's expressed uncertainty: the
 
 ### 6. Caveats to state in a paper
 - **Calibration holds on average, not case by case.** "30 % means 30 %" is true across many trials at that base rate,
-  not guaranteed within every subgroup. Measured overall, **not yet per breast density** — check before claiming it.
+  not guaranteed within every subgroup. **Checked per breast density** (`experiments/behavior_image_detection`,
+  density section): pooled calibration holds, but fatty / scattered maps over-state p (pixel O/E 0.82-0.88 at p50)
+  and hetero / dense maps under-state it (1.08-1.15), mostly for faint values (p 0.001-0.01). So a faint hint is
+  worth more in a dense breast than its number says, and less in a fatty one. Either fit density-specific
+  calibrators or model density in the reliance analysis.
 - **Pixel vs image probabilities.** The heatmap shows pixel-level p (is this spot lesion?), not "is there a lesion in
   this image?". For image-level questions, show the image-level P too or account for the mismatch.
 - **Synthetic images.** Calibration is established on M-SYNTH at the declared base rate; it does not carry over to real
