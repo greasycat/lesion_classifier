@@ -29,7 +29,7 @@ FIG.mkdir(exist_ok=True)
 EX = "images/ld1.1/dose100/r5mm/hetero/043/image.png"   # test image: clear lesion plus weaker false spots
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False, "savefig.bbox": "tight",
                      "savefig.dpi": 200})
-model = mh.HeatmapModel()
+model = mh.HeatmapModel(calib_mode="density")   # both calibrations; maps shown to readers use density mode
 CMAP = "inferno"
 sig = lambda x: 1 / (1 + np.exp(-x))  # noqa: E731
 
@@ -42,6 +42,7 @@ def load(rel):
 
 
 im, bm, z, lm = load(EX)
+EXD = model.density(EX)
 rs, cs = mh._bbox(bm, 40)
 gray = mh._gray(im, bm, (1.0, 99.5))
 
@@ -165,16 +166,10 @@ save(fig, "cls_4_smooth.png")
 
 # ---------------------------------------------------------------- 3. test-set pass: ranking + reliability
 man = pd.read_csv(ROOT / "manifests/msynth/test_p10.csv")
-edges = np.logspace(-6, 0, 25)
-H = np.zeros((3, len(edges) - 1))
 zl, zb = [], []
 for r in man.itertuples():
     a, b, zz, l = load(r.image)
-    p = model.calibrate(zz, "p10")
     lab = l if l is not None else np.zeros_like(b)
-    k = np.clip(np.digitize(p[b], edges) - 1, 0, len(edges) - 2)
-    H += np.stack([np.bincount(k, minlength=len(edges) - 1), np.bincount(k, weights=p[b], minlength=len(edges) - 1),
-                   np.bincount(k, weights=lab[b].astype(float), minlength=len(edges) - 1)])
     rr = np.arange(zz.shape[0]) * 32 + 16
     cc = np.arange(zz.shape[1]) * 32 + 16
     ok = (rr[:, None] < 1500) & (cc[None, :] < 3000)
@@ -194,23 +189,30 @@ ax.legend(frameon=False)
 ax.text(0.02, 0.9, f"AUROC = {auc:.3f}", transform=ax.transAxes)
 save(fig, "ranking.pdf")
 
-ok = H[0] > 0
-pred, obs = H[1][ok] / H[0][ok], H[2][ok] / H[0][ok]
-pix = H[0][ok]
-fig, axs = plt.subplots(1, 2, figsize=(7.6, 3.4))
-ax = axs[0]
-ax.loglog([1e-6, 1], [1e-6, 1], "k:", lw=1)
-ax.scatter(pred, np.maximum(obs, 1e-6), s=np.clip(np.log10(pix) * 8, 5, 80), color="C3", zorder=3)
-ax.set(xlabel="predicted p (pixel)", ylabel="observed lesion fraction", title="pixels, base rate 10 %", xlim=(1e-6, 1),
-       ylim=(1e-6, 1))
-img = pd.read_csv(ROOT / "experiments/behavior_image_detection/per_image.csv")
-d = img[img.set == "test_p10"]
-o = np.argsort(d.P_platt.to_numpy())
-bb = np.array_split(o, 8)
-ax = axs[1]
-ax.plot([0, 1], [0, 1], "k:", lw=1)
-ax.plot([d.P_platt.to_numpy()[i].mean() for i in bb], [d.lesion_present.to_numpy()[i].mean() for i in bb], "o-", color="C3")
-ax.set(xlabel="predicted P(lesion in image)", ylabel="observed fraction", title="images, base rate 10 %")
+# pixel reliability within each breast density, pooled vs per-density calibration (test, base rate 50 %)
+DENS = ("fatty", "scattered", "hetero", "dense")
+edges = np.r_[0, np.logspace(-4, 0, 17)]
+H = {(m, d): np.zeros((3, len(edges) - 1)) for m in ("pooled", "density") for d in DENS}
+for r in pd.read_csv(ROOT / "manifests/msynth/test_p50.csv").itertuples():
+    a, b, zz, l = load(r.image)
+    y = (l if l is not None else np.zeros_like(b))[b].astype(float)
+    for mode in ("pooled", "density"):
+        p = model.calibrate(zz, "p50", r.breast_density, mode)[b]
+        k = np.clip(np.digitize(p, edges) - 1, 0, len(edges) - 2)
+        H[mode, r.breast_density] += np.stack([np.bincount(k, minlength=len(edges) - 1),
+                                               np.bincount(k, weights=p, minlength=len(edges) - 1),
+                                               np.bincount(k, weights=y, minlength=len(edges) - 1)])
+fig, axs = plt.subplots(1, 2, figsize=(8.4, 3.7), sharey=True)
+for ax, mode, ttl in zip(axs, ("pooled", "density"), ("one curve for all breasts", "one curve per breast density")):
+    ax.loglog([1e-4, 1], [1e-4, 1], "k:", lw=1)
+    for d in DENS:
+        h = H[mode, d]
+        ok = h[0] > 1000
+        ax.loglog(h[1][ok] / h[0][ok], np.maximum(h[2][ok] / h[0][ok], 1e-4), "o-", ms=3,
+                  label=f"{d} (O/E {h[2].sum() / h[1].sum():.2f})")
+    ax.set(title=ttl, xlabel="predicted p (pixel)", xlim=(1e-4, 1), ylim=(1e-4, 1))
+    ax.legend(frameon=False, fontsize=8, loc="upper left")
+axs[0].set_ylabel("observed lesion fraction")
 fig.tight_layout()
 save(fig, "reliability.pdf")
 
@@ -220,7 +222,7 @@ xs = np.linspace(-10, 10, 400)
 stages = [("training prior 50/50", sig(xs), up(sig(z))),
           ("+ base rate 10 %", sig(xs + cal["shift"]), up(sig(z + cal["shift"]))),
           ("+ correction fit on calibration set", np.interp(np.log(sig(xs + cal["shift"])) - np.log1p(-sig(xs + cal["shift"])),
-                                                            cal["iso_x"], cal["iso_y"]), model.calibrate(z, "p10"))]
+                                                            cal["iso_x"], cal["iso_y"]), model.calibrate(z, "p10", mode="pooled"))]
 norm = LogNorm(1e-3, 1, clip=True)
 for k in range(3):
     fig, axs = plt.subplots(1, 2, figsize=(9.5, 3.3), gridspec_kw={"width_ratios": [1, 1.6]})
@@ -236,23 +238,42 @@ for k in range(3):
     fig.tight_layout()
     save(fig, f"cal_{k + 1}.png")
 
+# step 4: one curve per breast density
+fig, axs = plt.subplots(1, 2, figsize=(9.5, 3.3), gridspec_kw={"width_ratios": [1, 1.6]})
+ax = axs[0]
+ax.plot(xs, np.clip(stages[2][1], 1e-6, 1), lw=1.2, alpha=0.4, color="C2", label="one curve for all")
+for j, d in enumerate(("fatty", "scattered", "hetero", "dense")):
+    c = model.params("p10", d)
+    L = np.log(sig(xs + c["shift"])) - np.log1p(-sig(xs + c["shift"]))
+    q = np.clip(np.interp(L, c["iso_x"], c["iso_y"]), 1e-7, 1 - 1e-7)
+    q = sig(np.log(q) - np.log1p(-q) + c["post_shift"])
+    ax.plot(xs, np.clip(q, 1e-6, 1), lw=2.5 if d == EXD else 1.6, color=f"C{j + 3}", label=d)
+ax.set(yscale="log", ylim=(1e-5, 1.5), xlabel="model score (log-odds)", ylabel="probability shown")
+ax.legend(frameon=False, fontsize=8, loc="upper left")
+p4 = model.calibrate(z, "p10", EXD)
+h = overlay(axs[1], p4, norm)
+fig.colorbar(h, ax=axs[1], fraction=0.03, label="p(lesion)")
+axs[1].set_title(f"{EXD} breast: max p = {np.nanmax(np.where(bm, p4, np.nan)):.2f}", fontsize=10)
+fig.tight_layout()
+save(fig, "cal_4.png")
+
 # ---------------------------------------------------------------- 5. base rate: same image, two views
 fig, axs = plt.subplots(1, 2, figsize=(9.5, 2.8))
 for ax, v in zip(axs, ("p10", "p50")):
-    h = overlay(ax, model.calibrate(z, v), norm)
+    h = overlay(ax, model.calibrate(z, v, EXD), norm)
     ax.set_title(f"base rate {int(model.cal['views'][v]['prevalence'] * 100)} %   (max p = "
-                 f"{np.where(bm, model.calibrate(z, v), 0).max():.2f})", fontsize=11)
+                 f"{np.where(bm, model.calibrate(z, v, EXD), 0).max():.2f})", fontsize=11)
 fig.colorbar(h, ax=axs, fraction=0.02, label="p(lesion)")
 save(fig, "baserate.png")
 
 
 # ---------------------------------------------------------------- 6. top-k places
 def top_places(view, k, sep_mm=10.0):
-    s = up(sig(z + model.cal["views"][view]["shift"])) * bm
+    s = up(sig(z + model.params(view, EXD)["shift"])) * bm
     q = F.avg_pool2d(torch.from_numpy(s).float()[None, None], 8)[0, 0]
     loc = (q == F.max_pool2d(q[None, None], 3, 1, 1)[0, 0]) & (q > 0)
     ii, jj = torch.nonzero(loc, as_tuple=True)
-    p = model.calibrate(z, view)
+    p = model.calibrate(z, view, EXD)
     out = []
     for t in torch.argsort(q[ii, jj], descending=True).tolist():
         r, c = int(ii[t]) * 8 + 4, int(jj[t]) * 8 + 4
@@ -276,12 +297,14 @@ for n, (q, r, c) in enumerate(pl, 1):
 ax.set_title("   ".join(f"#{n}  p = {q:.2g}" for n, (q, _, _) in enumerate(pl, 1)), fontsize=11)
 save(fig, "topk.png")
 
-T = pd.read_csv(HERE / "data/topk_recall.csv").query("view == 'p10'")
+DET = ROOT / "experiments/behavior_image_detection/density"     # results with density calibration
+T = pd.read_csv(DET / "per_image_features.csv")
+T = T[(T.split == "test") & (T.lesion_present == 1)].sort_values("view").drop_duplicates("image")
 fig, ax = plt.subplots(figsize=(6, 3.0))
 groups = ["fatty", "scattered", "hetero", "dense"]
 x = np.arange(len(groups) + 1)
 for j, k in enumerate((1, 3, 5)):
-    vals = [np.mean(T.rank_near <= k)] + [np.mean(T[T.bd == g].rank_near <= k) for g in groups]
+    vals = [np.mean(T.place_rank <= k)] + [np.mean(T[T.breast_density == g].place_rank <= k) for g in groups]
     ax.bar(x + (j - 1) * 0.26, vals, 0.26, label=f"top {k}", color=f"C{j}")
 ax.set(xticks=x, xticklabels=["all"] + groups, ylim=(0.5, 1.02), ylabel="sensitivity (recall)")
 ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18))
@@ -289,6 +312,7 @@ save(fig, "topk_recall.pdf")
 
 # ---------------------------------------------------------------- 7. image-level ROC with operating points
 from sklearn.metrics import roc_curve  # noqa: E402
+img = pd.read_csv(DET / "per_image.csv")
 fig, ax = plt.subplots(figsize=(5.2, 4.2))
 for v, col in (("test_p10", "C3"), ("test_p50", "C0")):
     d = img[img.set == v]

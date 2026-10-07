@@ -105,13 +105,15 @@
 % ------------------------------------------------------------------------------------------------
 \begin{frame}{Step 2: calibration}
   \centering
-  \includegraphics<1>[width=0.92\linewidth]{cal_1.png}%
-  \includegraphics<2>[width=0.92\linewidth]{cal_2.png}%
-  \includegraphics<3>[width=0.92\linewidth]{cal_3.png}
+  \includegraphics<1>[width=0.84\linewidth]{cal_1.png}%
+  \includegraphics<2>[width=0.84\linewidth]{cal_2.png}%
+  \includegraphics<3>[width=0.84\linewidth]{cal_3.png}%
+  \includegraphics<4>[width=0.84\linewidth]{cal_4.png}
   \begin{itemize}
     \item<1-> Raw scores assume lesions are as common as normal tissue: \alert{everything looks hot}
     \item<2-> Bayes' rule with the true base rate (10\,\% of images): probabilities drop
     \item<3-> Fine-tune on held-out images so that ``30\,\%'' really means 30\,\%
+    \item<4-> One curve per breast density: faint spots count more in dense breasts
   \end{itemize}
 \end{frame}
 
@@ -122,9 +124,10 @@
     \includegraphics[width=\linewidth]{reliability.pdf}
     \column{0.34\textwidth}
     \begin{itemize}
-      \item Unseen test images
-      \item Dots on the diagonal = \alert{honest} probabilities
-      \item Holds per spot and per image
+      \item Unseen test images, base rate 50\,\%
+      \item On the diagonal = \alert{honest} probabilities
+      \item One curve for all: fatty over-, dense under-stated
+      \item One curve per density: honest in every breast type
     \end{itemize}
   \end{columns}
 \end{frame}
@@ -159,13 +162,14 @@
     \includegraphics[width=\linewidth]{roc.pdf}
     \column{0.50\textwidth}
     \begin{itemize}
-      \item AUROC \alert{0.92} (95\,\% CI 0.87--0.96), base rate 10\,\%
-      \item $P \geq 0.3$: sensitivity (recall) 67\,\%, specificity 99\,\%
-      \item Precision 88\,\%: flagged images that truly have a lesion
-      \item 90\,\% sensitivity costs: specificity 68\,\%, precision 24\,\%
-      \item Calibration error 1.8\,\% (ECE)
+      \item AUROC \alert{0.93} (95\,\% CI 0.88--0.97), base rate 10\,\%
+      \item $P \geq 0.3$: sensitivity (recall) 70\,\%, specificity 99\,\%
+      \item Precision 87\,\%: flagged images that truly have a lesion
+      \item 90\,\% sensitivity costs: specificity 73\,\%, precision 27\,\%
+      \item Calibration error 1.7\,\% (ECE)
     \end{itemize}
   \end{columns}
+  \vfill{\scriptsize Per-density calibration; with one curve for all breasts, AUROC is 0.92.}
 \end{frame}
 
 \begin{frame}{Where is the lesion?}
@@ -174,13 +178,13 @@
     \includegraphics[width=\linewidth]{topk_recall.pdf}
     \column{0.46\textwidth}
     \begin{itemize}
-      \item Sensitivity (recall) of the top-1 place: \alert{83\,\%}
+      \item Sensitivity (recall) of the top-1 place: \alert{84\,\%}
       \item Top 3: \alert{93\,\%}; top 5: 96\,\%
       \item Dense breasts hardest: top 3 = 84\,\%
-      \item Pixel-level average precision 0.68 (chance 0.002)
+      \item Pixel-level average precision 0.71 (chance 0.002)
     \end{itemize}
   \end{columns}
-  \vfill{\scriptsize A place counts as a hit if it lies within 2.7\,mm of the lesion edge; 1{,}200 test lesion images.}
+  \vfill{\scriptsize A place counts as a hit if it lies within 2.7\,mm of the lesion edge; 600 test lesion images.}
 \end{frame}
 
 \begin{frame}{Performance by condition}
@@ -189,17 +193,17 @@
     \hline
     condition & lesion images & image AUROC & top-3 sensitivity (recall) \\
     \hline
-    fatty / scattered breast & 148 / 155 & 1.00 / 0.98 & 1.00 / 0.97 \\
-    heterogeneous / dense breast & 151 / 146 & 0.81 / 0.73 & 0.91 / 0.84 \\
-    lesion 5\,mm / 7\,mm radius & 435 / 165 & 0.88 / 0.99 & 0.90 / 1.00 \\
-    \textit{unseen}: 9\,mm lesions / low dose & 60 / 240 & 0.99 / 0.93 & --- \\
+    fatty / scattered breast & 148 / 155 & 1.00 / 0.97 & 1.00 / 0.99 \\
+    heterogeneous / dense breast & 151 / 146 & 0.81 / 0.74 & 0.91 / 0.84 \\
+    lesion 5\,mm / 7\,mm radius & 435 / 165 & 0.89 / 0.99 & 0.91 / 1.00 \\
+    \textit{unseen}: 9\,mm lesions / low dose & 60 / 240 & 0.99 / 0.94 & --- \\
     \hline
   \end{tabular}\\[2pt]
-  {\scriptsize AUROC: test images at base rate 50\,\%; top-3 sensitivity: all 1{,}200 test lesion images.}
+  {\scriptsize AUROC: test images at base rate 50\,\%; top-3 sensitivity: 600 test lesion images.}
   \vspace{0.3cm}
   \begin{itemize}
     \item Hard cases: small, low-contrast lesions in dense breasts
-    \item Real mammograms: pixel average precision drops from 0.68 to 0.27 (synthetic training only)
+    \item Real mammograms: pixel average precision 0.27 vs 0.68 on synthetic (one-curve calibration)
   \end{itemize}
 \end{frame}
 
@@ -207,7 +211,7 @@
 \begin{frame}{Take-aways}
   \begin{itemize}
     \item The AI \alert{ranks} spots (classification) and \alert{states probabilities} (calibration)
-    \item Probabilities are honest at the declared base rate: ``30\,\%'' is right about 30\,\% of the time
+    \item Probabilities are honest at the declared base rate and within each breast density
     \item Strong in fatty breasts; weaker and less certain in dense breasts
     \item Calibrated on synthetic images only; not validated for real mammograms
   \end{itemize}
@@ -218,7 +222,7 @@
 \section{Appendix}
 
 \begin{frame}[fragile]{Calibration pseudocode: fit (offline, once per base rate)}
-\fontsize{7.5}{8.6}\selectfont
+\fontsize{7}{8}\selectfont
 \begin{verbatim}
 # z[i,j]: raw score (log-odds) per 2.7 mm cell, trained on 50/50 patches
 # cal split: held-out images with known lesion masks (never train, never test)
@@ -238,21 +242,23 @@ curve = IsotonicRegression(x = bin centres, y = n_lesion_pixels / n_pixels,
                            weights = n_pixels)          # monotone: score -> probability
 save(shift, curve)
 # p05: reuse the p20 fit, then post_shift = logit(pi_pix(p05)) - logit(pi_pix(p20))
+# density mode: same fit per breast density on the full cal split,
+#               then post_shift = logit(pi_pix(view)) - logit(pi_pix(full))
 \end{verbatim}
 \end{frame}
 
 \begin{frame}[fragile]{Calibration pseudocode: apply (every image)}
 \small
 \begin{verbatim}
-function calibrate(z, view):
-    shift, curve, post_shift = load(view)
+function calibrate(z, view, density):
+    shift, curve, post_shift = load(view, density)  # pooled: load(view)
     p = upsample_bilinear(sigmoid(z + shift))     # 1. base-rate correction
     q = interpolate(logit(p), curve.x, curve.y)   # 2. empirical correction
     if post_shift != 0:                           # p05 only
         q = sigmoid(logit(q) + post_shift)
     return q                                      # P(lesion | base rate)
 
-heatmap = where(breast, calibrate(z, view), 0)
+heatmap = where(breast, calibrate(z, view, density), 0)
 \end{verbatim}
 \vspace{2mm}
 \footnotesize Both steps preserve order: rankings, AUROC and top-$k$ places do not change.

@@ -19,8 +19,11 @@ Localization: NMS peaks (arm A's calib_eval.candidates); a peak hits if within l
     LROC AUC   P(lesion image scores higher than a lesion-free one AND its top peak is on the lesion)
 CIs: 2,000 phantom-level bootstrap replicates.
 
-Run: uv run python scripts/behavior/image_detection_eval.py [--reuse]
-Out: experiments/behavior_image_detection/{per_image.csv, results.json, reliability.png}
+Also: place_rank = rank of the first top-k place (notebook rule: peaks of the pre-isotonic map >= 10 mm apart) within
+lesion radius + 32 px of the lesion centre (99 = not in the top 5); PxAP = pooled pixel average precision on test.
+
+Run: uv run python scripts/behavior/image_detection_eval.py [--calib pooled|density] [--reuse]
+Out: experiments/behavior_image_detection/{per_image.csv, results.json, reliability.png}  (density: .../density/)
 """
 
 import argparse
@@ -54,12 +57,34 @@ def logit(p):
 
 
 # ----------------------------------------------------------------------------- per-image features
-def features():
+def top_places(hm, z, bm, prob, c, k=5, sep_mm=10.0):
+    """Notebook top-k rule: peaks of the pre-isotonic map (no plateaus), greedy >= sep_mm apart -> [(p, row, col)]."""
+    import torch.nn.functional as F
+    s = torch.sigmoid(torch.as_tensor(z).double() + c["shift"])
+    s = acore.upsample_cells(s, acore.SHAPE).float() * torch.from_numpy(bm)
+    q = F.avg_pool2d(s[None, None], 8)[0, 0]
+    loc = (q == F.max_pool2d(q[None, None], 3, 1, 1)[0, 0]) & (q > 0)
+    ii, jj = torch.nonzero(loc, as_tuple=True)
+    out = []
+    for t in torch.argsort(q[ii, jj], descending=True).tolist():
+        r, cc = int(ii[t]) * 8 + 4, int(jj[t]) * 8 + 4
+        if all(np.hypot(r - a, cc - b) * PX_MM >= sep_mm for _, a, b in out):
+            out.append((float(prob[r, cc]), r, cc))
+            if len(out) == k:
+                break
+    return out
+
+
+PX_EDGES = np.linspace(-17, 17, 4097)
+
+
+def features(calib="pooled"):
     rows_by_img = {}
     for name, view in SETS.items():
         for r in pd.read_csv(MAN / f"{name}.csv").itertuples(index=False):
             rows_by_img.setdefault(r.image, (r, set()))[1].add(view)
-    hm, out, t0 = HeatmapModel(), [], time.time()
+    hm, out, t0 = HeatmapModel(calib_mode=calib), [], time.time()
+    pxh = {}
     for k, (img, (r, views)) in enumerate(rows_by_img.items()):
         im = acore.load_msynth(img)
         bm = hm.breast(img, im)
@@ -67,8 +92,20 @@ def features():
         bm_t = torch.from_numpy(bm).to(hm.device)
         cen = json.loads(r.lesion_rc) if r.lesion_present else None
         rad = r.lesion_radius_mm / PX_MM + 32
+        lm = hm.lesion(img) if r.lesion_present else None
         for v in sorted(views):
-            p = torch.from_numpy(hm.calibrate(z, v)).to(hm.device)
+            c = hm.params(v, r.breast_density)
+            pn = hm.calibrate_with(z, c)
+            p = torch.from_numpy(pn).to(hm.device)
+            places = top_places(hm, z, bm, pn, c)
+            rank = next((n for n, (_, rw, cl) in enumerate(places, 1)
+                         if cen is not None and np.hypot(rw - cen[0], cl - cen[1]) <= rad), 99)
+            if r.split == "test":
+                lp = np.log(pn[bm]) - np.log1p(-pn[bm])
+                y = lm[bm] if lm is not None else np.zeros(int(bm.sum()), bool)
+                b = np.clip(np.digitize(lp, PX_EDGES) - 1, 0, 4095)
+                h = np.stack([np.bincount(b, minlength=4096), np.bincount(b, weights=y.astype(float), minlength=4096)])
+                pxh[v] = pxh.get(v, 0) + h
             pw = p[bm_t]
             top = torch.topk(pw, min(TOPN, pw.numel())).values
             peaks = candidates(p, bm_t, maxc=5)
@@ -78,10 +115,20 @@ def features():
                         "lesion_radius_mm": r.lesion_radius_mm, "dose_pct": r.dose_pct,
                         "max_p": float(top[0]), "top_mean": float(top.mean()), "psum": float(pw.sum()),
                         "peak1_p": peaks[0][0] if peaks else 0.0,
-                        "top1_hit": bool(hits[:1] and hits[0]), "top3_hit": any(hits[:3])})
+                        "top1_hit": bool(hits[:1] and hits[0]), "top3_hit": any(hits[:3]), "split": r.split,
+                        "place_rank": rank, "place1_p": places[0][0] if places else 0.0})
         if k % 250 == 0:
             print(f"{k}/{len(rows_by_img)} images, {time.time() - t0:.0f}s", flush=True)
-    return pd.DataFrame(out)
+    return pd.DataFrame(out), pxh
+
+
+def ap_from_hist(h):
+    """Average precision from a (2, bins) histogram of (pixels, lesion pixels), bins scanned from high p down."""
+    n, y = h[0][::-1], h[1][::-1]
+    tp, fp = np.cumsum(y), np.cumsum(n - y)
+    prec = tp / np.maximum(tp + fp, 1)
+    rec = tp / max(y.sum(), 1)
+    return float(np.sum(np.diff(np.r_[0, rec]) * prec))
 
 
 # ----------------------------------------------------------------------------- metrics
@@ -152,10 +199,18 @@ def summarise(d, col, ci=True):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reuse", action="store_true", help="reuse per_image features if present")
+    ap.add_argument("--calib", default="pooled", choices=["pooled", "density"])
     a = ap.parse_args()
+    global OUT
+    if a.calib == "density":
+        OUT = OUT / "density"
     OUT.mkdir(parents=True, exist_ok=True)
     f_csv = OUT / "per_image_features.csv"
-    F = pd.read_csv(f_csv) if a.reuse and f_csv.exists() else features()
+    pxh = None
+    if a.reuse and f_csv.exists():
+        F = pd.read_csv(f_csv)
+    else:
+        F, pxh = features(a.calib)
     F.to_csv(f_csv, index=False, float_format="%.8g")
 
     sets = {n: set(pd.read_csv(MAN / f"{n}.csv").image) for n in SETS}
@@ -180,7 +235,8 @@ def main():
         return d
 
     R = {"image_calibrators": {v: {"a": fits[v][0], "b": fits[v][1], "cal_prevalence": prior[v]} for v in VIEWS},
-         "mean_lesion_area_px": area, "topN": TOPN, "n_boot": NBOOT, "sets": {}}
+         "mean_lesion_area_px": area, "topN": TOPN, "n_boot": NBOOT, "calib": a.calib, "sets": {},
+         "pxap_test": {v: ap_from_hist(h) for v, h in (pxh or {}).items()}}
     per = []
     for n in SETS:
         if n.startswith("cal_"):
@@ -204,6 +260,14 @@ def main():
             neg = t[(t.lesion_present == 0) & ((t.breast_density == val) if col == "breast_density" else True)]
             d = pd.concat([pos, neg])
             R["strata_test_p50"][f"{col}={val}"] = {k: summarise(d, "P_platt", ci=False)[k] for k in ("n_lesion", "auroc", "ap", "top1_hit", "lesion_P_below_0.1")}
+
+    # top-k place sensitivity (recall), all distinct test lesion images
+    L = F[(F.split == "test") & (F.lesion_present == 1)].sort_values("view").drop_duplicates("image")
+    sens = lambda g: {k: float((g.place_rank <= k).mean()) for k in (1, 3, 5)}  # noqa: E731
+    R["topk_test"] = {"n_lesion_images": int(len(L)), "all": sens(L),
+                      **{f"breast_density={d}": sens(g) for d, g in L.groupby("breast_density")},
+                      **{f"lesion_radius_mm={d}": sens(g) for d, g in L.groupby("lesion_radius_mm")}}
+    print("top-k", R["topk_test"]["n_lesion_images"], R["topk_test"]["all"], "PxAP", R["pxap_test"], flush=True)
 
     (OUT / "results.json").write_text(json.dumps(R, indent=1, default=float))
     plot(P)

@@ -1,0 +1,4 @@
+purpose     = "per-image detection of A1 L5 on M-SYNTH with the per-breast-density calibrators: per_image_features.csv"
+expectation = "within-density ranking unchanged; pooled-calibration run reproduces round 1 (p10 AUROC 0.916, PxAP 0.684)"
+created     = 2026-10-07
+produced_by = "scripts/behavior/image_detection_eval.py --calib density"

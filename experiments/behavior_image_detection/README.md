@@ -84,3 +84,22 @@ O/E = observed lesion pixels / sum of p over breast pixels (1 = calibrated; < 1 
   Above p ~ 0.1 all densities sit near the diagonal.
 - Image level shows the same split at p50: scattered P too high (0.58 vs 0.51), dense too low (0.44 vs 0.49).
 - p10 has 13-19 lesion images per density, so its per-density slopes are unstable; p50 carries the evidence.
+
+## With per-density calibration (`--calib density`, `density/`)
+Same evaluation with the per-breast-density calibrators (`../behavior_heatmaps/README.md`). The pooled run was re-done
+with the extended script and reproduces the numbers above exactly (p10 AUROC 0.916, PxAP 0.684).
+
+| test view | calibration | image AUROC [95% CI] | AP | ECE | PxAP |
+|---|---|---|---|---|---|
+| p10 | pooled | 0.916 [0.865, 0.958] | 0.794 | 0.018 | 0.684 |
+| p10 | **density** | **0.930** [0.884, 0.966] | 0.814 | 0.017 | **0.711** |
+| p50 | pooled | 0.912 | 0.929 | 0.030 | 0.764 |
+| p50 | **density** | 0.919 | 0.933 | 0.040 | 0.773 |
+
+- At P >= 0.3 (p10): sensitivity (recall) 0.70, specificity 0.99, precision 0.87 (pooled 0.67 / 0.99 / 0.88);
+  at 90 % sensitivity: specificity 0.73, precision 0.27 (pooled 0.68 / 0.24).
+- Within-density AUROC is unchanged (dense 0.73, fatty 1.00): each density keeps one monotone curve. The gain comes from
+  putting the densities on a common, honest scale.
+- Top-k places (notebook rule, 600 distinct test lesion images): sensitivity (recall) top-1 0.835, top-3 0.933,
+  top-5 0.960 for both calibrations; dense top-3 0.84.
+- Image-level P at p50 has a slightly higher ECE with density maps (0.040 vs 0.030); p10 is unchanged (0.017).
