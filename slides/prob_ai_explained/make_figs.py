@@ -1,6 +1,6 @@
 # purpose:     figures for the prob_ai_explained Beamer deck: how the A1 L5 behaviour-study map turns a mammogram
-#              into calibrated lesion probabilities (patch classification -> score map -> base-rate shift ->
-#              isotonic calibration -> reliability, base rate, top-k places)
+#              into calibrated lesion probabilities (patch classification -> score map -> prevalence shift ->
+#              isotonic calibration -> reliability, prevalence, top-k places)
 # expectation: every number and map comes from the read-only A1 checkpoint and calibrators on M-SYNTH test images
 # created:     2026-10-07
 """Run: uv run python slides/prob_ai_explained/make_figs.py   -> slides/prob_ai_explained/figs/*.pdf|png"""
@@ -189,7 +189,7 @@ ax.legend(frameon=False)
 ax.text(0.02, 0.9, f"AUROC = {auc:.3f}", transform=ax.transAxes)
 save(fig, "ranking.pdf")
 
-# pixel reliability within each breast density, pooled vs per-density calibration (test, base rate 50 %)
+# pixel reliability within each breast density, pooled vs per-density calibration (test, prevalence 50 %)
 DENS = ("fatty", "scattered", "hetero", "dense")
 edges = np.r_[0, np.logspace(-4, 0, 17)]
 H = {(m, d): np.zeros((3, len(edges) - 1)) for m in ("pooled", "density") for d in DENS}
@@ -220,7 +220,7 @@ save(fig, "reliability.pdf")
 cal = model.cal["views"]["p10"]
 xs = np.linspace(-10, 10, 400)
 stages = [("training prior 50/50", sig(xs), up(sig(z))),
-          ("+ base rate 10 %", sig(xs + cal["shift"]), up(sig(z + cal["shift"]))),
+          ("+ prevalence 10 %", sig(xs + cal["shift"]), up(sig(z + cal["shift"]))),
           ("+ correction fit on calibration set", np.interp(np.log(sig(xs + cal["shift"])) - np.log1p(-sig(xs + cal["shift"])),
                                                             cal["iso_x"], cal["iso_y"]), model.calibrate(z, "p10", mode="pooled"))]
 norm = LogNorm(1e-3, 1, clip=True)
@@ -257,11 +257,11 @@ axs[1].set_title(f"{EXD} breast: max p = {np.nanmax(np.where(bm, p4, np.nan)):.2
 fig.tight_layout()
 save(fig, "cal_4.png")
 
-# ---------------------------------------------------------------- 5. base rate: same image, two views
+# ---------------------------------------------------------------- 5. prevalence: same image, two views
 fig, axs = plt.subplots(1, 2, figsize=(9.5, 2.8))
 for ax, v in zip(axs, ("p10", "p50")):
     h = overlay(ax, model.calibrate(z, v, EXD), norm)
-    ax.set_title(f"base rate {int(model.cal['views'][v]['prevalence'] * 100)} %   (max p = "
+    ax.set_title(f"prevalence {int(model.cal['views'][v]['prevalence'] * 100)} %   (max p = "
                  f"{np.where(bm, model.calibrate(z, v, EXD), 0).max():.2f})", fontsize=11)
 fig.colorbar(h, ax=axs, fraction=0.02, label="p(lesion)")
 save(fig, "baserate.png")
@@ -318,7 +318,7 @@ for v, col in (("test_p10", "C3"), ("test_p50", "C0")):
     d = img[img.set == v]
     y, P = d.lesion_present.to_numpy(), d.P_platt.to_numpy()
     fpr, tpr, _ = roc_curve(y, P)
-    ax.plot(fpr, tpr, color=col, lw=2, label=f"base rate {v[-2:]} %  (AUROC {roc_auc_score(y, P):.2f})")
+    ax.plot(fpr, tpr, color=col, lw=2, label=f"prevalence {v[-2:]} %  (AUROC {roc_auc_score(y, P):.2f})")
     if v == "test_p10":
         for t, mk in ((0.1, "s"), (0.3, "o"), (0.5, "^")):
             f = P >= t

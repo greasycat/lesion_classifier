@@ -40,7 +40,7 @@
     \node[box=gray] (img) {mammogram};
     \node[box=blue, right=of img] (cls) {\textbf{1. Classify}\\patches};
     \node[box=blue, right=of cls] (map) {score map\\(ranking)};
-    \node[box=orange, right=of map, text width=2.3cm] (cal) {\textbf{2. Calibrate}\\to base rate};
+    \node[box=orange, right=of map, text width=2.3cm] (cal) {\textbf{2. Calibrate}\\to prevalence};
     \node[box=red, right=of cal] (out) {probability\\heatmap};
     \draw[arr] (img) -- (cls); \draw[arr] (cls) -- (map); \draw[arr] (map) -- (cal); \draw[arr] (cal) -- (out);
   \end{tikzpicture}
@@ -111,7 +111,7 @@
   \includegraphics<4>[width=0.84\linewidth]{cal_4.png}
   \begin{itemize}
     \item<1-> Raw scores assume lesions are as common as normal tissue: \alert{everything looks hot}
-    \item<2-> Bayes' rule with the true base rate (10\,\% of images): probabilities drop
+    \item<2-> Bayes' rule with the true prevalence (10\,\% of images): probabilities drop
     \item<3-> Fine-tune on held-out images so that ``30\,\%'' really means 30\,\%
     \item<4-> One curve per breast density: faint spots count more in dense breasts
   \end{itemize}
@@ -124,7 +124,7 @@
     \includegraphics[width=\linewidth]{reliability.pdf}
     \column{0.34\textwidth}
     \begin{itemize}
-      \item Unseen test images, base rate 50\,\%
+      \item Unseen test images, prevalence 50\,\%
       \item On the diagonal = \alert{honest} probabilities
       \item One curve for all: fatty over-, dense under-stated
       \item One curve per density: honest in every breast type
@@ -133,7 +133,7 @@
 \end{frame}
 
 % ------------------------------------------------------------------------------------------------
-\begin{frame}{The base rate is part of the answer}
+\begin{frame}{Prevalence is part of the answer}
   \centering
   \includegraphics[width=0.95\linewidth]{baserate.png}
   \begin{itemize}
@@ -162,7 +162,7 @@
     \includegraphics[width=\linewidth]{roc.pdf}
     \column{0.50\textwidth}
     \begin{itemize}
-      \item AUROC \alert{0.93} (95\,\% CI 0.88--0.97), base rate 10\,\%
+      \item AUROC \alert{0.93} (95\,\% CI 0.88--0.97), prevalence 10\,\%
       \item $P \geq 0.3$: sensitivity (recall) 70\,\%, specificity 99\,\%
       \item Precision 87\,\%: flagged images that truly have a lesion
       \item 90\,\% sensitivity costs: specificity 73\,\%, precision 27\,\%
@@ -199,7 +199,7 @@
     \textit{unseen}: 9\,mm lesions / low dose & 60 / 240 & 0.99 / 0.94 & --- \\
     \hline
   \end{tabular}\\[2pt]
-  {\scriptsize AUROC: test images at base rate 50\,\%; top-3 sensitivity: 600 test lesion images.}
+  {\scriptsize AUROC: test images at prevalence 50\,\%; top-3 sensitivity: 600 test lesion images.}
   \vspace{0.3cm}
   \begin{itemize}
     \item Hard cases: small, low-contrast lesions in dense breasts
@@ -211,7 +211,7 @@
 \begin{frame}{Take-aways}
   \begin{itemize}
     \item The AI \alert{ranks} spots (classification) and \alert{states probabilities} (calibration)
-    \item Probabilities are honest at the declared base rate and within each breast density
+    \item Probabilities are honest at the declared prevalence and within each breast density
     \item Strong in fatty breasts; weaker and less certain in dense breasts
     \item Calibrated on synthetic images only; not validated for real mammograms
   \end{itemize}
@@ -221,14 +221,14 @@
 \appendix
 \section{Appendix}
 
-\begin{frame}[fragile]{Calibration pseudocode: fit (offline, once per base rate)}
+\begin{frame}[fragile]{Calibration pseudocode: fit (offline, once per prevalence)}
 \fontsize{7}{8}\selectfont
 \begin{verbatim}
 # z[i,j]: raw score (log-odds) per 2.7 mm cell, trained on 50/50 patches
 # cal split: held-out images with known lesion masks (never train, never test)
 
 f_pix  = mean over cal lesion images of (lesion area / breast area)    # about 0.0155
-pi_pix = base_rate(view) * f_pix                                       # p10: about 0.0016
+pi_pix = prevalence(view) * f_pix                                      # p10: about 0.0016
 shift  = logit(pi_pix) - logit(0.5)          # Bayes: 50/50 training prior -> real prior
 
 hist = 4096 log-odds bins on [-17, 17], each (n_pixels, n_lesion_pixels)
@@ -252,11 +252,11 @@ save(shift, curve)
 \begin{verbatim}
 function calibrate(z, view, density):
     shift, curve, post_shift = load(view, density)  # pooled: load(view)
-    p = upsample_bilinear(sigmoid(z + shift))     # 1. base-rate correction
+    p = upsample_bilinear(sigmoid(z + shift))     # 1. prevalence correction
     q = interpolate(logit(p), curve.x, curve.y)   # 2. empirical correction
     if post_shift != 0:                           # p05 only
         q = sigmoid(logit(q) + post_shift)
-    return q                                      # P(lesion | base rate)
+    return q                                      # P(lesion | prevalence)
 
 heatmap = where(breast, calibrate(z, view, density), 0)
 \end{verbatim}

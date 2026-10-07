@@ -26,7 +26,7 @@ section): fatty / scattered maps over-state p, hetero / dense under-state it, mo
 | p50 | control | 0.01092 | 0.92 | 0.85 | 1.12 | 1.19 |
 | p50 | **density** | **0.01077** [0.00883, 0.01293] | 1.00 | 1.01 | 1.02 | 0.95 |
 
-- Control vs pooled NLL ratio 0.976 / 0.992 (limit 1.05): the post-fit shift transfers the full-cal fit to other base rates.
+- Control vs pooled NLL ratio 0.976 / 0.992 (limit 1.05): the post-fit shift transfers the full-cal fit to other prevalences.
 - Density vs pooled NLL ratio 0.944 / 0.978 (limit 1.02); O/E closer to 1 for 3 / 4 (p10) and 4 / 4 (p50) densities. All pass.
 - p10 per-density O/E rests on 13-19 lesion images per density (e.g. hetero 1.41, 95 % CI 0.83-2.13); p50 is the stronger evidence.
 - Ranking within an image is unchanged (each image uses one monotone curve); across densities, scores are re-scaled, so
