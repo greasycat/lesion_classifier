@@ -1,0 +1,167 @@
+% prob_ai_explained: how the behaviour-study AI turns a mammogram into calibrated lesion probabilities.
+% Figures: uv run python slides/prob_ai_explained/make_figs.py ; build: latexmk -pdf prob_ai_explained.tex
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle]{metropolis}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\graphicspath{{figs/}}
+\setbeamertemplate{frame footer}{\insertshorttitle}
+\setbeamerfont{footnote}{size=\tiny}
+
+\title{Probabilistic AI, explained}
+\subtitle{How the heatmap aid turns a mammogram into lesion probabilities}
+\date{\today}
+
+\tikzset{box/.style={draw, rounded corners, fill=#1!15, minimum height=1.1cm, text width=1.9cm, align=center, font=\small},
+         arr/.style={-{Stealth[length=3mm]}, thick}}
+
+\begin{document}
+
+\maketitle
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{The question the AI answers}
+  \begin{columns}[c]
+    \column{0.58\textwidth}
+    \includegraphics[width=\linewidth]{task.png}
+    \column{0.40\textwidth}
+    \begin{itemize}
+      \item Synthetic mammograms (M-SYNTH, FDA) with known lesions
+      \item For every spot: \alert{how likely is it lesion?}
+      \item Output: a probability heatmap, not a yes/no
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Two steps}
+  \centering
+  \begin{tikzpicture}[node distance=0.6cm]
+    \node[box=gray] (img) {mammogram};
+    \node[box=blue, right=of img] (cls) {\textbf{1. Classify}\\patches};
+    \node[box=blue, right=of cls] (map) {score map\\(ranking)};
+    \node[box=orange, right=of map, text width=2.3cm] (cal) {\textbf{2. Calibrate}\\to base rate};
+    \node[box=red, right=of cal] (out) {probability\\heatmap};
+    \draw[arr] (img) -- (cls); \draw[arr] (cls) -- (map); \draw[arr] (map) -- (cal); \draw[arr] (cal) -- (out);
+  \end{tikzpicture}
+  \vspace{1cm}
+  \begin{itemize}
+    \item Step 1 learns \alert{which spots look most like a lesion}
+    \item Step 2 turns those scores into \alert{honest probabilities}
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Step 1: classification}
+  \begin{columns}[c]
+    \column{0.60\textwidth}
+    \centering
+    \includegraphics<1>[width=\linewidth]{cls_1_patch.png}%
+    \includegraphics<2>[width=\linewidth]{cls_2_examples.png}%
+    \includegraphics<3>[width=\linewidth]{cls_3_cells.png}%
+    \includegraphics<4>[width=\linewidth]{cls_4_smooth.png}
+    \column{0.38\textwidth}
+    \begin{itemize}
+      \item<1-> Look at one small patch (2.2\,cm) at a time
+      \item<2-> Learn from examples: is the patch centre lesion?
+      \item<2-> Shown \alert{50/50} lesion / normal in training
+      \item<3-> Slide over the image: one score per 2.7\,mm cell
+      \item<4-> Blend neighbouring cells $\rightarrow$ smooth score map
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Inside the classifier}
+  \centering
+  \begin{tikzpicture}[node distance=0.8cm]
+    \node[box=gray] (p) {image patch};
+    \node[box=blue, right=of p, text width=3.6cm] (n) {convolutional network\\(ResNet-18)};
+    \node[box=red, right=of n] (s) {lesion score};
+    \draw[arr] (p) -- (n); \draw[arr] (n) -- (s);
+  \end{tikzpicture}
+  \vspace{0.8cm}
+  \begin{itemize}
+    \item Starts from a network already trained on \alert{real} mammograms (GMIC)
+    \item Retrained on synthetic M-SYNTH images with known lesion outlines
+    \item Small random flips, contrast and noise changes during training
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Scores rank well \dots}
+  \begin{columns}[c]
+    \column{0.60\textwidth}
+    \includegraphics[width=\linewidth]{ranking.pdf}
+    \column{0.38\textwidth}
+    \begin{itemize}
+      \item Lesion cells score far higher than normal tissue
+      \item<2-> \dots\ but a score is \alert{not yet a probability}
+      \item<2-> Training was 50/50; real lesions are rare
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Step 2: calibration}
+  \centering
+  \includegraphics<1>[width=0.92\linewidth]{cal_1.png}%
+  \includegraphics<2>[width=0.92\linewidth]{cal_2.png}%
+  \includegraphics<3>[width=0.92\linewidth]{cal_3.png}
+  \begin{itemize}
+    \item<1-> Raw scores assume lesions are as common as normal tissue: \alert{everything looks hot}
+    \item<2-> Bayes' rule with the true base rate (10\,\% of images): probabilities drop
+    \item<3-> Fine-tune on held-out images so that ``30\,\%'' really means 30\,\%
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Does ``30\,\%'' mean 30\,\%?}
+  \begin{columns}[c]
+    \column{0.64\textwidth}
+    \includegraphics[width=\linewidth]{reliability.pdf}
+    \column{0.34\textwidth}
+    \begin{itemize}
+      \item Unseen test images
+      \item Dots on the diagonal = \alert{honest} probabilities
+      \item Holds per spot and per image
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{The base rate is part of the answer}
+  \centering
+  \includegraphics[width=0.95\linewidth]{baserate.png}
+  \begin{itemize}
+    \item Same image, same AI: lesions 5$\times$ more common $\rightarrow$ higher probabilities
+    \item The \alert{ranking} of spots never changes; only the numbers do
+    \item Match the setting to the stimulus set's real lesion rate
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{From heatmap to ``where to look''}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+    \includegraphics[width=\linewidth]{topk.png}
+    \column{0.46\textwidth}
+    \includegraphics<2>[width=\linewidth]{topk_recall.pdf}
+  \end{columns}
+  \begin{itemize}
+    \item Top-$k$ places: the $k$ highest peaks, each with its probability
+    \item<2-> Top 3 contain the lesion in \alert{93\,\%} of images; dense breasts are hardest (84\,\%)
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\begin{frame}{Take-aways}
+  \begin{itemize}
+    \item The AI \alert{ranks} spots (classification) and \alert{states probabilities} (calibration)
+    \item Probabilities are honest at the declared base rate: ``30\,\%'' is right about 30\,\% of the time
+    \item Strong in fatty breasts; weaker and less certain in dense breasts
+    \item Calibrated on synthetic images only; not validated for real mammograms
+  \end{itemize}
+\end{frame}
+
+\end{document}
