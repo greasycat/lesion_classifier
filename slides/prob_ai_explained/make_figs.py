@@ -283,7 +283,25 @@ x = np.arange(len(groups) + 1)
 for j, k in enumerate((1, 3, 5)):
     vals = [np.mean(T.rank_near <= k)] + [np.mean(T[T.bd == g].rank_near <= k) for g in groups]
     ax.bar(x + (j - 1) * 0.26, vals, 0.26, label=f"top {k}", color=f"C{j}")
-ax.set(xticks=x, xticklabels=["all"] + groups, ylim=(0.5, 1.02), ylabel="lesions found")
+ax.set(xticks=x, xticklabels=["all"] + groups, ylim=(0.5, 1.02), ylabel="sensitivity (recall)")
 ax.legend(frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.5, 1.18))
 save(fig, "topk_recall.pdf")
+
+# ---------------------------------------------------------------- 7. image-level ROC with operating points
+from sklearn.metrics import roc_curve  # noqa: E402
+fig, ax = plt.subplots(figsize=(5.2, 4.2))
+for v, col in (("test_p10", "C3"), ("test_p50", "C0")):
+    d = img[img.set == v]
+    y, P = d.lesion_present.to_numpy(), d.P_platt.to_numpy()
+    fpr, tpr, _ = roc_curve(y, P)
+    ax.plot(fpr, tpr, color=col, lw=2, label=f"base rate {v[-2:]} %  (AUROC {roc_auc_score(y, P):.2f})")
+    if v == "test_p10":
+        for t, mk in ((0.1, "s"), (0.3, "o"), (0.5, "^")):
+            f = P >= t
+            se, fp = f[y == 1].mean(), f[y == 0].mean()
+            ax.plot(fp, se, mk, color="k", ms=7, label=f"P \u2265 {t}: sens. {se:.2f}, spec. {1 - fp:.2f}")
+ax.plot([0, 1], [0, 1], "k:", lw=1)
+ax.set(xlabel="1 \u2212 specificity (false-alarm rate)", ylabel="sensitivity (recall)")
+ax.legend(frameon=False, fontsize=9, loc="lower right")
+save(fig, "roc.pdf")
 print("auroc cells", auc, "top places", pl)

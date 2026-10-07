@@ -142,15 +142,64 @@
 
 % ------------------------------------------------------------------------------------------------
 \begin{frame}{From heatmap to ``where to look''}
-  \begin{columns}[c]
-    \column{0.52\textwidth}
-    \includegraphics[width=\linewidth]{topk.png}
-    \column{0.46\textwidth}
-    \includegraphics<2>[width=\linewidth]{topk_recall.pdf}
-  \end{columns}
+  \centering
+  \includegraphics[height=0.62\textheight]{topk.png}
   \begin{itemize}
     \item Top-$k$ places: the $k$ highest peaks, each with its probability
-    \item<2-> Top 3 contain the lesion in \alert{93\,\%} of images; dense breasts are hardest (84\,\%)
+    \item The heatmap can be shown in full, or only around these places
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------------------------------
+\section{Performance}
+
+\begin{frame}{Is there a lesion in this image?}
+  \begin{columns}[c]
+    \column{0.48\textwidth}
+    \includegraphics[width=\linewidth]{roc.pdf}
+    \column{0.50\textwidth}
+    \begin{itemize}
+      \item AUROC \alert{0.92} (95\,\% CI 0.87--0.96), base rate 10\,\%
+      \item $P \geq 0.3$: sensitivity (recall) 67\,\%, specificity 99\,\%
+      \item Precision 88\,\%: flagged images that truly have a lesion
+      \item 90\,\% sensitivity costs: specificity 68\,\%, precision 24\,\%
+      \item Calibration error 1.8\,\% (ECE)
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Where is the lesion?}
+  \begin{columns}[c]
+    \column{0.52\textwidth}
+    \includegraphics[width=\linewidth]{topk_recall.pdf}
+    \column{0.46\textwidth}
+    \begin{itemize}
+      \item Sensitivity (recall) of the top-1 place: \alert{83\,\%}
+      \item Top 3: \alert{93\,\%}; top 5: 96\,\%
+      \item Dense breasts hardest: top 3 = 84\,\%
+      \item Pixel-level average precision 0.68 (chance 0.002)
+    \end{itemize}
+  \end{columns}
+  \vfill{\scriptsize A place counts as a hit if it lies within 2.7\,mm of the lesion edge; 1{,}200 test lesion images.}
+\end{frame}
+
+\begin{frame}{Performance by condition}
+  \centering\small
+  \begin{tabular}{lccc}
+    \hline
+    condition & lesion images & image AUROC & top-3 sensitivity (recall) \\
+    \hline
+    fatty / scattered breast & 148 / 155 & 1.00 / 0.98 & 1.00 / 0.97 \\
+    heterogeneous / dense breast & 151 / 146 & 0.81 / 0.73 & 0.91 / 0.84 \\
+    lesion 5\,mm / 7\,mm radius & 435 / 165 & 0.88 / 0.99 & 0.90 / 1.00 \\
+    \textit{unseen}: 9\,mm lesions / low dose & 60 / 240 & 0.99 / 0.93 & --- \\
+    \hline
+  \end{tabular}\\[2pt]
+  {\scriptsize AUROC: test images at base rate 50\,\%; top-3 sensitivity: all 1{,}200 test lesion images.}
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item Hard cases: small, low-contrast lesions in dense breasts
+    \item Real mammograms: pixel average precision drops from 0.68 to 0.27 (synthetic training only)
   \end{itemize}
 \end{frame}
 
