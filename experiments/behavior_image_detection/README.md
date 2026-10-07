@@ -57,3 +57,30 @@ Patch = 32 x 32 px (2.7 mm) block of the map; a lesion patch is >= 50 % lesion p
 | p50 | 0.5 | 0.04 % | 59 % | 0.90 | 2.0 % | 0.08 |
 - Lesion images carry more "background" flags than lesion-free ones, but at test_p10 98-100 % of those touch the lesion
   (within 2 patches): the map spills over the lesion rim; it is not flagging elsewhere.
+
+## Calibration within breast density (`scripts/behavior/density_calibration_check.py`, `density_calibration.{json,png}`)
+The calibrators are density-blind (one curve per base rate), so pooled calibration need not hold per density.
+O/E = observed lesion pixels / sum of p over breast pixels (1 = calibrated; < 1 = map says too much; > 1 = too little);
+95 % CIs from 2,000 phantom bootstraps within density.
+
+| view | density | lesion images | pixel O/E [95% CI] | O/E, p >= 0.01 | image mean P / observed | image ECE |
+|---|---|---|---|---|---|---|
+| p50 | all | 600 | 0.96 [0.89, 1.03] | 0.95 | 0.50 / 0.50 | 0.030 |
+| p50 | fatty | 148 | **0.88 [0.84, 0.92]** | 0.89 | 0.51 / 0.50 | 0.019 |
+| p50 | scattered | 155 | **0.82 [0.74, 0.89]** | 0.84 | **0.58 / 0.51** | 0.077 |
+| p50 | hetero | 151 | 1.08 [0.89, 1.28] | 1.04 | 0.48 / 0.50 | 0.077 |
+| p50 | dense | 146 | 1.15 [0.90, 1.38] | 1.12 | **0.44 / 0.49** | 0.082 |
+| p10 | all | 67 | 0.92 [0.76, 1.09] | 0.89 | 0.106 / 0.100 | 0.018 |
+| p10 | fatty | 13 | **0.78 [0.64, 0.89]** | 0.80 | 0.087 / 0.080 | 0.008 |
+| p10 | scattered | 17 | **0.64 [0.46, 0.79]** | 0.70 | 0.149 / 0.102 | 0.053 |
+| p10 | hetero | 18 | 1.34 [0.80, 2.02] | 1.13 | 0.089 / 0.107 | 0.061 |
+| p10 | dense | 19 | 1.14 [0.71, 1.58] | 1.16 | 0.098 / 0.112 | 0.039 |
+
+- Pooled calibration holds (O/E 0.92-0.96, CIs include 1), but it averages two opposite biases:
+  fatty / scattered maps **over-state** p (significant at both views), hetero / dense **under-state** it (consistent
+  direction, CIs include 1).
+- The gap is largest for faint values (p 0.001-0.01): in fatty / scattered breasts such spots are almost never lesion
+  (observed up to ~10x below p); in hetero / dense breasts they are lesion about as often as stated or more.
+  Above p ~ 0.1 all densities sit near the diagonal.
+- Image level shows the same split at p50: scattered P too high (0.58 vs 0.51), dense too low (0.44 vs 0.49).
+- p10 has 13-19 lesion images per density, so its per-density slopes are unstable; p50 carries the evidence.

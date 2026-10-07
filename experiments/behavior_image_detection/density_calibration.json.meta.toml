@@ -1,0 +1,4 @@
+purpose     = "calibration of A1 L5 within breast density (pixel O/E, reliability; image-level P): density_calibration.json"
+expectation = "density-blind calibrators: pooled calibration holds, per-density gaps measured with phantom-bootstrap CIs"
+created     = 2026-10-07
+produced_by = "scripts/behavior/density_calibration_check.py"
