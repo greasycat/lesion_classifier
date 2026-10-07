@@ -37,7 +37,7 @@ uv run --group notebook jupyter lab notebooks/preview_heatmaps.ipynb   # interac
 | `experiments/` | one directory per experiment (README, `meta.toml`, results); checkpoints and preds are git-ignored |
 | `research/` | plans, designs, literature dossiers and filing per round |
 | `artifacts/` | SHA-256 lists for the binary snapshots on the data drive, restore instructions, third-party pins |
-| `notebooks/` | heatmap preview notebook |
+| `notebooks/` | heatmap preview notebook; `topk_heatmaps.ipynb`: interactive top-k place viewer by image parameters |
 
 Large binaries (checkpoints, predictions, big CSVs) live outside git under
 `/data/1TB/breasts/artifacts/classifiers/<snapshot>/`; see `artifacts/README.md` to verify or restore.
