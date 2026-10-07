@@ -1,0 +1,4 @@
+purpose     = "per-breast-density calibrators for the A1 L5 heatmaps: isotonic fit per density on the full cal split, moved to every view (p05-p50, full) by the post-fit log-prior shift; density all = density-blind control"
+expectation = "control at view full equals the pooled full fit exactly (checked); on test: control within 5% of pooled pixel NLL, density NLL no more than 2% worse and per-density O/E closer to 1 for >= 3 of 4 densities (all met: density_validation.json)"
+created     = 2026-10-07
+produced_by = "scripts/behavior/msynth_heatmap.py fit --density"

@@ -17,6 +17,8 @@ uv run --group notebook jupyter lab notebooks/preview_heatmaps.ipynb   # interac
   (read-only; the behaviour study depends on it). Maps reproduce the round-1 results exactly.
 - **View** = declared image prevalence of the stimulus set (`p05`, `p10`, `p20`, `p50`, `full` = 2/3); it shifts every
   probability. Pick the one that matches the stimuli.
+- **Calibration:** `--calib density` (recommended) uses one calibration curve per breast density, so p is honest
+  within each density; the default `pooled` reproduces the round-1 maps. See `experiments/behavior_heatmaps/README.md`.
 - **Visual settings:** `config/heatmap_viz.yml` (or `--set key=value`). `style=stimulus` writes a native-resolution
   overlay with no axes and no lesion outline, for participants; `style=figure` is for inspection.
 - Pipeline details (preprocessing, model, training, calibration): `scripts/patch_msynth/` and the arm A README.

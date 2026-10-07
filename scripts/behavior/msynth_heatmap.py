@@ -49,6 +49,8 @@ from common.config import dataset_dir  # noqa: E402
 MSYNTH = dataset_dir("msynth")
 CKPT = acore.EXP / "checkpoints" / "centre" / "best.pt"
 CALIB = ROOT / "experiments" / "behavior_heatmaps" / "calibrators_A1.json"
+CALIB_DENSITY = ROOT / "experiments" / "behavior_heatmaps" / "calibrators_A1_density.json"
+DENSITIES = ("fatty", "scattered", "hetero", "dense")
 VIZ_DEFAULT = ROOT / "config" / "heatmap_viz.yml"
 VIEWS = ("p05", "p10", "p20", "p50", "full")
 EPS = 1e-7
@@ -84,6 +86,36 @@ def fit_calibrators(path=CALIB):
     return out
 
 
+def fit_density_calibrators(path=CALIB_DENSITY, source="full"):
+    """Per-breast-density L5 calibrators: arm A's isotonic fit on the cal images of one density (cal split `source`,
+    default the full cal split: ~150 lesion / 75 lesion-free images per density), moved to every view by the same
+    post-fit log-prior shift arm A uses for p05. Density 'all' = the same recipe on all cal images (transfer control).
+    Needs a GPU."""
+    import pandas as pd
+    import calib_eval as ce
+    f_pix, f_win = acore.declared_priors(pd.read_csv(acore.EXP / "index_masks.csv"))
+    meta, P = ce.load_preds("main")
+    P = {"centre": P["centre"]}
+    lad = ce.Ladder(f_pix, f_win, P)
+    src_imgs = ce.view_images(ce.VIEWS[source][0])
+    out = {"model": str(CKPT.relative_to(ROOT)), "f_pix": f_pix, "eps": EPS, "source": source, "densities": {}}
+    for d in ("all", *DENSITIES):
+        sel = meta[meta.image.isin(src_imgs) & ((meta.breast_density == d) if d != "all" else True)]
+        hists, _, _ = ce.cal_pass(meta, P, lad, {source: set(sel.image)})
+        iso = ce.iso_from_hist(hists[("L4", source)])
+        out["densities"][d] = {v: {
+            "prevalence": acore.view_prevalence(v), "pi_pix": lad.pi_pix(v), "shift": lad.sh_pix(source),
+            "iso_source": f"{source}/{d}", "post_shift": float(acore.logit(lad.pi_pix(v)) - acore.logit(lad.pi_pix(source))),
+            "iso_x": iso["x"].tolist(), "iso_y": iso["y"].tolist(), "iso_steps": iso["n_steps"],
+            "n_images": int(len(sel)), "n_lesion_images": int(sel.lesion_present.sum()),
+            "n_cal_px": float(hists[("L4", source)][0].sum()), "n_cal_lesion_px": float(hists[("L4", source)][1].sum())}
+            for v in VIEWS}
+        print(f"density {d}: {len(sel)} cal images ({int(sel.lesion_present.sum())} lesion), {iso['n_steps']} steps", flush=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out))
+    return out
+
+
 def load_calibrators(path=CALIB):
     if not Path(path).exists():
         raise FileNotFoundError(f"{path} missing: run `uv run python scripts/behavior/msynth_heatmap.py fit` once")
@@ -94,12 +126,19 @@ def load_calibrators(path=CALIB):
 class HeatmapModel:
     """A1 L5 heatmaps: model.map(image_rel or path, view) -> dict(prob, breast, image, lesion)."""
 
-    def __init__(self, ckpt=CKPT, calib=CALIB, device=None):
+    def __init__(self, ckpt=CKPT, calib=CALIB, device=None, calib_mode="pooled", density_calib=CALIB_DENSITY):
+        """calib_mode: 'pooled' (one curve per view, the round-1 maps) or 'density' (one curve per view and breast
+        density; the density is read from the M-SYNTH manifests, or passed to map())."""
+        if calib_mode not in ("pooled", "density"):
+            raise ValueError("calib_mode must be 'pooled' or 'density'")
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.net, _ = acore.build("centre", ckpt)
         self.net.eval().to(self.device)
         self.cal = load_calibrators(calib)
+        self.calib_mode = calib_mode
+        self.dcal = load_calibrators(density_calib) if calib_mode == "density" else None
         self._lesion_masks = None
+        self._densities = None
 
     # --- io
     @staticmethod
@@ -132,14 +171,39 @@ class HeatmapModel:
         m = self._lesion_masks.get(rel)
         return acore.load_mask(m) if isinstance(m, str) and m else None
 
+    def density(self, rel):
+        """Breast density of an M-SYNTH image from the manifests (else from its path), or None."""
+        if rel is None:
+            return None
+        if self._densities is None:
+            import pandas as pd
+            rows = pd.concat([pd.read_csv(f, usecols=["image", "breast_density"]) for f in (ROOT / "manifests" / "msynth").glob("*.csv")
+                              if {"image", "breast_density"} <= set(pd.read_csv(f, nrows=0).columns)])
+            self._densities = dict(rows.drop_duplicates("image").itertuples(index=False))
+        return self._densities.get(rel) or next((d for d in DENSITIES if f"/{d}/" in rel), None)
+
+    def params(self, view, density=None, mode=None):
+        """Calibration parameters for a view (and, in density mode, a breast density). mode overrides calib_mode
+        for one call ('density' needs the model built with calib_mode='density')."""
+        if (mode or self.calib_mode) == "pooled":
+            return self.cal["views"][view]
+        if self.dcal is None:
+            raise ValueError("density calibration not loaded: build HeatmapModel(calib_mode='density')")
+        if density not in DENSITIES:
+            raise ValueError(f"density mode needs a breast density in {DENSITIES}, got {density!r}")
+        return self.dcal["densities"][density][view]
+
     # --- maps
     @torch.no_grad()
     def logits(self, im, bm):
         x, bg = acore.standardise(im, bm)
         return acore.infer_image({"centre": self.net}, x, bg, None, dev=self.device)["centre"]
 
-    def calibrate(self, z, view):
-        c = self.cal["views"][view]
+    def calibrate(self, z, view, density=None, mode=None):
+        return self.calibrate_with(z, self.params(view, density, mode))
+
+    def calibrate_with(self, z, c):
+        """Apply one calibrator entry (shift, isotonic curve, post-shift) to cell logits z -> pixel probabilities."""
         zt = torch.from_numpy(np.asarray(z)).to(self.device).double()
         p = acore.upsample_cells(torch.sigmoid(zt + c["shift"]), acore.SHAPE).clamp(EPS, 1 - EPS)
         L = torch.log(p) - torch.log1p(-p)
@@ -152,15 +216,19 @@ class HeatmapModel:
             q = torch.sigmoid(torch.log(q) - torch.log1p(-q) + c["post_shift"]).clamp(EPS, 1 - EPS)
         return q.float().cpu().numpy()
 
-    def map(self, image, view="p10"):
+    def map(self, image, view="p10", density=None, mode=None):
         if view not in self.cal["views"]:
             raise ValueError(f"view must be one of {list(self.cal['views'])}")
         rel, path = self.resolve(image)
         im = acore.load_msynth(rel) if rel is not None else _load_any(path)
         bm = self.breast(rel, im)
-        prob = np.where(bm, self.calibrate(self.logits(im, bm), view), 0).astype(np.float32)
+        mode = mode or self.calib_mode
+        if mode == "density":
+            density = density or self.density(rel)
+        prob = np.where(bm, self.calibrate(self.logits(im, bm), view, density, mode), 0).astype(np.float32)
         return {"image": im, "breast": bm, "prob": prob, "lesion": self.lesion(rel), "rel": rel or str(path),
-                "view": view, "prevalence": self.cal["views"][view]["prevalence"]}
+                "view": view, "prevalence": self.cal["views"][view]["prevalence"], "calib_mode": mode,
+                "density": density}
 
 
 def _load_any(path):
@@ -304,6 +372,7 @@ def save(m, cfg, out_dir, stem):
         plt.close(r)
     p, b, l = m["prob"], m["breast"], m["lesion"]
     row = {"image": m["rel"], "stem": stem, "view": m["view"], "prevalence": m["prevalence"],
+           "calib_mode": m.get("calib_mode", "pooled"), "density": m.get("density"),
            "max_p": float(p[b].max()), "mean_p_breast": float(p[b].mean())}
     if l is not None and l.any():
         row |= {"mean_p_lesion": float(p[l & b].mean()), "max_p_lesion": float(p[l & b].max()),
@@ -321,7 +390,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("fit", help="refit the per-view calibrators (once; needs a GPU)")
-    f.add_argument("--out", type=Path, default=CALIB)
+    f.add_argument("--out", type=Path, default=None)
+    f.add_argument("--density", action="store_true", help="fit the per-breast-density calibrators instead")
     r = sub.add_parser("render", help="generate heatmaps")
     src = r.add_mutually_exclusive_group(required=True)
     src.add_argument("--images", nargs="+", help="image paths (relative to the M-SYNTH root, or absolute)")
@@ -329,15 +399,21 @@ def main():
     r.add_argument("--where", nargs="*", default=[], help="manifest filters col=value, e.g. lesion_present=1 dose_pct=20")
     r.add_argument("--limit", type=int, default=0)
     r.add_argument("--view", default="p10", choices=VIEWS)
-    r.add_argument("--out", type=Path, default=None, help="default <msynth>/heatmaps/A1_<view>")
+    r.add_argument("--out", type=Path, default=None, help="default <msynth>/heatmaps/A1_<view> (A1d_<view> for --calib density)")
+    r.add_argument("--calib", default="pooled", choices=["pooled", "density"],
+                   help="pooled: one calibration curve per view (round-1 maps); density: one per view and breast density")
     r.add_argument("--viz", type=Path, default=VIZ_DEFAULT, help="visual config YAML")
     r.add_argument("--set", nargs="*", default=[], help="viz overrides key=value, e.g. style=stimulus alpha=0.5")
     r.add_argument("--device", default=None)
     a = ap.parse_args()
 
     if a.cmd == "fit":
-        out = fit_calibrators(a.out)
-        print(f"calibrators -> {a.out}; views {list(out['views'])}; 'full' matches round 1: {out['check_full_matches_round1']}")
+        if a.density:
+            out = fit_density_calibrators(a.out or CALIB_DENSITY)
+            print(f"density calibrators -> {a.out or CALIB_DENSITY}; densities {list(out['densities'])}")
+            return
+        out = fit_calibrators(a.out or CALIB)
+        print(f"calibrators -> {a.out or CALIB}; views {list(out['views'])}; 'full' matches round 1: {out['check_full_matches_round1']}")
         return
     cfg = VizConfig.load(a.viz, parse_set(a.set))
     if a.images:
@@ -351,8 +427,8 @@ def main():
         images = df.image.tolist()
     if a.limit:
         images = images[:a.limit]
-    out = a.out or (MSYNTH / "heatmaps" / f"A1_{a.view}")
-    model = HeatmapModel(device=a.device)
+    out = a.out or (MSYNTH / "heatmaps" / f"{'A1d' if a.calib == 'density' else 'A1'}_{a.view}")
+    model = HeatmapModel(device=a.device, calib_mode=a.calib)
     rows = []
     for i, img in enumerate(images, 1):
         m = model.map(img, a.view)

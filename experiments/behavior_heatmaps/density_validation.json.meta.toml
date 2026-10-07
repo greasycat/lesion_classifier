@@ -1,0 +1,4 @@
+purpose     = "validation of the per-density calibrators vs pooled (round 1) and the density-blind control on M-SYNTH test p10/p50: density_validation.json"
+expectation = "declared: control NLL ratio <= 1.05; density NLL ratio <= 1.02 and O/E closer for >= 3/4 densities. Result: control 0.976/0.992, density 0.944/0.978, closer 3/4 (p10), 4/4 (p50)"
+created     = 2026-10-07
+produced_by = "scripts/behavior/density_calibrators_validate.py"
