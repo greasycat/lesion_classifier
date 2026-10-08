@@ -6,12 +6,14 @@ probability, and tested on real digital mammograms. Research log and decisions: 
 ## Heatmaps and top-k boxes for the behaviour study (start here)
 
 ```
-uv sync                                                              # environment (torch + CUDA 12.8)
-H="uv run python scripts/behavior/msynth_heatmap.py"
-$H render --manifest manifests/msynth/test_p10.csv --view p10        # heatmaps -> <msynth>/heatmaps/A1d_p10/
-$H render --images images/ld1.0/dose100/r5mm/dense/003/image.png --view p10 --set style=stimulus
-$H topk   --manifest manifests/msynth/test_p10.csv --view p10 --k 3 --min-p 0.01 --heat boxes --set style=stimulus
-                                                                     # boxes -> <msynth>/heatmaps/A1d_p10_top3/{png,places.csv}
+uv sync                                                    # environment (torch + CUDA 12.8)
+# heatmaps -> <msynth>/heatmaps/A1d_p10/{png,maps,index.csv}
+uv run python scripts/behavior/msynth_heatmap.py render --manifest manifests/msynth/test_p10.csv --view p10
+uv run python scripts/behavior/msynth_heatmap.py render --images images/ld1.0/dose100/r5mm/dense/003/image.png \
+    --view p10 --set style=stimulus
+# top-k boxes -> <msynth>/heatmaps/A1d_p10_top3/{png,places.csv}
+uv run python scripts/behavior/msynth_heatmap.py topk --manifest manifests/msynth/test_p10.csv --view p10 --k 3 \
+    --min-p 0.01 --heat boxes --set style=stimulus
 uv run --group notebook jupyter lab notebooks/topk_heatmaps.ipynb   # pick images by parameters, top-k boxes, styles
 uv run --group notebook jupyter lab notebooks/preview_heatmaps.ipynb # heatmap preview + visual settings
 ```
