@@ -1,0 +1,73 @@
+# Dataset locations for the classifiers project.
+# Every dataset lives under data_root; `root` is relative to it unless absolute.
+# Scripts read this file (scripts/common/config.py) instead of hard-coding paths.
+
+data_root: /data/1TB/breasts
+
+datasets:
+  msynth:
+    root: msynth
+    source: hf://datasets/didsr/msynth
+    license: CC0-1.0
+    paper: 5b8c8efd0f08          # sypy library id (Sizikova et al., NeurIPS 2023 D&B)
+    role: training + calibration (round-1 plan); never a real-data test set
+
+  cbis_ddsm:
+    root: cbis-ddsm
+    source: https://www.cancerimagingarchive.net/collection/cbis-ddsm/
+    paper: d47ee75f018f          # Lee et al. 2017, Sci Data
+    role: real test set T-CBIS (mass, official test split); round 2 also the unlabelled pool P-CBIS (Mass-Train)
+    # round 2: Mass-Train fetched with `download.py cbis_ddsm --prefix Mass-Training_` into the same root
+    # (the round-1 Mass-Test series list is kept as <root>/series_mass_test.json)
+    ddsm_ics:                         # digitizer / pixel spacing (scripts/prep/ddsm_spacing.py)
+      source: web.archive.org captures of the USF DDSM case pages (live USF servers unreachable 2026-10-04)
+      cache: ddsm_ics                 # relative to root
+    tcia:
+      collection: CBIS-DDSM
+      patient_prefix: [Mass-Test_]   # official split is encoded in PatientID
+      # case-description CSVs (pathology, BI-RADS, ROI paths); URLs unverified until first run
+      metadata:
+        - https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_test_set.csv
+        - https://www.cancerimagingarchive.net/wp-content/uploads/mass_case_description_train_set.csv
+
+  cmmd:
+    root: cmmd
+    source: https://www.cancerimagingarchive.net/collection/cmmd/
+    role: real external test set (mass cases); round 2 split 50/50 by patient into P-CMMD / T-CMMD (scripts/prep/cmmd_split.py)
+    tcia:
+      collection: CMMD
+      patient_prefix: []             # whole collection; mass cases are selected later from the clinical sheet
+      # clinical sheet (abnormality: calcification / mass / both, pathology); URL unverified until first run
+      metadata:
+        - https://www.cancerimagingarchive.net/wp-content/uploads/CMMD_clinicaldata_revision.xlsx
+
+  cdd_cesm:
+    root: cdd-cesm
+    source: https://www.cancerimagingarchive.net/collection/cdd-cesm/
+    doi: 10.7937/29kw-ae92
+    license: CC-BY-4.0
+    paper: 8672b1b58ea4          # sypy library id (Khaled et al. 2022, Sci Data)
+    role: real test set T-CDD (mass vs normal, low-energy) + adaptation pool P-CDD; round-2 plan
+    tcia:
+      collection: CDD-CESM
+      # NOT on NBIA (getSeries is empty; checked 2026-10-04): images are JPEG in one IBM Aspera
+      # Faspex package (id 621, 2007 files, low-energy 0.64 GB + subtracted 0.82 GB).
+      # Downloaded with scripts/tcia/download_faspex.py, not scripts/tcia/download.py.
+      access: faspex
+      faspex_url: https://faspex.cancerimagingarchive.net/aspera/faspex/public/package?context=eyJyZXNvdXJjZSI6InBhY2thZ2VzIiwidHlwZSI6ImV4dGVybmFsX2Rvd25sb2FkX3BhY2thZ2UiLCJpZCI6IjYyMSIsInBhc3Njb2RlIjoiNzMzZTViZmQyNDQ1ODhjODNkOWVlMzJlYjg2M2Q4MGMwOGQwM2I4NSIsInBhY2thZ2VfaWQiOiI2MjEiLCJlbWFpbCI6ImhlbHBAY2FuY2VyaW1hZ2luZ2FyY2hpdmUubmV0In0=
+      # Low-energy vs subtracted: annotation column Type = DM (low energy) | CESM (subtracted);
+      # file names P<patient>_<L|R>_<DM|CM>_<CC|MLO>[_2|2].jpg. Keep only *_DM_* images.
+      keep_name_pattern: "_DM_"
+      patient_prefix: []
+      metadata:
+        - https://www.cancerimagingarchive.net/wp-content/uploads/Radiology-manual-annotations.xlsx
+        - https://www.cancerimagingarchive.net/wp-content/uploads/Radiology_hand_drawn_segmentations_v2.csv
+        # not fetched (free-text reports, not needed): .../Medical-reports-for-cases-.zip
+
+  inbreast:
+    root: inbreast
+    source: INESC Porto, INbreast Release 1.0 (Moreira et al. 2012, Acad Radiol); by request, copy downloaded by the user
+    licence: research use only, no redistribution (nothing from it goes into git; manifests/inbreast is git-ignored)
+    role: real labelled FFDM calibration / model-selection set (round-2 user decision 2026-10-03), so not a test set;
+      50/50 patient split cal / holdout (scripts/prep/inbreast.py)
+    spacing_mm: 0.07   # not in the anonymised DICOM headers; assumed (MammoNovation 70 um), checked against detector size

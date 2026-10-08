@@ -1,25 +1,17 @@
 [project]
 name = "classifiers"
 version = "0.1.0"
-description = "Calibrated lesion probability maps for mammography (round-1 plan: research/mammography-lesion-classification/round-1/plan.md)"
+description = "Calibrated lesion probability heatmaps and top-k places on M-SYNTH (behaviour study)"
 requires-python = ">=3.11,<3.13"
 dependencies = [
-    # data download and preparation (scripts/msynth, scripts/tcia, scripts/prep)
     "numpy",
     "scipy",
     "pillow",
     "pandas",
-    "openpyxl",
-    "pydicom",
     "pyyaml",
-    "requests",
-    "huggingface_hub",
-    # modelling and evaluation
     "torch",
     "torchvision",
-    "scikit-learn",
     "opencv-python-headless",
-    "tqdm",
     "matplotlib",
 ]
 

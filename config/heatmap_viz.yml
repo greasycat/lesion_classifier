@@ -1,4 +1,4 @@
-# Default visual configuration for scripts/behavior/msynth_heatmap.py and notebooks/preview_heatmaps.ipynb.
+# Default visual configuration for msynth_heatmap (python -m msynth_heatmap, notebooks/).
 # Any key can be overridden on the CLI with --set key=value (e.g. --set style=stimulus alpha=0.5 scale=log).
 
 style: figure          # figure: axes, title, colorbar | stimulus: native-resolution overlay PNG, no axes (for participants)

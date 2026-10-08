@@ -2,27 +2,26 @@
 .venv/
 __pycache__/
 *.pyc
+.DS_Store
 
-# third-party code and weights (pinned in artifacts/README.md, not vendored)
+# third-party code (GMIC, pinned commit 594029e; needed by msynth_heatmap.core)
 third_party/
 
-# large binary artifacts: backed up under /data/1TB/breasts/artifacts/classifiers/<date>/
-# with checksums in artifacts/<date>.sha256 (see artifacts/README.md)
+# model weights: models/A1_centre.pt (checksum in models/A1_centre.pt.sha256; backup under
+# /data/1TB/breasts/artifacts/classifiers/2026-10-04/)
 *.pt
 *.pth
 *.h5
 *.npz
-experiments/*/checkpoints/
-experiments/*/preds/
-experiments/mammography-lesion-classification-r1A/results/froc_candidates.csv
-experiments/mammography-lesion-classification-r1A/results/map_per_image_stats.csv
+
+# archive: large binaries and licence-restricted data stay local
+archive/experiments/*/checkpoints/
+archive/experiments/*/preds/
+archive/experiments/mammography-lesion-classification-r1A/results/froc_candidates.csv
+archive/experiments/mammography-lesion-classification-r1A/results/map_per_image_stats.csv
+archive/experiments/mammography-lesion-classification-r2A/s0_per_image.csv
+archive/manifests/inbreast/
 
 # scratch
 *.tmp
 *.part
-
-# round 2 arm A: large per-image table (7 MB; regenerable by scripts/r2a/a_s0.py, backed up with the artifacts)
-experiments/mammography-lesion-classification-r2A/s0_per_image.csv
-
-# INbreast: research licence, no redistribution (manifests regenerate with scripts/prep/inbreast.py)
-manifests/inbreast/
