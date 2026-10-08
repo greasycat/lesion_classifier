@@ -25,3 +25,6 @@ archive/manifests/inbreast/
 # scratch
 *.tmp
 *.part
+
+# static site build output (published separately, e.g. a gh-pages branch)
+site/_build/
