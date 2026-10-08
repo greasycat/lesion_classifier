@@ -1,0 +1,4 @@
+purpose     = "aggregate scores of A1 L5 on INbreast (mass vs normal), one-curve and per-density M-SYNTH calibration"
+expectation = "worse than M-SYNTH; calibration transfer unknown (result: ranking partly transfers, probabilities understate ~24x)"
+created     = 2026-10-08
+produced_by = "scripts/behavior/score_inbreast.py"

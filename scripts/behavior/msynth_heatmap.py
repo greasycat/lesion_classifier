@@ -202,10 +202,11 @@ class HeatmapModel:
     def calibrate(self, z, view, density=None, mode=None):
         return self.calibrate_with(z, self.params(view, density, mode))
 
-    def calibrate_with(self, z, c):
-        """Apply one calibrator entry (shift, isotonic curve, post-shift) to cell logits z -> pixel probabilities."""
+    def calibrate_with(self, z, c, shape=None):
+        """Apply one calibrator entry (shift, isotonic curve, post-shift) to cell logits z -> pixel probabilities.
+        shape: output (rows, cols); default the M-SYNTH frame (real images pass their own frame shape)."""
         zt = torch.from_numpy(np.asarray(z)).to(self.device).double()
-        p = acore.upsample_cells(torch.sigmoid(zt + c["shift"]), acore.SHAPE).clamp(EPS, 1 - EPS)
+        p = acore.upsample_cells(torch.sigmoid(zt + c["shift"]), shape or acore.SHAPE).clamp(EPS, 1 - EPS)
         L = torch.log(p) - torch.log1p(-p)
         xs = torch.tensor(c["iso_x"], device=self.device, dtype=torch.float64)
         ys = torch.tensor(c["iso_y"], device=self.device, dtype=torch.float64)
