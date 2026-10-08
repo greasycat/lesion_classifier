@@ -15,6 +15,10 @@ const config = {
   trailingSlash: false,
   onBrokenLinks: 'throw',
   i18n: {defaultLocale: 'en', locales: ['en']},
+  // the viewer used to live at the site root: forward old viewer links (?id=..., ?mode=..., ?view=...) to /viewer/
+  headTags: [{tagName: 'script', attributes: {}, innerHTML:
+    "if (location.pathname.replace(/\\/$/, '') === '/lesion_classifier' && /[?&](id|mode|view)=/.test(location.search))" +
+    " location.replace('/lesion_classifier/viewer/index.html' + location.search);"}],
   presets: [
     [
       'classic',
