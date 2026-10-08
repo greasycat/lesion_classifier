@@ -36,7 +36,7 @@ NBOOT = 2000
 
 
 def pixel_pass():
-    hm, rows = HeatmapModel(), []
+    hm, rows = HeatmapModel(calib_mode="pooled"), []
     imgs = {}
     for v in VIEWS:
         for r in pd.read_csv(ROOT / "manifests/msynth" / f"test_{v}.csv").itertuples(index=False):

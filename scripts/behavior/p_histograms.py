@@ -28,7 +28,7 @@ BINS = np.logspace(-4, 0, 41)
 
 
 def patches():
-    hm, rows, per_img = HeatmapModel(), [], []
+    hm, rows, per_img = HeatmapModel(calib_mode="pooled"), [], []
     for v in VIEWS:
         man = pd.read_csv(ROOT / "manifests" / "msynth" / f"test_{v}.csv")
         for r in man.itertuples(index=False):

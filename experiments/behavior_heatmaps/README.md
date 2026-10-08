@@ -33,5 +33,6 @@ section): fatty / scattered maps over-state p, hetero / dense under-state it, mo
   pooled AUROC-type metrics can shift slightly.
 
 ## Use
-`HeatmapModel(calib_mode="density")` (density read from the M-SYNTH manifests or passed to `map(..., density=)`);
-CLI `render --calib density` (output `A1d_<view>/`). The default stays `pooled` so earlier stimuli reproduce.
+Density calibration is the default (2026-10-08): `HeatmapModel()` / CLI `render`, `topk` (output `A1d_<view>/`); the density
+is read from the M-SYNTH manifests or passed to `map(..., density=)`. Round-1 maps: `HeatmapModel(calib_mode="pooled")` /
+`--calib pooled` (output `A1_<view>/`).
