@@ -23,3 +23,6 @@ experiments/mammography-lesion-classification-r1A/results/map_per_image_stats.cs
 
 # round 2 arm A: large per-image table (7 MB; regenerable by scripts/r2a/a_s0.py, backed up with the artifacts)
 experiments/mammography-lesion-classification-r2A/s0_per_image.csv
+
+# INbreast: research licence, no redistribution (manifests regenerate with scripts/prep/inbreast.py)
+manifests/inbreast/

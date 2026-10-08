@@ -63,3 +63,11 @@ datasets:
         - https://www.cancerimagingarchive.net/wp-content/uploads/Radiology-manual-annotations.xlsx
         - https://www.cancerimagingarchive.net/wp-content/uploads/Radiology_hand_drawn_segmentations_v2.csv
         # not fetched (free-text reports, not needed): .../Medical-reports-for-cases-.zip
+
+  inbreast:
+    root: inbreast
+    source: INESC Porto, INbreast Release 1.0 (Moreira et al. 2012, Acad Radiol); by request, copy downloaded by the user
+    licence: research use only, no redistribution (nothing from it goes into git; manifests/inbreast is git-ignored)
+    role: real labelled FFDM calibration / model-selection set (round-2 user decision 2026-10-03), so not a test set;
+      50/50 patient split cal / holdout (scripts/prep/inbreast.py)
+    spacing_mm: 0.07   # not in the anonymised DICOM headers; assumed (MammoNovation 70 um), checked against detector size
