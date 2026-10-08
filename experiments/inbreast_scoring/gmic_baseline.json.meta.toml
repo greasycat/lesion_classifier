@@ -1,0 +1,4 @@
+purpose     = "released NYU GMIC zero-shot on INbreast (mass vs normal): detection, top-k places, pixel AP, paired vs A1"
+expectation = "GMIC better at image detection, weaker at localization (result: AUROC 0.84 vs 0.76; top-3 tie; pixel AP 0.21 vs 0.27)"
+created     = 2026-10-08
+produced_by = "scripts/behavior/score_inbreast_gmic.py"

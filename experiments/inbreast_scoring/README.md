@@ -28,3 +28,27 @@ views); image P = M-SYNTH p50 image calibrator moved to 0.615. Hit = place insid
   2 normals). Unlike M-SYNTH, fatty breasts are not the easy case here.
 - Pixel average precision (0.27) matches round 2 on CBIS-DDSM (0.27), so the sim-to-real gap is consistent across sites.
 - Places with p >= cut (one curve): 0.1 -> sensitivity 0.36 at 0.13 false places / image; 0.01 -> 0.68 at 1.6.
+
+## Baseline: released NYU GMIC, zero-shot (`scripts/behavior/score_inbreast_gmic.py`, `gmic_baseline.json`)
+Same 107 mass / 67 normal images, same hit rule and place finder (peaks >= 10 mm apart on the map). Round-2 conventions:
+image score = mean over the 5 models of max(benign, malignant output); map = mean over models of the max-class saliency,
+brought into the same frame. 'fit' resizes the breast into GMIC's 2944 x 1920 window; 'native' does not (as upstream).
+Paired differences: 2,000 patient bootstrap replicates.
+
+| metric | A1 L5 (one curve) | GMIC native | GMIC fit |
+|---|---|---|---|
+| image AUROC, mass vs normal | 0.76 [0.67, 0.84] | **0.84** [0.75, 0.91] | 0.81 [0.71, 0.89] |
+| A1 - GMIC AUROC [95% CI] | | **-0.08 [-0.16, -0.01]** | -0.05 [-0.12, 0.02] |
+| image AUROC, mass vs non-mass finding | 0.69 | 0.73 | 0.76 |
+| top-1 / 3 / 5 place sensitivity (recall) | 0.52 / 0.76 / 0.82 | 0.62 / 0.77 / 0.82 | 0.55 / 0.69 / 0.73 |
+| A1 - GMIC top-3 [95% CI] | | -0.01 [-0.13, 0.10] | +0.07 [-0.03, 0.16] |
+| top-3: CC / MLO | **0.83** / 0.68 | 0.70 / **0.83** | 0.63 / 0.75 |
+| pixel average precision (all / CC) | **0.27 / 0.34** | 0.21 / 0.19 | 0.20 / 0.20 |
+| calibrated pixel probabilities | on M-SYNTH only (real O/E 24) | no (saliency, not a probability) | no |
+
+- **Whether there is a mass:** GMIC, trained on real screening FFDM, is better (native AUROC 0.84 vs 0.76; the paired CI
+  excludes 0).
+- **Where it is:** a tie on top-3 overall; A1 is better on CC (0.83 vs 0.70), the view it was trained on, and GMIC on
+  MLO (0.83 vs 0.68). A1's map covers the mass pixels better (pixel AP 0.27 vs 0.21; CC 0.34 vs 0.19): GMIC's saliency is
+  coarse (46 x 30 per window).
+- Neither gives calibrated probabilities on real images; A1 does on M-SYNTH, which is what the behaviour study uses.
