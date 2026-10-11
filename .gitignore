@@ -14,13 +14,13 @@ third_party/
 *.h5
 *.npz
 
-# archive: large binaries and licence-restricted data stay local
-archive/experiments/*/checkpoints/
-archive/experiments/*/preds/
-archive/experiments/mammography-lesion-classification-r1A/results/froc_candidates.csv
-archive/experiments/mammography-lesion-classification-r1A/results/map_per_image_stats.csv
-archive/experiments/mammography-lesion-classification-r2A/s0_per_image.csv
-archive/manifests/inbreast/
+# research: large binaries and licence-restricted data stay local
+research/experiments/*/checkpoints/
+research/experiments/*/preds/
+research/experiments/mammography-lesion-classification-r1A/results/froc_candidates.csv
+research/experiments/mammography-lesion-classification-r1A/results/map_per_image_stats.csv
+research/experiments/mammography-lesion-classification-r2A/s0_per_image.csv
+research/manifests/inbreast/
 
 # scratch
 *.tmp
