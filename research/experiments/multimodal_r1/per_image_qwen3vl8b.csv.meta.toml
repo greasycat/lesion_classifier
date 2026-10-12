@@ -1,0 +1,4 @@
+purpose     = "per image x arm rows of multimodal experiment 1: frozen A1 vs Qwen3-VL-8B arms (image only, image + A1, A1 text only) and evidence-dependence counterfactuals (swap, content, decoy) on T-CBIS Mass-Test"
+expectation = "VA ~ A1 (pass-through); V near chance; swap moves the choice; content changes little; decoy collapses VA (result: VA below A1, choice follows A1 scores, V well above chance alone but anchors to offered boxes, nothing helps <= 5 mm)"
+created     = 2026-10-11
+produced_by = "scripts/mm/score.py"
