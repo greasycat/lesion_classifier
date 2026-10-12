@@ -1,0 +1,80 @@
+# Frozen mammography CLIP models as a second opinion on A1's candidates (zero-shot)
+
+Question: does a mammography vision-language model (Mammo-CLIP, Mammo-FM) add anything to A1 + the concept model
+(`../cbm_r1/`) in the human-in-the-loop reading, where the expert sees A1's top k candidates? Nothing is trained.
+
+**Models (frozen, not in git).** Code and weights under `/data/1TB/breasts/foundation/` (`weights/SHA256SUMS`).
+- Mammo-CLIP B5 (Ghosh et al., MICCAI 2024; HF `shawn24/Mammo-CLIP`, `b5-model-best-epoch-7.tar`, UPMC image-report
+  pairs; CC BY-NC-SA 4.0). EfficientNet-B5 + BioClinicalBERT.
+- Mammo-FM (Ghosh et al., arXiv 2512.00198; HF `batmanLab/Mammo-FM`, `Mammo-FM_BatmanlabTrained_CLIP.tar`; Mayo, UPMC,
+  BU, EMBED; academic non-commercial licence). EfficientNet-B5 + ModernBERT.
+- **Test-set overlap:** neither pretraining set lists CBIS-DDSM, CMMD or CDD-CESM (all US FFDM screening sites +
+  VinDr for Mammo-CLIP). Taken from the authors' statements, not checked image by image.
+- Env: `/data/1TB/envs/fm` (torch 2.13, transformers 5.19).
+
+**Method.** `scripts/fm/fm_extract.py`: one whole-image pass per breast frame at the models' 1520 x 912 input; region
+embedding = projection of the mean final-map cell features in a 20 or 40 mm box around each A1 candidate (top 20),
+lesion centre and random point (pooling and projection commute, so this is the model's own embedding of that
+region). Zero-shot score = cos(region, "mass") - cos(region, "no mass") (the authors' prompts). `scripts/fm/fm_eval.py`:
+fusion with A1's score (and the concept model's mass-present logit, "CBM") with weights chosen on CBIS validation
+patients, then fixed; sets and metrics as `../cbm_r1/a1_detection.json`. Kill rule set before scoring: drop if
+fusion lifts TOMPEI recall@5 by < 0.05 and does not cut false regions.
+
+## Results
+
+Candidate AUROC (top-20, mass images) and recall at k per mass. 20 mm box unless noted.
+
+| | CBIS AUROC | CBIS R@1 / R@5 / R@10 | TOMPEI AUROC | TOMPEI R@1 / R@5 / R@10 | TOMPEI image mass vs normal |
+|---|---|---|---|---|---|
+| A1 | 0.76 | 0.36 / 0.61 / 0.69 | 0.68 | 0.45 / 0.87 / 0.94 | 0.66 |
+| CBM mass-present alone | 0.94 | 0.54 / 0.71 / 0.73 | 0.76 | 0.43 / 0.89 / 0.95 | 0.62 |
+| Mammo-CLIP "mass" alone | **0.30** (inverted) | 0.02 / 0.10 / 0.25 | **0.20** | 0.00 / 0.07 / 0.27 | 0.53 |
+| Mammo-FM "mass" alone | 0.88 | 0.43 / 0.64 / 0.69 | 0.74 | 0.47 / 0.79 / 0.91 | 0.69 |
+| A1 + CBM | 0.94 | 0.57 / 0.72 / 0.74 | 0.77 | 0.44 / 0.90 / 0.95 | 0.64 |
+| A1 + Mammo-FM | 0.90 | 0.51 / 0.66 / 0.72 | 0.77 | 0.54 / 0.84 / 0.93 | 0.72 |
+| **A1 + CBM + Mammo-FM** | 0.95 | 0.59 / 0.72 / 0.74 | 0.80 | **0.57** / 0.90 / 0.95 | **0.74** |
+| ceiling (any of top 20) | | 0.75 | | 0.97 | |
+
+Paired vs A1 (patient bootstrap), A1 + CBM + Mammo-FM: CBIS recall@1 +0.23 [0.16, 0.30], recall@5 +0.11 [0.04,
+0.18]; TOMPEI recall@1 **+0.12 [0.07, 0.16]**, recall@5 +0.03 [0.00, 0.06]. A1 + CBM alone on TOMPEI: recall@1
+-0.02 [-0.06, 0.03], recall@5 +0.03 [0.00, 0.06]. So on TOMPEI Mammo-FM's contribution is the top-1 pick.
+
+FROC on TOMPEI (mass sensitivity at 0.5 / 1 / 2 / 4 false regions per image, normals included): A1 0.40 / 0.57 /
+0.73 / 0.85; A1 + CBM 0.31 / 0.57 / 0.80 / 0.91; A1 + CBM + Mammo-FM 0.44 / 0.61 / 0.80 / 0.90.
+
+**Lesion-centred zero-shot concepts** (prompts "round mass", ..., "mass with spiculated margins"): concept AUROC
+0.43-0.50 for both models on both sets, shape top-1 0.12-0.37, margin 0.13-0.24, both 0.05-0.12. The concept model:
+mean concept AUROC 0.76 CBIS / 0.65 TOMPEI. Zero-shot malignancy ("no malignancy" / "malignancy"), lesion-centred:
+0.46-0.56; image-level 0.41-0.57. Concept model 0.83 / 0.76. **No zero-shot descriptor or malignancy signal.**
+
+**Exploratory (added after the first scoring).** The Mammo-CLIP inversion is systematic (also Mammo-FM's alternative
+prompt "normal breast tissue" / "breast mass", 0.26-0.46). Letting the CBIS validation grid also pick the sign: it
+picks a negative weight for Mammo-CLIP (20 mm) and A1 + CBM - Mammo-CLIP gives TOMPEI recall@5 0.93, +0.06 [0.03,
+0.09] vs A1, sensitivity 0.66 / 0.83 at 1 / 2 false regions per image (A1 0.57 / 0.73), but no recall@1 gain (+0.04)
+and image mass vs normal 0.63. Not pre-registered; the prompt sign is arbitrary, so this is a hint that the embedding
+holds a focal-density axis that a probe would find, not a zero-shot result.
+
+## Reading
+
+- As **detectors** neither replaces A1, and the coverage ceiling (top 20) is unchanged by construction.
+- As a **second opinion**, Mammo-FM's zero-shot mass score is about as good as our own CBIS-trained mass-present head
+  off-site (TOMPEI candidate AUROC 0.74 vs 0.76) and is complementary to it: the three-way fusion puts the mass first
+  in 57 % of TOMPEI images instead of 45 %, and lifts image mass vs normal 0.66 -> 0.74. Recall@5 gains stay at
+  +0.03, below the kill threshold of 0.05; false regions at fixed sensitivity drop a little (0.57 -> 0.61 at 1 per
+  image). Verdict by the pre-set rule: **marginal pass** (false regions cut), recall@5 criterion failed.
+- Zero-shot prompts are unreliable: the sign of the "mass" direction flips between models and prompts, and descriptor
+  / malignancy prompts are at chance (as expected from screening BI-RADS 0-2 reports that rarely describe suspicious
+  masses). Mammo-CLIP and Mammo-FM add nothing to the concept or report side.
+- Next, if wanted (needs a go: it is a fit, though a light one): logistic probes on the frozen region embeddings
+  (mass-present, shape, margin) fitted on CBIS Mass-Training, scored on TOMPEI, against the concept model.
+
+## Caveats
+- Input is our windowed 0.125 mm breast frame turned chest wall left, not the authors' DICOM -> PNG pipeline; CBIS is
+  digitised film, which neither model saw. Both could lower zero-shot scores.
+- Region pooling from a 48 x 29 final map: one cell is about 3 x 2 mm of breast, so 20 mm boxes are few cells.
+- Weights chosen on 175 CBIS validation images by top-1 hit among 5 candidates; noisy, and CBIS-specific.
+
+## Files
+- `fm_eval.json`: everything above, per scorer (AUROC, recall at 1/3/5/10/20, FROC, paired deltas with CIs,
+  image AUROC), the fusion weights, and lesion-centred zero-shot metrics.
+- Embeddings: `/data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/{train,test,tompei,text}.npz` (not in git).
