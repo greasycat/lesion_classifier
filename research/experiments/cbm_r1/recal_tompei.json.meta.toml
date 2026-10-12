@@ -1,0 +1,4 @@
+purpose     = "per-site concept recalibration of the frozen CBIS concept-bottleneck model on tompei: logistic maps on concept logits fitted on half the patients, scored on the other half (50 halvings, learning curve)"
+expectation = "top-1 shape/margin rise from below to above the commonest-label baseline; malignancy unchanged (see README section 'Per-site concept recalibration' for the result)"
+created     = 2026-10-12
+produced_by = "scripts/cbm/recal_external.py --dataset tompei"

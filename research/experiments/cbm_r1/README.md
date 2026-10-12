@@ -296,6 +296,70 @@ Files: `external_cdd.json`, `external_cdd_per_image.csv`.
 
 Files: `external_tompei.json`, `external_tompei_per_image.csv`; matching table `<tompei>/derived_match.csv`.
 
+## Per-site concept recalibration (`scripts/cbm/recal_external.py`, no network training)
+Question: can a small labelled sample from a new site fix the top shape and margin words the report prints?
+
+**Setup.**
+- The network and the CBIS malignancy head stay frozen. Only small logistic maps on the concept logits are fitted, on
+  half of the site's patients, and scored on the other half. This is repeated over 50 random patient halvings.
+- Maps:
+  - **intercept**: one logit offset per concept (prior shift).
+  - **Platt**: slope and offset per concept.
+  - **multinomial**: all 12 shape and margin logits feed one classifier per group, which predicts the site's labels.
+    It can learn lexicon mappings (e.g. CBIS "lobulated" to TOMPEI "round/oval").
+- **Baseline**: always answer the commonest label in the calibration half.
+- **"Both"**: shape and margin both right, i.e. both descriptor words in the report are correct.
+- **Brackets**: 2.5-97.5 percentiles over the 50 halvings. The halvings overlap, so these show split-to-split
+  spread, not a formal CI.
+- **Inputs**: lesion-centred crops of the clean subset. A second input is the region the re-rank picks, scored only
+  where that region is on the lesion (what an end-to-end report describes).
+
+**TOMPEI, lesion-centred (951 images; about 470 calibration patients per halving).**
+
+| Map | Shape top-1 | Margin top-1 | Both right | Concept ECE (shape / margin) | Malignancy AUROC (CBIS head) |
+|---|---|---|---|---|---|
+| none (CBIS as-is) | 0.29 | 0.33 | 0.12 | 0.28 / 0.20 | 0.753 |
+| intercept | 0.51 | 0.61 | 0.33 | 0.10 / 0.07 | 0.751 |
+| Platt | 0.53 | 0.61 | 0.34 | 0.06 / 0.04 | 0.754 |
+| multinomial | **0.59** | **0.63** | **0.39** | - | - |
+| always commonest | 0.45 | 0.55 | 0.31 | - | - |
+
+- Multinomial minus commonest: shape +0.14 [0.10, 0.18], margin +0.08 [0.05, 0.11], both +0.08 [0.04, 0.11].
+- Platt "both" is only +0.03 [-0.02, +0.08] over the baseline.
+- Recalibration does not just collapse onto one label. Under Platt, the most frequent prediction covers 55 % of shape
+  answers and 84 % of margin answers; under multinomial, 57 % and 73 %.
+- On the re-ranked region (495 images where it hits the lesion), the gains over the baseline are larger:
+  - "Both" goes from 0.17 uncalibrated to 0.31 (Platt) and 0.33 (multinomial), against 0.18 for the baseline.
+  - The multinomial gain is +0.14 [0.05, 0.23].
+
+**Learning curve (TOMPEI, multinomial or Platt vs commonest label; same test halves).**
+- With **10 patients**, the maps already lift top-1 from below the baseline to about it (intercept: shape 0.46,
+  margin 0.55), but vary widely between draws.
+- With **50 patients**, intercept and Platt add about +0.07 shape and +0.05 margin over the baseline. The bracket
+  touches 0, and the multinomial is not yet better.
+- With **200 patients**, the multinomial leads: shape +0.13 [0.07, 0.19], margin +0.06 [0.02, 0.10].
+- So a prior-shift fix needs only tens of cases. Learning the site's vocabulary needs a few hundred.
+
+**CDD, lesion-centred (104 images, 61 patients; about 30 calibration patients per halving, so wide brackets).**
+- Shape top-1 rises from 0.18 to 0.57 (intercept); the baseline is 0.30.
+- Margin top-1 rises from 0.46 to 0.54-0.56; the baseline is 0.32.
+- "Both" rises from 0.13 to 0.34, against 0.07 for the baseline.
+- Malignancy through the CBIS head goes from 0.871 to 0.89 (within the bracket).
+- The multinomial is weakest here (30 patients is too few for it), consistent with the TOMPEI curve.
+
+**What this says.**
+- The concept failure on new sites is mostly **miscalibration, and it is cheap to fix**. A per-concept offset fitted
+  on tens of labelled patients turns below-chance report words into above-baseline ones. Malignancy is untouched, as
+  expected: the maps are monotone per concept, and the head reads probabilities.
+- The ceiling is still low. Even recalibrated, both TOMPEI descriptor words are right for only about 0.34-0.39 of
+  masses (the baseline is 0.31). Above-majority, but not reader-level.
+- This is evidence for **printing probabilities, not only top words**: after Platt, concept ECE is 0.04-0.06, so the
+  numbers in the report mean what they say on the new site.
+- Fitting maps on target labels is site adaptation, not external validation. The fixed-from-CBIS numbers in the
+  two sections above remain the external result.
+
+Files: `recal_tompei.json`, `recal_cdd.json`.
+
 ## Caveats
 - One seed and one backbone. Checkpoints were chosen on validation and evaluated once on test.
   - The black box peaked early (epoch 3, val malignancy 0.81) and its selection metric mixes in present AUROC.
