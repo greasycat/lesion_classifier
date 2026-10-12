@@ -15,7 +15,8 @@ Split tompei = TOMPEI-CMMD (CMMD FFDM, MLO): records from prep_tompei.py, lesion
 Negatives for training: candidates that hit nothing + 4 random breast points >= 15 mm from every lesion.
 
 Run:  cd research && PYTHONPATH=../third_party/GMIC uv run --project .. --with pydicom --with scikit-learn \\
-        --with scipy --with pandas python scripts/cbm/prep_cbm.py --split train|test
+        --with scipy --with pandas python scripts/cbm/prep_cbm.py --split train|test [--cands 20]
+(--cands N, added 2026-10-12: A1's top-N candidates only, to <split>/cands_kN.jsonl; frames and index.jsonl untouched)
 Out:  <cbis>/derived/cbm_r1/<split>/ (frames/*.npz, index.jsonl)
 """
 
@@ -146,9 +147,10 @@ def peaks(z, bm, k):
     return acc
 
 
-def main(split):
+def main(split, k=5, cands_only=False):
     out = OUT / split
     (out / "frames").mkdir(parents=True, exist_ok=True)
+    extra = []                                    # --cands K: top-K candidates only, frames/index untouched
     net = core.load_model()
     D = records(split)
     rows = []
@@ -177,10 +179,15 @@ def main(split):
             bm2 = cv2.resize(bm.astype(np.uint8), (w2, h2), interpolation=cv2.INTER_NEAREST).astype(bool)
             les2 = [cv2.resize(L.astype(np.uint8), (w2, h2), interpolation=cv2.INTER_NEAREST).astype(bool) for L in les]
             cands = []
-            for rr, cc, zv in peaks(z, bm, 5):
+            for rr, cc, zv in peaks(z, bm, k):
                 ay, ax = min(rr * OS + OS // 2, H - 1), min(cc * OS + OS // 2, W - 1)
                 cands.append({"y": round(ay * s, 1), "x": round(ax * s, 1), "z": zv,
                               "hits": [int(h[ay, ax]) for h in hz]})
+            if cands_only:
+                extra.append({"idx": i, "image": r["image"], "cands": cands})
+                if i % 100 == 0:
+                    print(f"{i}/{len(D)}", flush=True)
+                continue
             far = np.zeros_like(bm2)
             for L in les2:
                 far |= L
@@ -205,6 +212,12 @@ def main(split):
                          "lesions": lrows})
             if i % 50 == 0:
                 print(f"{i}/{len(D)}", flush=True)
+    if cands_only:
+        with open(out / f"cands_k{k}.jsonl", "w") as fo:
+            for row in extra:
+                fo.write(json.dumps(row) + "\n")
+        print(f"{split}: wrote top-{k} candidates for {len(extra)} images")
+        return
     with open(out / "index.jsonl", "w") as fo:
         for row in rows:
             fo.write(json.dumps(row) + "\n")
@@ -216,4 +229,6 @@ def main(split):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=["train", "test", "cdd", "tompei"], default="test")
-    main(ap.parse_args().split)
+    ap.add_argument("--cands", type=int, default=0, help="only write <split>/cands_k<N>.jsonl with A1's top N")
+    a = ap.parse_args()
+    main(a.split, a.cands or 5, bool(a.cands))

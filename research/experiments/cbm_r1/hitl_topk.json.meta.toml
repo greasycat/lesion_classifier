@@ -1,4 +1,4 @@
-purpose     = "human-in-the-loop view: A1 shows its top k (1/3/5) candidates, the expert picks the one on the mass, the concept model describes that candidate; P(caught in top k) and concept/malignancy performance given caught, at A1's candidate vs the true centre (CBIS Mass-Test, TOMPEI clean)"
+purpose     = "human-in-the-loop view: A1 shows its top k (1-20) candidates, the expert picks the one on the mass, the concept model describes that candidate; P(caught in top k) and concept/malignancy performance given caught, at A1's candidate vs the true centre (CBIS Mass-Test, TOMPEI clean)"
 expectation = "performance given caught close to lesion-centred (result: yes for concepts and malignancy; TOMPEI size collapses at A1's off-centre points, r 0.07 vs 0.36)"
 created     = 2026-10-12
-produced_by = "scripts/cbm/hitl_topk.py"
+produced_by = "scripts/cbm/hitl_topk.py (k > 5: prep_cbm.py --split test|tompei --cands 20)"

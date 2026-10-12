@@ -537,6 +537,58 @@ For comparison, all masses at the true centre: CBIS 0.826 malignancy / both 0.30
 
 Files: `hitl_topk.json`.
 
+### Sweep to k = 20 (`prep_cbm.py --cands 20`, `hitl_topk.py`, chance baseline `random_topk.py`)
+A1's top 20 per image were extracted once more (its first 5 match the stored candidates exactly). The chance baseline
+uses k random breast points >= 10 mm apart, with the same hit rule.
+
+| k | CBIS caught | random | <= 5 mm | 5-8 mm | > 8 mm | malignancy (CBM) | both right | TOMPEI caught | random | <= 5 mm | 5-8 mm | > 8 mm | malignancy (CBM) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0.36 | 0.03 | 0.13 | 0.41 | 0.45 | 0.84 | 0.39 | 0.45 | 0.08 | 0.08 | 0.45 | 0.48 | 0.76 |
+| 3 | 0.53 | 0.08 | 0.19 | 0.62 | 0.64 | 0.82 | 0.35 | 0.78 | 0.22 | 0.28 | 0.71 | 0.84 | 0.75 |
+| 5 | 0.61 | 0.13 | 0.23 | 0.69 | 0.76 | 0.81 | 0.32 | 0.87 | 0.32 | 0.36 | 0.80 | 0.93 | 0.74 |
+| 8 | 0.66 | 0.20 | 0.29 | 0.72 | 0.84 | 0.80 | 0.31 | 0.92 | 0.45 | 0.44 | 0.85 | 0.98 | 0.74 |
+| 10 | 0.69 | 0.25 | 0.32 | 0.74 | 0.90 | 0.79 | 0.32 | 0.94 | 0.51 | 0.54 | 0.88 | 0.98 | 0.74 |
+| 15 | 0.72 | 0.36 | 0.37 | 0.78 | 0.91 | 0.80 | 0.30 | 0.96 | 0.65 | 0.62 | 0.93 | 0.99 | 0.74 |
+| 20 | **0.75** | 0.45 | 0.39 | 0.80 | 0.93 | 0.80 | 0.30 | **0.97** | 0.75 | 0.70 | 0.95 | 0.99 | 0.74 |
+
+Masses per size bin: CBIS 79 / 198 / 88; TOMPEI 50 / 216 / 685. Malignancy and both-right are on the caught masses,
+cropped at A1's candidate. TOMPEI both-right stays 0.12-0.13 (uncalibrated), and its size r stays about 0.1.
+
+- **Coverage keeps rising with k, and quality given caught barely moves.**
+  - CBIS: k 5 to 20 adds 51 masses (0.61 to 0.75). Malignancy on the caught set goes from 0.81 to 0.80; both-right
+    from 0.32 to 0.30.
+  - TOMPEI: k 5 to 20 goes from 0.87 to 0.97 of masses, with malignancy flat at 0.74.
+  - So the masses A1 ranks 6-20 are described about as well as the first five.
+- **Small masses are where k helps most, and they stay the gap.**
+  - CBIS masses <= 5 mm: 0.23 at k=5, 0.39 at k=20.
+  - TOMPEI masses <= 5 mm: 0.36 to 0.70.
+  - Masses > 8 mm are nearly all caught by k=10 (CBIS 0.90, TOMPEI 0.98).
+- **Part of the gain at large k is coverage, not A1.**
+  - 20 random points catch 0.45 (CBIS) and 0.75 (TOMPEI). The 4 mm hit zone around a mask covers a median 2.4 % of
+    the breast on CBIS and 6.2 % on TOMPEI, whose masses are larger.
+  - A1 stays far above chance: CBIS 0.75 vs 0.45 at k=20, and 0.61 vs 0.13 at k=5.
+  - The marginal value per extra candidate falls. On CBIS, k 10 to 20 adds +0.06 for A1 vs +0.19 for random points.
+- **Choosing k is a reader-workload question.**
+  - k=10 is a natural knee on both: CBIS 0.69 and TOMPEI 0.94 of masses, with large masses nearly complete.
+  - Beyond that, each candidate mostly buys small CBIS masses at near-chance efficiency.
+
+### A1's own detection (`scripts/cbm/a1_detection.py`)
+From A1's top 20 per image, with no concept model involved.
+
+| | CBIS (348 images, 365 masses, no normals) | TOMPEI (951 mass + 1051 normal images) |
+|---|---|---|
+| Candidate AUROC (A1 score: on a mass vs not, mass images) | 0.76 | 0.68 |
+| Hit rate of the rank-1 / 2 / 3 / 5 / 10 / 20 candidate | 0.38 / 0.20 / 0.09 / 0.08 / 0.03 / 0.01 | 0.45 / 0.37 / 0.30 / 0.24 / 0.18 / 0.09 |
+| FROC sensitivity at 0.5 / 1 / 2 / 4 false regions per image | 0.33 / 0.43 / 0.53 / 0.61 | 0.40 / 0.57 / 0.73 / 0.85 |
+| Image mass vs normal AUROC (max A1 score) | - | 0.66 |
+
+- The FROC thresholds A1's score across images. Recall at k (previous table) takes the top k of each image instead,
+  which is fairer to A1, whose score is not comparable across images.
+- At 4 false regions per image the FROC gives about recall at k=5 (CBIS 0.61 / 0.61; TOMPEI 0.85 / 0.87).
+- In the human-in-the-loop setup, **recall at k is the ceiling on coverage**: a mass outside the top k is never
+  described. The concept model's malignancy AUROC on caught masses (0.80 / 0.74) is a different quantity, about
+  benign vs malignant among found masses, so it is not bounded by A1's candidate or image AUROC.
+
 ## Caveats
 - One seed and one backbone. Checkpoints were chosen on validation and evaluated once on test.
   - The black box peaked early (epoch 3, val malignancy 0.81) and its selection metric mixes in present AUROC.

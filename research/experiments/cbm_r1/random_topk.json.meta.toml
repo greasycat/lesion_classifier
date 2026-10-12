@@ -1,0 +1,4 @@
+purpose     = "chance baseline for the top-k sweep: k random breast points >= 10 mm apart instead of A1's peaks; share of masses with a point within 4 mm of the mask (CBIS Mass-Test, TOMPEI clean)"
+expectation = "well below A1 at small k, gap narrowing at k = 20 (result: random k=20 catches 0.45 CBIS / 0.75 TOMPEI vs A1 0.75 / 0.97)"
+created     = 2026-10-12
+produced_by = "scripts/cbm/random_topk.py"
