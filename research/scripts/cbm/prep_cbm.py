@@ -9,6 +9,9 @@ dropped); test = T-CBIS Mass-Test (round-2 phase-0 table, mis-sized excluded). P
 Frame: A's breast frame (0.085 mm, chest wall on top) resized by 0.68 to 0.125 mm, windowed to uint8 over the breast
 (1st-99.5th percentile), outside breast 0. Candidates: A1 cell peaks >= 10 mm apart inside the breast, top 5, centres
 in 0.125 mm pixels; hit = centre within 4 mm of a lesion mask (as multimodal_r1).
+Split cdd = CDD-CESM low-energy mass images (external validation, never trained on): spacing from the machine code,
+hand-drawn regions rasterised and kept when equivalent radius is 2-30 mm (regions carry no class); labels per image.
+Split tompei = TOMPEI-CMMD (CMMD FFDM, MLO): records from prep_tompei.py, lesion images + normal breasts (no lesions).
 Negatives for training: candidates that hit nothing + 4 random breast points >= 15 mm from every lesion.
 
 Run:  cd research && PYTHONPATH=../third_party/GMIC uv run --project .. --with pydicom --with scikit-learn \\
@@ -18,6 +21,7 @@ Out:  <cbis>/derived/cbm_r1/<split>/ (frames/*.npz, index.jsonl)
 
 import argparse
 import json
+import re
 import sys
 from multiprocessing import get_context
 from pathlib import Path
@@ -40,7 +44,39 @@ PX2 = 0.125
 HIT_MM, SEP_MM = 4.0, 15.0
 
 
+CDD = fm.dataset_dir("cdd_cesm")
+CDD_SPACING = {1: 0.1, 2: 0.065}   # machine 1 = GE Senographe Essential (max frame 2394x3062 at 0.1 mm), 2 = Hologic
+CDD_SHAPE = {"irregular": "IRREGULAR", "round": "ROUND", "rounded": "ROUND", "oval": "OVAL"}
+CDD_MARGIN = {"speculated": "SPICULATED", "circumscribed": "CIRCUMSCRIBED", "indistinct": "ILL_DEFINED",
+              "microlobulated": "MICROLOBULATED", "obscured": "OBSCURED"}
+
+
+def cdd_terms(s, vocab):
+    """'Round - Oval' -> 'ROUND-OVAL' in CBIS form; unknown words (ulcerating, partially, lobulated) dropped."""
+    toks = re.split(r"[\s\-]+", str(s).lower())
+    return "-".join(dict.fromkeys(vocab[t] for t in toks if t in vocab)) or "N/A"
+
+
+def cdd_records():
+    D = pd.read_csv(fm.RESEARCH / "manifests" / "cdd_cesm" / "images.csv")
+    D = D[D.is_mass & D.image_present]
+    R = pd.read_csv(fm.RESEARCH / "manifests" / "cdd_cesm" / "lesions.csv")
+    out = []
+    for r in D.itertuples():
+        regs = R[R.image_name == r.image_name].shape_json.tolist()
+        out.append({"image": r.file, "root": "cdd", "patient_id": r.patient_id, "view": r.view,
+                    "spacing_mm": CDD_SPACING[int(r.machine)], "multiplicity": r.mass_multiplicity, "split": r.split,
+                    "lesions": [{"poly": js, "shape": cdd_terms(r.mass_shape, CDD_SHAPE),
+                                 "margins": cdd_terms(r.mass_margin, CDD_MARGIN), "pathology": r.pathology.upper(),
+                                 "subtlety": -1, "density": -1} for js in regs]})
+    return out
+
+
 def records(split):
+    if split == "cdd":
+        return cdd_records()
+    if split == "tompei":                              # built by prep_tompei.py (annotation-to-DICOM matching, labels)
+        return json.load(open("/data/1TB/breasts/tompei-cmmd/derived_records.json"))
     if split == "test":
         P = pd.read_csv(P0 / "per_lesion_tcbis.csv").rename(columns={"mask_file": "mask"})
     else:
@@ -58,14 +94,37 @@ def records(split):
             for img, g in P.groupby("image", sort=True)]
 
 
+def poly_mask(js, shape):
+    g = json.loads(js)
+    if g.get("name") == "circle":
+        m = np.zeros(shape, np.uint8)
+        cv2.circle(m, (int(g["cx"]), int(g["cy"])), int(g["r"]), 1, -1)
+    elif g.get("name") == "ellipse":
+        m = np.zeros(shape, np.uint8)
+        cv2.ellipse(m, (int(g["cx"]), int(g["cy"])), (int(g["rx"]), int(g["ry"])), float(g.get("theta", 0)) * 180 / np.pi,
+                    0, 360, 1, -1)
+    elif g.get("name") == "rect":
+        m = np.zeros(shape, np.uint8)
+        m[int(g["y"]):int(g["y"] + g["height"]), int(g["x"]):int(g["x"] + g["width"])] = 1
+    else:
+        pts = np.stack([g["all_points_x"], g["all_points_y"]], 1).astype(np.int32)
+        m = np.zeros(shape, np.uint8)
+        cv2.fillPoly(m, [pts], 1)
+    return m > 0
+
+
 def load(r):
-    img = rc.read_image(CBIS / r["image"])
+    root = {"cdd": CDD, "cmmd": fm.dataset_dir("cmmd")}.get(r.get("root"), CBIS)
+    img = rc.read_image(root / r["image"])
     g, crop, _ = rc.frame_geom(img, r["spacing_mm"])
     cr = cv2.resize(crop.astype(np.float32), (g["nw"], g["nh"]),
                     interpolation=cv2.INTER_AREA if g["s"] < 1 else cv2.INTER_LINEAR)
     cr = np.ascontiguousarray(np.rot90(cr, -1))
     les = []
     for L in r["lesions"]:
+        if "poly" in L:
+            les.append(rc.mask_to_frame(poly_mask(L["poly"], img.shape), g))
+            continue
         m = rc.read_image(CBIS / L["mask"]) > 0
         les.append(rc.mask_to_frame(m, g) if m.shape == tuple(g["orig_shape"]) else None)
     return r, cr, les
@@ -98,6 +157,12 @@ def main(split):
         for i, (r, cr, les) in enumerate(pool.imap(load, D, chunksize=2)):
             if min(cr.shape) < fm.PATCH or any(L is None for L in les):
                 continue
+            if r.get("root") in ("cdd", "cmmd") and les:  # external sets: keep mass-sized regions (2-30 mm radius)
+                keep = [k for k, L in enumerate(les) if 2.0 <= np.sqrt(L.sum() / np.pi) * PX <= 30.0]
+                r = r | {"lesions": [r["lesions"][k] for k in keep], "n_regions_raw": len(les)}
+                les = [les[k] for k in keep]
+                if not les:
+                    continue
             bm = rc.breast_mask(cr)
             x, bg = core.standardise(cr, bm)
             z = core.cell_logits(net, x, bg)
@@ -128,13 +193,14 @@ def main(split):
             lrows = []
             for L, L2, meta in zip(les, les2, r["lesions"]):
                 yy, xx = np.nonzero(L2)
-                lrows.append({k: meta[k] for k in ("shape", "margins", "pathology", "subtlety", "density")} |
+                lrows.append({k: meta[k] for k in ("shape", "margins", "pathology", "subtlety", "density", "label") if k in meta} |
                              {"r_eq_mm": float(np.sqrt(L.sum() / np.pi) * PX), "cy": float(yy.mean()) if len(yy) else None,
                               "cx": float(xx.mean()) if len(xx) else None,
                               "bbox": [int(yy.min()), int(xx.min()), int(yy.max()), int(xx.max())] if len(yy) else None})
             f = out / "frames" / f"{i:05d}.npz"
             np.savez_compressed(f, img=f8, breast=bm2, lesions=np.stack(les2) if les2 else np.zeros((0, h2, w2), bool))
-            rows.append({"idx": i, "frame": str(f), "image": r["image"], "patient_id": r["patient_id"], "view": r["view"],
+            rows.append({k: r[k] for k in ("multiplicity", "split", "n_regions_raw", "laterality") if k in r} |
+                        {"idx": i, "frame": str(f), "image": r["image"], "patient_id": r["patient_id"], "view": r["view"],
                          "hw": [h2, w2], "z_max": cands[0]["z"] if cands else None, "cands": cands, "rand": rand,
                          "lesions": lrows})
             if i % 50 == 0:
@@ -142,12 +208,12 @@ def main(split):
     with open(out / "index.jsonl", "w") as fo:
         for row in rows:
             fo.write(json.dumps(row) + "\n")
-    h1 = np.mean([any(r["cands"][0]["hits"]) for r in rows if r["cands"]])
-    h3 = np.mean([any(any(c["hits"]) for c in r["cands"][:3]) for r in rows])
+    h1 = np.mean([any(r["cands"][0]["hits"]) for r in rows if r["cands"] and r["lesions"]])
+    h3 = np.mean([any(any(c["hits"]) for c in r["cands"][:3]) for r in rows if r["lesions"]])
     print(f"{split}: images {len(rows)}, lesions {sum(len(r['lesions']) for r in rows)}; A1 top-1 {h1:.3f}, top-3 {h3:.3f}")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["train", "test"], default="test")
+    ap.add_argument("--split", choices=["train", "test", "cdd", "tompei"], default="test")
     main(ap.parse_args().split)

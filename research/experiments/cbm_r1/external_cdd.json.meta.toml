@@ -1,0 +1,4 @@
+purpose     = "external validation of the CBIS-trained concept-bottleneck region model on CDD-CESM low-energy mass images (localization re-rank, concepts, malignancy, end to end); all settings fixed on CBIS"
+expectation = "drop from CBIS; concepts above chance; malignancy above A1 (result: re-rank +0.08-0.10 over A1; spiculated/circumscribed AUROC 0.93/0.90; malignancy CBM 0.87 vs black box 0.80 on 104 clean masses; 'lobulated' answers wrong under BI-RADS 2013)"
+created     = 2026-10-11
+produced_by = "scripts/cbm/eval_external.py (data: scripts/cbm/prep_cbm.py --split cdd)"

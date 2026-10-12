@@ -232,7 +232,10 @@ def main():
                f" {contrib.sum() - contrib[top].sum():+.2f} [other])")
         rows.append({"idx": r["idx"], "patient_id": r["patient_id"], "image": r["image"], "region_k": int(ch.k) + 1,
                      "hit": int(ch.hit), "p_malig": pm,
-                     "y_malig": int(any(L_["pathology"] == "MALIGNANT" for L_ in r["lesions"])), "report": rep})
+                     "y_malig": int(any(L_["pathology"] == "MALIGNANT" for L_ in r["lesions"])), "report": rep,
+                     "a1_z": float(ch.z), "p_present": float(1 / (1 + math.exp(-ch.pc)))}
+                    | {f"c_{n}": float(v) for n, v in zip([f"shape:{s}" for s in T.SHAPES] +
+                                                          [f"margin:{m}" for m in T.MARGINS] + ["log_radius"], c)})
     P = pd.DataFrame(rows)
     res["end_to_end_image"] = {"n": len(P), "top1_hit": float(P.hit.mean()),
                                "malignancy_auroc_all": float(roc_auc_score(P.y_malig, P.p_malig)),

@@ -1,5 +1,5 @@
 purpose     = "hand-drawn segmentation regions on CDD-CESM low-energy images (pixel coords)"
 expectation = "regions carry no class; bbox x0,y0,x1,y1; full shape in shape_json"
-created     = 2026-10-04
+created     = 2026-10-11
 produced_by = "scripts/prep/cdd_cesm.py"
 source      = "Radiology_hand_drawn_segmentations_v2.csv"

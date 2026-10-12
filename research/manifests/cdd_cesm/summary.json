@@ -20,7 +20,7 @@
    "other": 133,
    "normal": 36
   },
-  "images_present": 0
+  "images_present": 1003
  },
  "test": {
   "images": 492,
@@ -42,7 +42,7 @@
    "other": 66,
    "normal": 18
   },
-  "images_present": 0
+  "images_present": 492
  },
  "pool": {
   "images": 511,
@@ -64,7 +64,7 @@
    "other": 67,
    "normal": 18
   },
-  "images_present": 0
+  "images_present": 511
  },
  "lesion_regions_on_dm": 1797,
  "region_shapes": {

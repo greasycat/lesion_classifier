@@ -1,0 +1,4 @@
+purpose     = "external validation 2 of the CBIS-trained concept-bottleneck region model on TOMPEI-CMMD (CMMD FFDM, MLO, per-breast descriptors, normals); all settings fixed on CBIS"
+expectation = "re-rank and malignancy transfer; concepts weaker than CDD (result: re-rank +0.068 over A1; malignancy CBM 0.755 vs black box 0.739; concept AUROC 0.59-0.80 but top-1 below majority from miscalibration; mass-vs-normal no gain, 0.675 vs 0.670)"
+created     = 2026-10-11
+produced_by = "scripts/cbm/eval_external.py --dataset tompei (data: scripts/cbm/prep_tompei.py, scripts/cbm/prep_cbm.py --split tompei)"

@@ -1,0 +1,4 @@
+purpose     = "Web-verified shortlist of external datasets for validating the CBM mass model (shape/margin/pathology/location on FFDM, report text bonus), with access routes, licences and ranking"
+expectation = "few public FFDM sets carry per-mass BI-RADS shape+margin; result: TOMPEI-CMMD (open, CC BY) and EMBED (DUA) are the main candidates, CDD-CESM low-energy already local"
+created     = 2026-10-11
+produced_by = "manual web survey (WebFetch/WebSearch, TCIA/figshare metadata files; no images downloaded)"

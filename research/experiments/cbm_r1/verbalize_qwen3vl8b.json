@@ -1,0 +1,44 @@
+{
+ "model": "Qwen/Qwen3-VL-8B-Instruct",
+ "n_images": 348,
+ "grounding_original": {
+  "all_ok": 0.7959770114942529,
+  "shape_first_ok": 0.8936781609195402,
+  "margin_first_ok": 0.9712643678160919,
+  "malig_stated": 1.0,
+  "radius_ok": 1.0,
+  "category_ok": 0.9224137931034483,
+  "top_feature_named": 1.0,
+  "no_unsupported_descriptor": 0.9971264367816092,
+  "no_forbidden": 1.0
+ },
+ "words_median": 38.0,
+ "unsupported_counts": {
+  "CIRCUMSCRIBED": 1
+ },
+ "forbidden_counts": {},
+ "counterfactual_sensitivity": {
+  "margin": {
+   "n_where_input_changed": 346,
+   "text_follows": 0.9913294797687862,
+   "malig_updated": 0.9971098265895953,
+   "all_ok": 0.8294797687861272,
+   "text_identical_to_original": 0.0
+  },
+  "shape": {
+   "n_where_input_changed": 327,
+   "text_follows": 0.9327217125382263,
+   "malig_updated": 0.9969418960244648,
+   "all_ok": 0.8685015290519877,
+   "text_identical_to_original": 0.0
+  },
+  "flip": {
+   "n_where_input_changed": 348,
+   "text_follows": 1.0,
+   "malig_updated": 1.0,
+   "all_ok": 1.0,
+   "text_identical_to_original": 0.0
+  }
+ },
+ "all_ok_any_input": 0.8714080459770115
+}

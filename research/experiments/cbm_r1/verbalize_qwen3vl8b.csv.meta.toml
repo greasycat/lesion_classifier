@@ -1,0 +1,4 @@
+purpose     = "LLM writer (qwen3vl8b) for CBM concept reports on T-CBIS Mass-Test: rule-based grounding checks and counterfactual sensitivity (margin swap, shape swap, benign/suspicious flip)"
+expectation = "high grounding with a strict prompt; failures as unsupported extras or wrong impression bin (result: 30B passes 0.977 with no invented content; 8B 0.796; both follow every flip)"
+created     = 2026-10-11
+produced_by = "scripts/cbm/verbalize.py --model qwen3vl8b"

@@ -1,512 +1,512 @@
 image_name,file,patient_id,laterality,view,age,acr_density,birads,pathology,findings,finding_types,n_findings,is_mass,is_normal,tcdd_label,mass_multiplicity,mass_density,mass_shape,mass_margin,mass_is_imln,n_seg_regions,machine,vendor_inferred,cropped,image_present,patient_stratum,split
-P10_L_DM_CC,images/low_energy/P10_L_DM_CC.jpg,P10,L,CC,63,C,1,Benign,Normal,,0,False,False,,,,,,False,5,1,GE,,False,other,pool
-P10_L_DM_MLO,images/low_energy/P10_L_DM_MLO.jpg,P10,L,MLO,63,C,1,Benign,Normal,,0,False,False,,,,,,False,7,1,GE,,False,other,pool
-P10_R_DM_CC,images/low_energy/P10_R_DM_CC.jpg,P10,R,CC,63,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,8,1,GE,,False,other,pool
-P10_R_DM_MLO,images/low_energy/P10_R_DM_MLO.jpg,P10,R,MLO,63,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,12,1,GE,,False,other,pool
-P104_L_DM_MLO,images/low_energy/P104_L_DM_MLO.jpg,P104,L,MLO,52,B,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P104_R_DM_CC,images/low_energy/P104_R_DM_CC.jpg,P104,R,CC,52,,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P106_L_DM_MLO,images/low_energy/P106_L_DM_MLO.jpg,P106,L,MLO,47,C,5,Malignant,Architectural distortion and focal skin thickening,distortion,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P106_R_DM_CC,images/low_energy/P106_R_DM_CC.jpg,P106,R,CC,47,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,False,mass,pool
-P112_L_DM_CC,images/low_energy/P112_L_DM_CC.jpg,P112,L,CC,47,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P113_L_DM_CC,images/low_energy/P113_L_DM_CC.jpg,P113,L,CC,67,B,5$2,Malignant,High density mass with microlobulated margin and edema pattern$Vascular calcifications,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Microlobulated,False,5,1,GE,,False,mass,pool
-P113_L_DM_MLO,images/low_energy/P113_L_DM_MLO.jpg,P113,L,MLO,67,B,5$2,Malignant,High density mass with microlobulated margin and edema pattern$Vascular calcifications,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Microlobulated,False,4,1,GE,,False,mass,pool
-P113_R_DM_MLO,images/low_energy/P113_R_DM_MLO.jpg,P113,R,MLO,67,B,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,4,1,GE,,False,mass,pool
-P114_L_DM_CC,images/low_energy/P114_L_DM_CC.jpg,P114,L,CC,62,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P114_L_DM_MLO,images/low_energy/P114_L_DM_MLO.jpg,P114,L,MLO,62,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P114_R_DM_CC,images/low_energy/P114_R_DM_CC.jpg,P114,R,CC,62,B,4,Benign,Architectural distortion,distortion,1,False,False,,,,,,False,0,2,Hologic,,False,other,pool
-P114_R_DM_MLO,images/low_energy/P114_R_DM_MLO.jpg,P114,R,MLO,62,B,4,Benign,Architectural distortion,distortion,1,False,False,,,,,,False,0,2,Hologic,,False,other,pool
-P115_L_DM_CC,images/low_energy/P115_L_DM_CC.jpg,P115,L,CC,62,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,False,other,pool
-P115_L_DM_MLO,images/low_energy/P115_L_DM_MLO.jpg,P115,L,MLO,62,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,False,other,pool
-P115_R_DM_CC,images/low_energy/P115_R_DM_CC.jpg,P115,R,CC,62,C,4,Malignant,Focal asymmetrical increased density with nipple retraction and edema pattern,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P115_R_DM_MLO,images/low_energy/P115_R_DM_MLO.jpg,P115,R,MLO,62,C,4,Malignant,Focal asymmetrical increased density with nipple retraction and edema pattern,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P119_L_DM_CC,images/low_energy/P119_L_DM_CC.jpg,P119,L,CC,59,C,4,Malignant,Multiple high density masses with indistinct margin and edema pattern,mass,1,True,False,1,Multiple,High,Irregular,Indistinct,False,5,1,GE,,False,mass,pool
-P119_L_DM_MLO,images/low_energy/P119_L_DM_MLO.jpg,P119,L,MLO,59,C,4,Malignant,Multiple high density masses with indistinct margin and edema pattern,mass,1,True,False,1,Multiple,High,Irregular,Indistinct,False,9,1,GE,,False,mass,pool
-P119_R_DM_CC,images/low_energy/P119_R_DM_CC.jpg,P119,R,CC,59,C,2,Benign,Benign calcific foci,calcification,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P119_R_DM_MLO,images/low_energy/P119_R_DM_MLO.jpg,P119,R,MLO,59,C,2,Benign,Benign calcific foci,calcification,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P120_L_DM_MLO,images/low_energy/P120_L_DM_MLO.jpg,P120,L,MLO,44,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P122_L_DM_CC,images/low_energy/P122_L_DM_CC.jpg,P122,L,CC,57,C,5,Malignant,Three high density masses with speculated margin and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,False,mass,pool
-P122_L_DM_MLO,images/low_energy/P122_L_DM_MLO.jpg,P122,L,MLO,57,C,5,Malignant,Three high density masses with speculated margin and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,False,mass,pool
-P122_R_DM_CC,images/low_energy/P122_R_DM_CC.jpg,P122,R,CC,57,C,4,Benign,Equal density mass with indistinct margin,mass,1,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,False,mass,pool
-P122_R_DM_MLO,images/low_energy/P122_R_DM_MLO.jpg,P122,R,MLO,57,C,4,Benign,High density mass with indistinct margin,mass,1,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,False,mass,pool
-P123_L_DM_CC,images/low_energy/P123_L_DM_CC.jpg,P123,L,CC,56,C,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P123_L_DM_MLO,images/low_energy/P123_L_DM_MLO.jpg,P123,L,MLO,56,C,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P123_R_DM_CC,images/low_energy/P123_R_DM_CC.jpg,P123,R,CC,56,C,5,Malignant,Architectural distortion with overlying microcalcifications and edema pattern and nipple retraction,calcification;distortion,2,False,False,,,,,,False,5,1,GE,,False,other,pool
-P123_R_DM_MLO,images/low_energy/P123_R_DM_MLO.jpg,P123,R,MLO,56,C,5,Malignant,Architectural distortion with overlying microcalcifications and edema pattern and nipple retraction,calcification;distortion,2,False,False,,,,,,False,3,1,GE,,False,other,pool
-P124_L_DM_CC,images/low_energy/P124_L_DM_CC.jpg,P124,L,CC,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P124_L_DM_MLO,images/low_energy/P124_L_DM_MLO.jpg,P124,L,MLO,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P124_R_DM_CC,images/low_energy/P124_R_DM_CC.jpg,P124,R,CC,39,C,4,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P124_R_DM_MLO,images/low_energy/P124_R_DM_MLO.jpg,P124,R,MLO,39,C,4,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P128_L_DM_CC,images/low_energy/P128_L_DM_CC.jpg,P128,L,CC,57,C,5,Benign,Asymmetrical increased density and equal density nodule with indistinct margin and overlying linear branching macrocalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,Equal,Oval,Indistinct,False,2,1,GE,,False,mass,pool
-P128_L_DM_MLO,images/low_energy/P128_L_DM_MLO.jpg,P128,L,MLO,57,C,5,Benign,Asymmetrical increased density and equal density nodule with indistinct margin and overlying linear branching macrocalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,Equal,Oval,Indistinct,False,2,1,GE,,False,mass,pool
-P128_R_DM_CC,images/low_energy/P128_R_DM_CC.jpg,P128,R,CC,57,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P128_R_DM_MLO,images/low_energy/P128_R_DM_MLO.jpg,P128,R,MLO,57,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P130_L_DM_CC,images/low_energy/P130_L_DM_CC.jpg,P130,L,CC,57,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P131_L_DM_MLO,images/low_energy/P131_L_DM_MLO.jpg,P131,L,MLO,30,C,3,Malignant,Global asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P132_L_DM_CC,images/low_energy/P132_L_DM_CC.jpg,P132,L,CC,25,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P132_L_DM_MLO,images/low_energy/P132_L_DM_MLO.jpg,P132,L,MLO,25,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P132_R_DM_CC,images/low_energy/P132_R_DM_CC.jpg,P132,R,CC,25,D,1,Benign,Normal,,0,False,False,,,,,,False,0,1,GE,,False,mass,pool
-P132_R_DM_MLO,images/low_energy/P132_R_DM_MLO.jpg,P132,R,MLO,25,D,4,Benign,Equal density lobulated mass with indistinct margin,mass,1,True,False,1,Single,Equal,Round,Indistinct,False,1,1,GE,,False,mass,pool
-P133_R_DM_CC,images/low_energy/P133_R_DM_CC.jpg,P133,R,CC,55,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P135_L_DM_MLO,images/low_energy/P135_L_DM_MLO.jpg,P135,L,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P136_L_DM_MLO,images/low_energy/P136_L_DM_MLO.jpg,P136,L,MLO,47,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P136_R_DM_CC,images/low_energy/P136_R_DM_CC.jpg,P136,R,CC,47,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P136_R_DM_MLO,images/low_energy/P136_R_DM_MLO.jpg,P136,R,MLO,47,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P137_L_DM_MLO,images/low_energy/P137_L_DM_MLO.jpg,P137,L,MLO,45,B,1,Malignant,Normal,,0,False,False,,,,,,False,2,1,GE,,False,other,pool
-P138_L_DM_CC,images/low_energy/P138_L_DM_CC.jpg,P138,L,CC,36,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,False,mass,pool
-P138_L_DM_MLO,images/low_energy/P138_L_DM_MLO.jpg,P138,L,MLO,36,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,False,mass,pool
-P138_R_DM_CC,images/low_energy/P138_R_DM_CC.jpg,P138,R,CC,36,C,5,Malignant,High density mass with speculated margin and overlying microcalcification and nipple retraction,mass;calcification,2,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P138_R_DM_MLO,images/low_energy/P138_R_DM_MLO.jpg,P138,R,MLO,36,C,5,Malignant,High density mass with speculated margin and overlying microcalcification and nipple retraction,mass;calcification,2,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P139_R_DM_CC,images/low_energy/P139_R_DM_CC.jpg,P139,R,CC,67,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P139_R_DM_MLO,images/low_energy/P139_R_DM_MLO.jpg,P139,R,MLO,67,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P14_L_DM_CC,images/low_energy/P14_L_DM_CC.jpg,P14,L,CC,56,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P14_L_DM_MLO,images/low_energy/P14_L_DM_MLO.jpg,P14,L,MLO,56,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P14_R_DM_CC,images/low_energy/P14_R_DM_CC.jpg,P14,R,CC,56,,4,Benign,Post operative scar with diffuse edematous changes,postoperative,1,False,False,,,,,,False,2,2,Hologic,,False,other,pool
-P14_R_DM_MLO,images/low_energy/P14_R_DM_MLO.jpg,P14,R,MLO,56,,4,Benign,Post operative scar with diffuse edematous changes,postoperative,1,False,False,,,,,,False,2,2,Hologic,,False,other,pool
-P140_L_DM_CC,images/low_energy/P140_L_DM_CC.jpg,P140,L,CC,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,False,other,pool
-P140_L_DM_MLO,images/low_energy/P140_L_DM_MLO.jpg,P140,L,MLO,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,False,other,pool
-P140_R_DM_CC,images/low_energy/P140_R_DM_CC.jpg,P140,R,CC,43,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P140_R_DM_MLO,images/low_energy/P140_R_DM_MLO.jpg,P140,R,MLO,43,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P142_R_DM_CC,images/low_energy/P142_R_DM_CC.jpg,P142,R,CC,36,D,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,2,Hologic,,False,mass,pool
-P142_R_DM_MLO,images/low_energy/P142_R_DM_MLO.jpg,P142,R,MLO,36,D,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,2,Hologic,,False,mass,pool
-P144_L_DM_CC,images/low_energy/P144_L_DM_CC.jpg,P144,L,CC,47,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P144_L_DM_MLO,images/low_energy/P144_L_DM_MLO.jpg,P144,L,MLO,47,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P144_R_DM_CC,images/low_energy/P144_R_DM_CC.jpg,P144,R,CC,47,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P144_R_DM_MLO,images/low_energy/P144_R_DM_MLO.jpg,P144,R,MLO,47,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P145_L_DM_CC,images/low_energy/P145_L_DM_CC.jpg,P145,L,CC,50,C,5,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P145_L_DM_MLO,images/low_energy/P145_L_DM_MLO.jpg,P145,L,MLO,50,C,5,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P145_R_DM_CC,images/low_energy/P145_R_DM_CC.jpg,P145,R,CC,50,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P145_R_DM_MLO,images/low_energy/P145_R_DM_MLO.jpg,P145,R,MLO,50,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P148_L_DM_CC,images/low_energy/P148_L_DM_CC.jpg,P148,L,CC,63,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P148_L_DM_MLO,images/low_energy/P148_L_DM_MLO.jpg,P148,L,MLO,63,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P148_R_DM_CC,images/low_energy/P148_R_DM_CC.jpg,P148,R,CC,63,B,3,Benign,Equal density mass with circumscribed margin and dilated retroareolar ducts,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,3,1,GE,,False,mass,pool
-P148_R_DM_MLO,images/low_energy/P148_R_DM_MLO.jpg,P148,R,MLO,63,B,3,Benign,Equal density mass with circumscribed margin and dilated retroareolar ducts,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,3,1,GE,,False,mass,pool
-P15_L_DM_MLO,images/low_energy/P15_L_DM_MLO.jpg,P15,L,MLO,49,C,3,Benign,Equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P15_R_DM_MLO,images/low_energy/P15_R_DM_MLO.jpg,P15,R,MLO,49,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P151_L_DM_CC,images/low_energy/P151_L_DM_CC.jpg,P151,L,CC,57,,2,Benign,Edema and postoperative scar with flap,postoperative,1,False,False,,,,,,False,3,2,Hologic,,False,other,pool
-P153_L_DM_CC,images/low_energy/P153_L_DM_CC.jpg,P153,L,CC,67,B,3$2$2,Benign,Equal density mass with circumscribed margin$IMLN$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,Equal,Round - Oval,Circumscribed,False,9,1,GE,,False,mass,pool
-P153_L_DM_MLO,images/low_energy/P153_L_DM_MLO.jpg,P153,L,MLO,67,B,3$2$2,Benign,Equal density mass with circumscribed margin$IMLN$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,Equal,Round - Oval,Circumscribed,False,6,1,GE,,False,mass,pool
-P153_R_DM_MLO,images/low_energy/P153_R_DM_MLO.jpg,P153,R,MLO,67,B,3$2,Benign,Equal density mass with circumscribed margin$IMLN,mass,1,True,False,1,Multiple,Equal,Round - Oval,Circumscribed,False,3,1,GE,,False,mass,pool
-P154_L_DM_CC,images/low_energy/P154_L_DM_CC.jpg,P154,L,CC,54,,4,Malignant,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P154_L_DM_MLO,images/low_energy/P154_L_DM_MLO.jpg,P154,L,MLO,54,,4,Malignant,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P154_R_DM_CC,images/low_energy/P154_R_DM_CC.jpg,P154,R,CC,54,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P154_R_DM_MLO,images/low_energy/P154_R_DM_MLO.jpg,P154,R,MLO,54,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P156_L_DM_CC,images/low_energy/P156_L_DM_CC.jpg,P156,L,CC,38,C,6,Normal,Diffuse edematous changes,postneoadjuvant,1,False,False,,,,,,False,1,2,Hologic,,False,mass,pool
-P156_L_DM_MLO,images/low_energy/P156_L_DM_MLO.jpg,P156,L,MLO,38,C,6,Normal,Diffuse edematous changes,postneoadjuvant,1,False,False,,,,,,False,1,2,Hologic,,False,mass,pool
-P156_R_DM_CC,images/low_energy/P156_R_DM_CC.jpg,P156,R,CC,38,C,4$2,Benign,Diffuse edematous changes$IMLN,mass;asymmetry,2,True,False,1,Single,Equal,Round,Circumscribed,False,2,2,Hologic,,False,mass,pool
-P156_R_DM_MLO,images/low_energy/P156_R_DM_MLO.jpg,P156,R,MLO,38,C,4$2,Benign,Diffuse edematous changes$IMLN,mass;asymmetry,2,True,False,1,Single,Equal,Round,Circumscribed,False,2,2,Hologic,,False,mass,pool
-P158_L_DM_MLO,images/low_energy/P158_L_DM_MLO.jpg,P158,L,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P162_L_DM_CC,images/low_energy/P162_L_DM_CC.jpg,P162,L,CC,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P162_L_DM_MLO,images/low_energy/P162_L_DM_MLO.jpg,P162,L,MLO,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P162_R_DM_CC,images/low_energy/P162_R_DM_CC.jpg,P162,R,CC,29,C,4,Malignant,Asymmetrical increased density and cluster of microcalcifications,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,False,mass,pool
-P162_R_DM_MLO,images/low_energy/P162_R_DM_MLO.jpg,P162,R,MLO,29,C,4,Malignant,High density mass with indistinct margin,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,False,mass,pool
-P164_L_DM_CC,images/low_energy/P164_L_DM_CC.jpg,P164,L,CC,47,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,False,other,pool
-P166_L_DM_CC,images/low_energy/P166_L_DM_CC.jpg,P166,L,CC,58,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P168_L_DM_MLO,images/low_energy/P168_L_DM_MLO.jpg,P168,L,MLO,70,B,5,Malignant,Multiple high density masses with microlobulated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Microlobulated,False,10,1,GE,,False,mass,pool
-P174_L_DM_CC,images/low_energy/P174_L_DM_CC.jpg,P174,L,CC,53,B,4$2,Malignant,High density mass with microlobulated margin$Benign macrocalcification,mass;calcification;postoperative,3,True,False,1,Single,High,Irregular,Microlobulated,False,3,1,GE,,False,mass,pool
-P174_L_DM_MLO,images/low_energy/P174_L_DM_MLO.jpg,P174,L,MLO,53,B,4$2,Malignant,High density mass with microlobulated margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,False,mass,pool
-P174_R_DM_CC,images/low_energy/P174_R_DM_CC.jpg,P174,R,CC,53,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P174_R_DM_MLO,images/low_energy/P174_R_DM_MLO.jpg,P174,R,MLO,53,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,False,mass,pool
-P178_R_DM_MLO,images/low_energy/P178_R_DM_MLO.jpg,P178,R,MLO,48,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P180_L_DM_CC,images/low_energy/P180_L_DM_CC.jpg,P180,L,CC,81,B,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P180_L_DM_MLO,images/low_energy/P180_L_DM_MLO.jpg,P180,L,MLO,81,B,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P180_R_DM_CC,images/low_energy/P180_R_DM_CC.jpg,P180,R,CC,81,B,4,Malignant,High density mass with microlobulated margin,mass,1,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,False,mass,pool
-P180_R_DM_MLO,images/low_energy/P180_R_DM_MLO.jpg,P180,R,MLO,81,B,4,Malignant,High density mass with microlobulated margin,mass,1,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,False,mass,pool
-P182_R_DM_MLO,images/low_energy/P182_R_DM_MLO.jpg,P182,R,MLO,47,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P186_L_DM_CC,images/low_energy/P186_L_DM_CC.jpg,P186,L,CC,47,,2$4,Malignant,Postoperative scar$ cluster of microcalcifications,calcification;postoperative,2,False,False,,,,,,False,4,1,GE,,False,other,pool
-P186_L_DM_MLO,images/low_energy/P186_L_DM_MLO.jpg,P186,L,MLO,47,,2$4,Malignant,Postoperative scar$ cluster of microcalcifications,calcification;postoperative,2,False,False,,,,,,False,3,1,GE,,False,other,pool
-P186_R_DM_CC,images/low_energy/P186_R_DM_CC.jpg,P186,R,CC,47,,2,Benign,Postoperative scar$Benign macrocalcifications,calcification;postoperative,2,False,False,,,,,,False,5,1,GE,,False,other,pool
-P189_L_DM_CC,images/low_energy/P189_L_DM_CC.jpg,P189,L,CC,43,C,4,Benign,Three ill defined high density masses,mass,1,True,False,1,Multiple,High,Oval - Round,Indistinct,False,5,1,GE,,False,mass,pool
-P189_R_DM_MLO,images/low_energy/P189_R_DM_MLO.jpg,P189,R,MLO,43,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P19_L_DM_CC,images/low_energy/P19_L_DM_CC.jpg,P19,L,CC,54,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,False,mass,pool
-P19_L_DM_MLO,images/low_energy/P19_L_DM_MLO.jpg,P19,L,MLO,54,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,False,mass,pool
-P19_R_DM_MLO,images/low_energy/P19_R_DM_MLO.jpg,P19,R,MLO,54,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P190_L_DM_CC,images/low_energy/P190_L_DM_CC.jpg,P190,L,CC,54,B,4,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P190_L_DM_MLO,images/low_energy/P190_L_DM_MLO.jpg,P190,L,MLO,54,B,4,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P190_R_DM_MLO,images/low_energy/P190_R_DM_MLO.jpg,P190,R,MLO,54,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P192_L_DM_CC,images/low_energy/P192_L_DM_CC.jpg,P192,L,CC,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,6,1,GE,,False,other,pool
-P192_L_DM_MLO,images/low_energy/P192_L_DM_MLO.jpg,P192,L,MLO,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P192_R_DM_CC,images/low_energy/P192_R_DM_CC.jpg,P192,R,CC,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,False,other,pool
-P192_R_DM_MLO,images/low_energy/P192_R_DM_MLO.jpg,P192,R,MLO,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,False,other,pool
-P194_L_DM_CC,images/low_energy/P194_L_DM_CC.jpg,P194,L,CC,77,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P194_L_DM_MLO,images/low_energy/P194_L_DM_MLO.jpg,P194,L,MLO,77,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P194_R_DM_CC,images/low_energy/P194_R_DM_CC.jpg,P194,R,CC,77,D,5,Malignant,High density mass with indistinct margin and overlying segmental microcalcification,mass;calcification,2,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,2,1,GE,,False,mass,pool
-P194_R_DM_MLO,images/low_energy/P194_R_DM_MLO.jpg,P194,R,MLO,77,D,5,Malignant,High density mass with indistinct margin and overlying segmental microcalcification,mass;calcification,2,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,2,1,GE,,False,mass,pool
-P196_L_DM_CC,images/low_energy/P196_L_DM_CC.jpg,P196,L,CC,31,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P196_L_DM_MLO,images/low_energy/P196_L_DM_MLO.jpg,P196,L,MLO,31,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P196_R_DM_MLO,images/low_energy/P196_R_DM_MLO.jpg,P196,R,MLO,31,C,4,Malignant,Two equal density masses with indistinct margin and architectural distortion,mass;distortion,2,True,False,1,Multiple,Equal,Irregular,Indistinct,False,4,1,GE,,False,mass,pool
-P198_L_DM_CC,images/low_energy/P198_L_DM_CC.jpg,P198,L,CC,52,,5,Malignant,Postoperative scar with two high density masses with speculated margin and surrounding satellites,mass;postoperative,2,True,False,1,Multiple,High,Irregular,Speculated,False,9,1,GE,,False,mass,pool
-P198_L_DM_MLO,images/low_energy/P198_L_DM_MLO.jpg,P198,L,MLO,52,,5,Malignant,Postoperative scar with two high density masses with speculated margin and surrounding satellites,mass;postoperative,2,True,False,1,Multiple,High,Irregular,Speculated,False,8,1,GE,,False,mass,pool
-P2_L_DM_CC,images/low_energy/P2_L_DM_CC.jpg,P2,L,CC,31,,2,Benign,Flap,postoperative,1,False,False,,,,,,False,4,2,Hologic,,False,mass,pool
-P2_L_DM_MLO,images/low_energy/P2_L_DM_MLO.jpg,P2,L,MLO,31,,2,Benign,Flap,postoperative,1,False,False,,,,,,False,3,2,Hologic,,False,mass,pool
-P2_R_DM_CC,images/low_energy/P2_R_DM_CC.jpg,P2,R,CC,31,C,3$2,Benign,Multiple equal density  masses$Benign macrocalcifications,mass;calcification,2,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,9,2,Hologic,,False,mass,pool
-P2_R_DM_MLO,images/low_energy/P2_R_DM_MLO.jpg,P2,R,MLO,31,C,3$2,Benign,Multiple equal density masses$Benign macrocalcifications,mass;calcification,2,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,10,2,Hologic,,False,mass,pool
-P202_L_DM_CC,images/low_energy/P202_L_DM_CC.jpg,P202,L,CC,58,B,4$2,Malignant,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,False,other,pool
-P202_L_DM_MLO,images/low_energy/P202_L_DM_MLO.jpg,P202,L,MLO,58,B,4$2,Malignant,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,4,1,GE,,False,other,pool
-P202_R_DM_CC,images/low_energy/P202_R_DM_CC.jpg,P202,R,CC,58,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P202_R_DM_MLO,images/low_energy/P202_R_DM_MLO.jpg,P202,R,MLO,58,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P203_R_DM_CC,images/low_energy/P203_R_DM_CC.jpg,P203,R,CC,43,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P203_R_DM_MLO,images/low_energy/P203_R_DM_MLO.jpg,P203,R,MLO,43,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P204_L_DM_CC,images/low_energy/P204_L_DM_CC.jpg,P204,L,CC,64,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P206_L_DM_CC,images/low_energy/P206_L_DM_CC.jpg,P206,L,CC,37,B,4,Malignant,High density mass with indistinct margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Indistinct,False,2,1,GE,,False,mass,pool
-P206_L_DM_MLO,images/low_energy/P206_L_DM_MLO.jpg,P206,L,MLO,37,B,4,Malignant,High density mass with indistinct margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Indistinct,False,3,1,GE,,False,mass,pool
-P206_R_DM_CC,images/low_energy/P206_R_DM_CC.jpg,P206,R,CC,37,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P206_R_DM_MLO,images/low_energy/P206_R_DM_MLO.jpg,P206,R,MLO,37,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P207_L_DM_CC,images/low_energy/P207_L_DM_CC.jpg,P207,L,CC,55,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P207_L_DM_MLO,images/low_energy/P207_L_DM_MLO.jpg,P207,L,MLO,55,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P207_R_DM_CC,images/low_energy/P207_R_DM_CC.jpg,P207,R,CC,55,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P207_R_DM_MLO,images/low_energy/P207_R_DM_MLO.jpg,P207,R,MLO,55,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P209_L_DM_CC,images/low_energy/P209_L_DM_CC.jpg,P209,L,CC,31,D,5,Malignant,High density mass with microlobulated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,False,mass,pool
-P209_L_DM_MLO,images/low_energy/P209_L_DM_MLO.jpg,P209,L,MLO,31,D,5,Malignant,High density mass with microlobulated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,False,mass,pool
-P209_R_DM_CC,images/low_energy/P209_R_DM_CC.jpg,P209,R,CC,31,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P209_R_DM_MLO,images/low_energy/P209_R_DM_MLO.jpg,P209,R,MLO,31,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P212_L_DM_CC,images/low_energy/P212_L_DM_CC.jpg,P212,L,CC,41,C,5,Malignant,Multiple high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,2,1,GE,,False,mass,pool
-P212_L_DM_MLO,images/low_energy/P212_L_DM_MLO.jpg,P212,L,MLO,41,C,5,Malignant,Multiple high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,5,1,GE,,False,mass,pool
-P212_R_DM_CC,images/low_energy/P212_R_DM_CC.jpg,P212,R,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P212_R_DM_MLO,images/low_energy/P212_R_DM_MLO.jpg,P212,R,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P214_L_DM_CC,images/low_energy/P214_L_DM_CC.jpg,P214,L,CC,45,C,1,Malignant,Normal,,0,False,False,,,,,,False,0,1,GE,,False,other,pool
-P214_L_DM_MLO,images/low_energy/P214_L_DM_MLO.jpg,P214,L,MLO,45,C,1,Malignant,Normal,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P214_R_DM_CC,images/low_energy/P214_R_DM_CC.jpg,P214,R,CC,45,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P214_R_DM_MLO,images/low_energy/P214_R_DM_MLO.jpg,P214,R,MLO,45,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P215_L_DM_CC,images/low_energy/P215_L_DM_CC.jpg,P215,L,CC,90,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P215_R_DM_CC,images/low_energy/P215_R_DM_CC.jpg,P215,R,CC,90,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P215_R_DM_MLO,images/low_energy/P215_R_DM_MLO.jpg,P215,R,MLO,90,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P216_L_DM_CC,images/low_energy/P216_L_DM_CC.jpg,P216,L,CC,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P216_L_DM_MLO,images/low_energy/P216_L_DM_MLO.jpg,P216,L,MLO,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P216_R_DM_CC,images/low_energy/P216_R_DM_CC.jpg,P216,R,CC,50,B,5,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P216_R_DM_MLO,images/low_energy/P216_R_DM_MLO.jpg,P216,R,MLO,50,B,5,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,9,1,GE,,False,mass,pool
-P217_L_DM_CC,images/low_energy/P217_L_DM_CC.jpg,P217,L,CC,48,C,3,Benign,Equal density mass with partially obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,False,mass,pool
-P217_L_DM_MLO,images/low_energy/P217_L_DM_MLO.jpg,P217,L,MLO,48,C,3,Benign,Equal density mass with partially obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,False,mass,pool
-P220_L_DM_CC,images/low_energy/P220_L_DM_CC.jpg,P220,L,CC,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P220_L_DM_MLO,images/low_energy/P220_L_DM_MLO.jpg,P220,L,MLO,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P220_R_DM_CC,images/low_energy/P220_R_DM_CC.jpg,P220,R,CC,68,B,5,Malignant,High density mass with speculated margin and edema pattern with asymmetrical increased density and overlying microcalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Speculated,False,9,1,GE,,False,mass,pool
-P220_R_DM_MLO,images/low_energy/P220_R_DM_MLO.jpg,P220,R,MLO,68,B,5,Malignant,High density mass with speculated margin and edema pattern with asymmetrical increased density and overlying microcalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Speculated,False,9,1,GE,,False,mass,pool
-P221_L_DM_CC,images/low_energy/P221_L_DM_CC.jpg,P221,L,CC,44,C,1,Malignant,Normal,,0,False,False,,,,,,False,5,1,GE,,False,other,pool
-P222_L_DM_CC,images/low_energy/P222_L_DM_CC.jpg,P222,L,CC,38,C,3,Normal,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,0,1,GE,,False,other,pool
-P223_L_DM_CC,images/low_energy/P223_L_DM_CC.jpg,P223,L,CC,39,B,4,Malignant,Asymmetrical increased density and high density mass with indistinct margin,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Indistinct,False,6,1,GE,,False,mass,pool
-P223_L_DM_MLO,images/low_energy/P223_L_DM_MLO.jpg,P223,L,MLO,39,B,4,Malignant,Asymmetrical increased density and high density mass with indistinct margin,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Indistinct,False,4,1,GE,,False,mass,pool
-P223_R_DM_MLO,images/low_energy/P223_R_DM_MLO.jpg,P223,R,MLO,39,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P224_L_DM_CC,images/low_energy/P224_L_DM_CC.jpg,P224,L,CC,58,B,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P225_L_DM_CC,images/low_energy/P225_L_DM_CC.jpg,P225,L,CC,41,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P225_L_DM_MLO,images/low_energy/P225_L_DM_MLO.jpg,P225,L,MLO,41,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P225_R_DM_CC,images/low_energy/P225_R_DM_CC.jpg,P225,R,CC,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P225_R_DM_MLO,images/low_energy/P225_R_DM_MLO.jpg,P225,R,MLO,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P226_L_DM_CC,images/low_energy/P226_L_DM_CC.jpg,P226,L,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P226_L_DM_MLO,images/low_energy/P226_L_DM_MLO.jpg,P226,L,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P226_R_DM_CC,images/low_energy/P226_R_DM_CC.jpg,P226,R,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P226_R_DM_MLO,images/low_energy/P226_R_DM_MLO.jpg,P226,R,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P227_L_DM_CC,images/low_energy/P227_L_DM_CC.jpg,P227,L,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P227_L_DM_MLO,images/low_energy/P227_L_DM_MLO.jpg,P227,L,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P227_R_DM_CC,images/low_energy/P227_R_DM_CC.jpg,P227,R,CC,51,B,3,Benign,Asymmetrical increased density with overlying loose clusters of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P227_R_DM_MLO,images/low_energy/P227_R_DM_MLO.jpg,P227,R,MLO,51,B,3,Benign,Asymmetrical increased density with overlying loose clusters of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P229_R_DM_MLO,images/low_energy/P229_R_DM_MLO.jpg,P229,R,MLO,52,B,3,Benign,Equal density mass with lobulated margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P23_R_DM_CC,images/low_energy/P23_R_DM_CC.jpg,P23,R,CC,47,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P233_L_DM_CC,images/low_energy/P233_L_DM_CC.jpg,P233,L,CC,60,,3$2,Malignant,Postoperative scar and assymetrical increased density$Benign macrocalcifications,calcification;asymmetry;postoperative,3,False,False,,,,,,False,3,1,GE,,False,other,pool
-P233_L_DM_MLO,images/low_energy/P233_L_DM_MLO.jpg,P233,L,MLO,60,,3$2,Malignant,Postoperative scar and assymetrical increased density$Benign macrocalcifications,calcification;asymmetry;postoperative,3,False,False,,,,,,False,3,1,GE,,False,other,pool
-P233_R_DM_CC,images/low_energy/P233_R_DM_CC.jpg,P233,R,CC,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P233_R_DM_MLO,images/low_energy/P233_R_DM_MLO.jpg,P233,R,MLO,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P234_L_DM_CC,images/low_energy/P234_L_DM_CC.jpg,P234,L,CC,73,C,2,Benign,Vascular calcifications and benign macrocalcification,calcification,1,False,False,,,,,,False,12,1,GE,,False,other,pool
-P236_L_DM_CC,images/low_energy/P236_L_DM_CC.jpg,P236,L,CC,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P236_L_DM_MLO,images/low_energy/P236_L_DM_MLO.jpg,P236,L,MLO,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P236_R_DM_CC,images/low_energy/P236_R_DM_CC.jpg,P236,R,CC,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P236_R_DM_MLO,images/low_energy/P236_R_DM_MLO.jpg,P236,R,MLO,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P237_L_DM_CC,images/low_energy/P237_L_DM_CC.jpg,P237,L,CC,53,B,2,Benign,Dilated retroareolar duct and benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P237_L_DM_MLO,images/low_energy/P237_L_DM_MLO.jpg,P237,L,MLO,53,B,2,Benign,Dilated retroareolar duct and benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P237_R_DM_CC,images/low_energy/P237_R_DM_CC.jpg,P237,R,CC,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P237_R_DM_MLO,images/low_energy/P237_R_DM_MLO.jpg,P237,R,MLO,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P238_L_DM_CC,images/low_energy/P238_L_DM_CC.jpg,P238,L,CC,38,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P238_L_DM_MLO,images/low_energy/P238_L_DM_MLO.jpg,P238,L,MLO,38,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P238_R_DM_CC,images/low_energy/P238_R_DM_CC.jpg,P238,R,CC,38,C,3,Benign,Equal density mass with obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,False,mass,pool
-P238_R_DM_MLO,images/low_energy/P238_R_DM_MLO.jpg,P238,R,MLO,38,C,3,Benign,Equal density mass with obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,False,mass,pool
-P24_L_DM_CC,images/low_energy/P24_L_DM_CC.jpg,P24,L,CC,30,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P24_L_DM_MLO,images/low_energy/P24_L_DM_MLO.jpg,P24,L,MLO,30,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P24_R_DM_CC,images/low_energy/P24_R_DM_CC.jpg,P24,R,CC,30,B,5,Malignant,"High density mass with microlobulated margin and surrounding nodules, one with overlying clusters of pleomorphic microcalcifications",mass;calcification,2,True,False,1,Multiple,High- Overlying microcalcifications,Round,Microlobulated,False,4,1,GE,,False,mass,pool
-P24_R_DM_MLO,images/low_energy/P24_R_DM_MLO.jpg,P24,R,MLO,30,B,5,Malignant,"High density mass with microlobulated margin and surrounding nodules, one with overlying clusters of pleomorphic microcalcifications",mass;calcification,2,True,False,1,Multiple,High- Overlying microcalcifications,Round,Microlobulated,False,3,1,GE,,False,mass,pool
-P240_R_DM_MLO,images/low_energy/P240_R_DM_MLO.jpg,P240,R,MLO,56,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P242_L_DM_CC,images/low_energy/P242_L_DM_CC.jpg,P242,L,CC,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P242_R_DM_MLO,images/low_energy/P242_R_DM_MLO.jpg,P242,R,MLO,51,,4,Malignant,Postoperative scar and high density mass with speculated margin,mass;postoperative,2,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,False,mass,pool
-P244_L_DM_CC,images/low_energy/P244_L_DM_CC.jpg,P244,L,CC,39,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,2,Hologic,,False,other,pool
-P244_L_DM_MLO,images/low_energy/P244_L_DM_MLO.jpg,P244,L,MLO,39,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,2,Hologic,,False,other,pool
-P244_R_DM_CC,images/low_energy/P244_R_DM_CC.jpg,P244,R,CC,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P244_R_DM_MLO,images/low_energy/P244_R_DM_MLO.jpg,P244,R,MLO,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P251_L_DM_CC,images/low_energy/P251_L_DM_CC.jpg,P251,L,CC,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P251_L_DM_MLO,images/low_energy/P251_L_DM_MLO.jpg,P251,L,MLO,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P251_R_DM_CC,images/low_energy/P251_R_DM_CC.jpg,P251,R,CC,68,B,4,Malignant,Equal density mass with indistinct margin$IMLN,mass,1,True,False,1,Single,Equal,Oval,Indistinct,False,2,1,GE,,False,mass,pool
-P251_R_DM_MLO,images/low_energy/P251_R_DM_MLO.jpg,P251,R,MLO,68,B,4,Malignant,Equal density mass with indistinct margin$IMLN,mass,1,True,False,1,Single,Equal,Oval,Indistinct,False,3,1,GE,,False,mass,pool
-P254_L_DM_CC,images/low_energy/P254_L_DM_CC.jpg,P254,L,CC,50,,1,Normal,Normal,calcification,1,False,False,,,,,,False,0,1,GE,,False,other,pool
-P254_L_DM_MLO,images/low_energy/P254_L_DM_MLO.jpg,P254,L,MLO,50,,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,False,other,pool
-P254_R_DM_CC,images/low_energy/P254_R_DM_CC.jpg,P254,R,CC,50,C,3,Malignant,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P254_R_DM_MLO,images/low_energy/P254_R_DM_MLO.jpg,P254,R,MLO,50,C,3,Malignant,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P257_L_DM_CC,images/low_energy/P257_L_DM_CC.jpg,P257,L,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P257_L_DM_MLO,images/low_energy/P257_L_DM_MLO.jpg,P257,L,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P257_R_DM_CC,images/low_energy/P257_R_DM_CC.jpg,P257,R,CC,51,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P257_R_DM_MLO,images/low_energy/P257_R_DM_MLO.jpg,P257,R,MLO,51,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P258_L_DM_CC,images/low_energy/P258_L_DM_CC.jpg,P258,L,CC,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P258_L_DM_MLO,images/low_energy/P258_L_DM_MLO.jpg,P258,L,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P258_R_DM_CC,images/low_energy/P258_R_DM_CC.jpg,P258,R,CC,51,C,5,Malignant,Architectural distortion and clusters of pleomorphic microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P258_R_DM_MLO,images/low_energy/P258_R_DM_MLO.jpg,P258,R,MLO,51,C,5,Malignant,Architectural distortion and clusters of pleomorphic microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P260_L_DM_CC,images/low_energy/P260_L_DM_CC.jpg,P260,L,CC,66,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P260_L_DM_MLO,images/low_energy/P260_L_DM_MLO.jpg,P260,L,MLO,66,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P260_R_DM_CC,images/low_energy/P260_R_DM_CC.jpg,P260,R,CC,66,B,5,Malignant,Two high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,5,1,GE,,False,mass,pool
-P260_R_DM_MLO,images/low_energy/P260_R_DM_MLO.jpg,P260,R,MLO,66,B,5,Malignant,Two high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P261_L_DM_CC,images/low_energy/P261_L_DM_CC.jpg,P261,L,CC,52,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P261_L_DM_MLO,images/low_energy/P261_L_DM_MLO.jpg,P261,L,MLO,52,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P261_R_DM_CC,images/low_energy/P261_R_DM_CC.jpg,P261,R,CC,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P261_R_DM_MLO,images/low_energy/P261_R_DM_MLO.jpg,P261,R,MLO,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P262_L_DM_CC,images/low_energy/P262_L_DM_CC.jpg,P262,L,CC,37,C,4,Malignant,Asymmetrical increased density and clusters of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P262_L_DM_MLO,images/low_energy/P262_L_DM_MLO.jpg,P262,L,MLO,37,C,4,Malignant,Equal density mass with indistinct margin and clusters of microcalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,Equal,Round,Indistinct,False,2,1,GE,,False,mass,pool
-P262_R_DM_CC,images/low_energy/P262_R_DM_CC.jpg,P262,R,CC,37,C,3,Benign,Punctate calcifications,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P262_R_DM_MLO,images/low_energy/P262_R_DM_MLO.jpg,P262,R,MLO,37,C,3,Benign,Punctate calcifications,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P265_L_DM_CC,images/low_energy/P265_L_DM_CC.jpg,P265,L,CC,39,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P265_L_DM_MLO,images/low_energy/P265_L_DM_MLO.jpg,P265,L,MLO,39,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P265_R_DM_CC,images/low_energy/P265_R_DM_CC.jpg,P265,R,CC,39,C,4,Malignant,High density mass with microlobulated margin,mass;asymmetry,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,False,mass,pool
-P265_R_DM_MLO,images/low_energy/P265_R_DM_MLO.jpg,P265,R,MLO,39,C,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P266_L_DM_CC,images/low_energy/P266_L_DM_CC.jpg,P266,L,CC,60,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P266_L_DM_MLO,images/low_energy/P266_L_DM_MLO.jpg,P266,L,MLO,60,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P266_R_DM_CC,images/low_energy/P266_R_DM_CC.jpg,P266,R,CC,60,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P266_R_DM_MLO,images/low_energy/P266_R_DM_MLO.jpg,P266,R,MLO,60,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P267_L_DM_CC,images/low_energy/P267_L_DM_CC.jpg,P267,L,CC,46,B,4,Malignant,Architectural distortion with edema pattern and nipple retraction,asymmetry;distortion,2,False,False,,,,,,False,4,1,GE,,False,other,pool
-P267_L_DM_MLO,images/low_energy/P267_L_DM_MLO.jpg,P267,L,MLO,46,B,4,Malignant,Architectural distortion with edema pattern and nipple retraction,asymmetry;distortion,2,False,False,,,,,,False,4,1,GE,,False,other,pool
-P267_R_DM_CC,images/low_energy/P267_R_DM_CC.jpg,P267,R,CC,46,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P267_R_DM_MLO,images/low_energy/P267_R_DM_MLO.jpg,P267,R,MLO,46,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P268_L_DM_CC,images/low_energy/P268_L_DM_CC.jpg,P268,L,CC,35,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P268_L_DM_MLO,images/low_energy/P268_L_DM_MLO.jpg,P268,L,MLO,35,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P268_R_DM_CC,images/low_energy/P268_R_DM_CC.jpg,P268,R,CC,35,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P268_R_DM_MLO,images/low_energy/P268_R_DM_MLO.jpg,P268,R,MLO,35,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P271_L_DM_CC,images/low_energy/P271_L_DM_CC.jpg,P271,L,CC,61,B,5,Malignant,Three high density masses with speculated margin and intraductal extension and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,False,mass,pool
-P271_L_DM_MLO,images/low_energy/P271_L_DM_MLO.jpg,P271,L,MLO,61,B,5,Malignant,Three high density masses with speculated margin and intraductal extension and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,False,mass,pool
-P271_R_DM_CC,images/low_energy/P271_R_DM_CC.jpg,P271,R,CC,61,B,3,Benign,Equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P271_R_DM_MLO,images/low_energy/P271_R_DM_MLO.jpg,P271,R,MLO,61,B,3,Benign,Equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P272_L_DM_CC,images/low_energy/P272_L_DM_CC.jpg,P272,L,CC,51,C,5,Malignant,Architectural distortion with overlying microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P272_L_DM_MLO,images/low_energy/P272_L_DM_MLO.jpg,P272,L,MLO,51,C,5,Malignant,Architectural distortion with overlying microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P272_R_DM_CC,images/low_energy/P272_R_DM_CC.jpg,P272,R,CC,51,C,3,Normal,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,0,1,GE,,False,other,pool
-P272_R_DM_MLO,images/low_energy/P272_R_DM_MLO.jpg,P272,R,MLO,51,C,3,Normal,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,0,1,GE,,False,other,pool
-P273_L_DM_CC,images/low_energy/P273_L_DM_CC.jpg,P273,L,CC,57,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P273_L_DM_MLO,images/low_energy/P273_L_DM_MLO.jpg,P273,L,MLO,57,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P273_R_DM_CC,images/low_energy/P273_R_DM_CC.jpg,P273,R,CC,57,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P273_R_DM_MLO,images/low_energy/P273_R_DM_MLO.jpg,P273,R,MLO,57,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P274_L_DM_CC,images/low_energy/P274_L_DM_CC.jpg,P274,L,CC,59,B,5$2,Malignant,High density mass with speculated margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,High,Irregular,Speculated,False,6,1,GE,,False,mass,pool
-P274_L_DM_MLO,images/low_energy/P274_L_DM_MLO.jpg,P274,L,MLO,59,B,5$2,Malignant,High density mass with speculated margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,High,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P274_R_DM_CC,images/low_energy/P274_R_DM_CC.jpg,P274,R,CC,59,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P274_R_DM_MLO,images/low_energy/P274_R_DM_MLO.jpg,P274,R,MLO,59,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P275_L_DM_CC,images/low_energy/P275_L_DM_CC.jpg,P275,L,CC,51,C,5,Malignant,Two high density masses with speculated margin and skin retraction and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P275_L_DM_MLO,images/low_energy/P275_L_DM_MLO.jpg,P275,L,MLO,51,C,5,Malignant,Two high density masses with speculated margin and skin retraction and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P275_R_DM_CC,images/low_energy/P275_R_DM_CC.jpg,P275,R,CC,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P275_R_DM_MLO,images/low_energy/P275_R_DM_MLO.jpg,P275,R,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P276_L_DM_CC,images/low_energy/P276_L_DM_CC.jpg,P276,L,CC,41,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P276_L_DM_MLO,images/low_energy/P276_L_DM_MLO.jpg,P276,L,MLO,41,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P276_R_DM_CC,images/low_energy/P276_R_DM_CC.jpg,P276,R,CC,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P276_R_DM_MLO,images/low_energy/P276_R_DM_MLO.jpg,P276,R,MLO,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P278_L_DM_CC,images/low_energy/P278_L_DM_CC.jpg,P278,L,CC,41,D,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P278_L_DM_MLO,images/low_energy/P278_L_DM_MLO.jpg,P278,L,MLO,41,D,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,4,1,GE,,False,other,pool
-P278_R_DM_CC,images/low_energy/P278_R_DM_CC.jpg,P278,R,CC,41,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P278_R_DM_MLO,images/low_energy/P278_R_DM_MLO.jpg,P278,R,MLO,41,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P279_L_DM_CC,images/low_energy/P279_L_DM_CC.jpg,P279,L,CC,52,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P279_L_DM_MLO,images/low_energy/P279_L_DM_MLO.jpg,P279,L,MLO,52,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P279_R_DM_CC,images/low_energy/P279_R_DM_CC.jpg,P279,R,CC,52,C,4,Malignant,Multiple high density masses with circumscribed margin and contour bulge with overlying microcalcifications and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Round,Circumscribed,False,7,1,GE,,False,mass,pool
-P279_R_DM_MLO,images/low_energy/P279_R_DM_MLO.jpg,P279,R,MLO,52,C,4,Malignant,Multiple high density masses with circumscribed margin and contour bulge and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High,Round,Circumscribed,False,6,1,GE,,False,mass,pool
-P28_L_DM_MLO,images/low_energy/P28_L_DM_MLO.jpg,P28,L,MLO,46,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P28_R_DM_CC,images/low_energy/P28_R_DM_CC.jpg,P28,R,CC,46,C,3,Benign,Asymmetrial increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P28_R_DM_MLO,images/low_energy/P28_R_DM_MLO.jpg,P28,R,MLO,46,C,3,Benign,Asymmetrial increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P281_L_DM_CC,images/low_energy/P281_L_DM_CC.jpg,P281,L,CC,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P281_L_DM_MLO,images/low_energy/P281_L_DM_MLO.jpg,P281,L,MLO,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P281_L_DM_MLO2,images/low_energy/P281_L_DM_MLO2.jpg,P281,L,MLO,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P281_R_DM_CC,images/low_energy/P281_R_DM_CC.jpg,P281,R,CC,66,C,4,Malignant,Architectural distortion and equal density mass with indistinct margin,mass;asymmetry;distortion,3,True,False,1,Single,Equal,Round,Indistinct,False,2,1,GE,,False,mass,pool
-P281_R_DM_MLO,images/low_energy/P281_R_DM_MLO.jpg,P281,R,MLO,66,C,3,Malignant,Asymmetrical increased density,asymmetry;distortion,2,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P284_L_DM_CC,images/low_energy/P284_L_DM_CC.jpg,P284,L,CC,48,C,4,Benign,Clusters of pleomorphic microcalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P284_L_DM_MLO,images/low_energy/P284_L_DM_MLO.jpg,P284,L,MLO,48,C,4,Benign,Clusters of pleomorphic microcalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P284_R_DM_CC,images/low_energy/P284_R_DM_CC.jpg,P284,R,CC,48,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,False,mass,pool
-P284_R_DM_MLO,images/low_energy/P284_R_DM_MLO.jpg,P284,R,MLO,48,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,False,mass,pool
-P285_L_DM_CC,images/low_energy/P285_L_DM_CC.jpg,P285,L,CC,40,C,3,Benign,Focal asymmetry and two equal density masses with circumscribed margin,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P285_L_DM_MLO,images/low_energy/P285_L_DM_MLO.jpg,P285,L,MLO,40,C,3,Benign,Focal asymmetry and two equal density mass with obscured margin,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Obscured,False,1,1,GE,,False,mass,pool
-P285_R_DM_CC,images/low_energy/P285_R_DM_CC.jpg,P285,R,CC,40,C,4,Malignant,Diffuse edematous changes and overlying cluster of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,False,mass,pool
-P285_R_DM_MLO,images/low_energy/P285_R_DM_MLO.jpg,P285,R,MLO,40,C,4,Malignant,Diffuse edematous changes and overlying cluster of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,False,mass,pool
-P286_L_DM_CC,images/low_energy/P286_L_DM_CC.jpg,P286,L,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P286_L_DM_MLO,images/low_energy/P286_L_DM_MLO.jpg,P286,L,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P286_R_DM_CC,images/low_energy/P286_R_DM_CC.jpg,P286,R,CC,41,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P286_R_DM_MLO,images/low_energy/P286_R_DM_MLO.jpg,P286,R,MLO,41,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P287_L_DM_CC,images/low_energy/P287_L_DM_CC.jpg,P287,L,CC,64,A,4,Malignant,High density mass with microlobulated margin$IMLN,mass,1,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,False,mass,pool
-P287_L_DM_MLO,images/low_energy/P287_L_DM_MLO.jpg,P287,L,MLO,64,A,4,Malignant,High density mass with microlobulated margin,mass,1,True,False,1,Single,High,Irregular,Microlobulated,False,1,1,GE,,False,mass,pool
-P287_R_DM_CC,images/low_energy/P287_R_DM_CC.jpg,P287,R,CC,64,A,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,False,mass,pool
-P287_R_DM_MLO,images/low_energy/P287_R_DM_MLO.jpg,P287,R,MLO,64,A,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,False,mass,pool
-P29_L_DM_CC,images/low_energy/P29_L_DM_CC.jpg,P29,L,CC,51,D,1,Malignant,Normal,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P29_R_DM_CC,images/low_energy/P29_R_DM_CC.jpg,P29,R,CC,51,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P29_R_DM_MLO,images/low_energy/P29_R_DM_MLO.jpg,P29,R,MLO,51,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P295_L_DM_CC,images/low_energy/P295_L_DM_CC.jpg,P295,L,CC,36,C,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P295_L_DM_MLO,images/low_energy/P295_L_DM_MLO.jpg,P295,L,MLO,36,C,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P295_R_DM_CC,images/low_energy/P295_R_DM_CC.jpg,P295,R,CC,36,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P295_R_DM_MLO,images/low_energy/P295_R_DM_MLO.jpg,P295,R,MLO,36,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P296_L_DM_CC,images/low_energy/P296_L_DM_CC.jpg,P296,L,CC,65,A,5,Malignant,High density mass with speculated margin and two equal density masses with indistinct margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,5,1,GE,,False,mass,pool
-P296_L_DM_MLO,images/low_energy/P296_L_DM_MLO.jpg,P296,L,MLO,65,A,5,Malignant,High density mass with speculated margin and two equal density masses with indistinct margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P296_R_DM_CC,images/low_energy/P296_R_DM_CC.jpg,P296,R,CC,65,A,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P296_R_DM_MLO,images/low_energy/P296_R_DM_MLO.jpg,P296,R,MLO,65,A,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P297_L_DM_CC,images/low_energy/P297_L_DM_CC.jpg,P297,L,CC,49,C,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and nipple retraction,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Microlobulated,False,4,1,GE,,False,mass,pool
-P297_L_DM_MLO,images/low_energy/P297_L_DM_MLO.jpg,P297,L,MLO,49,C,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and nipple retraction,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Microlobulated,False,4,1,GE,,False,mass,pool
-P297_R_DM_CC,images/low_energy/P297_R_DM_CC.jpg,P297,R,CC,49,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,12,1,GE,,False,mass,pool
-P297_R_DM_MLO,images/low_energy/P297_R_DM_MLO.jpg,P297,R,MLO,49,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,7,1,GE,,False,mass,pool
-P299_L_DM_CC,images/low_energy/P299_L_DM_CC.jpg,P299,L,CC,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P299_L_DM_MLO,images/low_energy/P299_L_DM_MLO.jpg,P299,L,MLO,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P299_R_DM_CC,images/low_energy/P299_R_DM_CC.jpg,P299,R,CC,57,B,5,Malignant,Architectural distortion with overlying microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P299_R_DM_MLO,images/low_energy/P299_R_DM_MLO.jpg,P299,R,MLO,57,B,1,Malignant,Normal,,0,False,False,,,,,,False,0,1,GE,,False,other,pool
-P3_L_DM_CC,images/low_energy/P3_L_DM_CC.jpg,P3,L,CC,45,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P3_L_DM_MLO,images/low_energy/P3_L_DM_MLO.jpg,P3,L,MLO,45,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P3_R_DM_CC,images/low_energy/P3_R_DM_CC.jpg,P3,R,CC,45,C,2,Benign,Dilated retroareolar duct,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P3_R_DM_MLO,images/low_energy/P3_R_DM_MLO.jpg,P3,R,MLO,45,C,2,Benign,Dilated retroareolar duct,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P300_L_DM_CC,images/low_energy/P300_L_DM_CC.jpg,P300,L,CC,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P300_L_DM_MLO,images/low_energy/P300_L_DM_MLO.jpg,P300,L,MLO,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P300_R_DM_CC,images/low_energy/P300_R_DM_CC.jpg,P300,R,CC,57,,2,Benign,Edema and postoperative scar with surgical clips,postoperative,1,False,False,,,,,,False,6,1,GE,,False,other,pool
-P300_R_DM_MLO,images/low_energy/P300_R_DM_MLO.jpg,P300,R,MLO,57,,2,Benign,Edema and postoperative scar with surgical clips,postoperative,1,False,False,,,,,,False,7,1,GE,,False,other,pool
-P301_L_DM_CC,images/low_energy/P301_L_DM_CC.jpg,P301,L,CC,55,B,5$2,Benign,Three high density masses with speculated margin and surrounding nodules$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P301_L_DM_MLO,images/low_energy/P301_L_DM_MLO.jpg,P301,L,MLO,55,B,5$2,Benign,Three high density masses with speculated margin and surrounding nodules$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,False,mass,pool
-P301_R_DM_CC,images/low_energy/P301_R_DM_CC.jpg,P301,R,CC,55,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P301_R_DM_MLO,images/low_energy/P301_R_DM_MLO.jpg,P301,R,MLO,55,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P302_L_DM_CC,images/low_energy/P302_L_DM_CC.jpg,P302,L,CC,42,B,4,Benign,High density mass with circumscribed margin,mass,1,True,False,1,Single,High,Round,Circumscribed,False,1,1,GE,,False,mass,pool
-P302_L_DM_MLO,images/low_energy/P302_L_DM_MLO.jpg,P302,L,MLO,42,B,4,Benign,High density mass with circumscribed margin,mass,1,True,False,1,Single,High,Round,Circumscribed,False,1,1,GE,,False,mass,pool
-P302_R_DM_CC,images/low_energy/P302_R_DM_CC.jpg,P302,R,CC,42,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P302_R_DM_MLO,images/low_energy/P302_R_DM_MLO.jpg,P302,R,MLO,42,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P303_L_DM_CC,images/low_energy/P303_L_DM_CC.jpg,P303,L,CC,66,C,4,Malignant,Two high density masses with speculated margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P303_L_DM_MLO,images/low_energy/P303_L_DM_MLO.jpg,P303,L,MLO,66,C,4,Malignant,Two high density masses with speculated margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P303_R_DM_CC,images/low_energy/P303_R_DM_CC.jpg,P303,R,CC,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P303_R_DM_MLO,images/low_energy/P303_R_DM_MLO.jpg,P303,R,MLO,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P308_L_DM_CC,images/low_energy/P308_L_DM_CC.jpg,P308,L,CC,52,,4,Malignant,Postoperative scar and high density mass with microlobulated margin,mass;postoperative,2,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,False,mass,pool
-P308_L_DM_MLO,images/low_energy/P308_L_DM_MLO.jpg,P308,L,MLO,52,,4,Malignant,Postoperative scar and high density mass with microlobulated margin,mass;postoperative,2,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,False,mass,pool
-P308_R_DM_CC,images/low_energy/P308_R_DM_CC.jpg,P308,R,CC,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P308_R_DM_MLO,images/low_energy/P308_R_DM_MLO.jpg,P308,R,MLO,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P309_L_DM_CC,images/low_energy/P309_L_DM_CC.jpg,P309,L,CC,37,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P309_L_DM_MLO,images/low_energy/P309_L_DM_MLO.jpg,P309,L,MLO,37,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P309_R_DM_CC,images/low_energy/P309_R_DM_CC.jpg,P309,R,CC,37,,2$3,Benign,Edema and postoperative scar$Two equal density masses with partially obscured margin,mass;postoperative,2,True,False,1,Multiple,Equal,Oval,Obscured,False,3,1,GE,,False,mass,pool
-P309_R_DM_MLO,images/low_energy/P309_R_DM_MLO.jpg,P309,R,MLO,37,,2$3,Benign,Edema and postoperative scar$Two equal density masses with partially obscured margin,mass;postoperative,2,True,False,1,Multiple,Equal,Oval,Obscured,False,3,1,GE,,False,mass,pool
-P31_L_DM_CC,images/low_energy/P31_L_DM_CC.jpg,P31,L,CC,39,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P31_L_DM_MLO,images/low_energy/P31_L_DM_MLO.jpg,P31,L,MLO,39,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,False,mass,pool
-P31_R_DM_CC,images/low_energy/P31_R_DM_CC.jpg,P31,R,CC,39,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,False,mass,pool
-P31_R_DM_MLO,images/low_energy/P31_R_DM_MLO.jpg,P31,R,MLO,39,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,False,mass,pool
-P310_L_DM_CC,images/low_energy/P310_L_DM_CC.jpg,P310,L,CC,51,C,4,Malignant,Diffuse edematous changes with focal asymmetrical increased density and scattered microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,9,1,GE,,False,other,pool
-P310_L_DM_MLO,images/low_energy/P310_L_DM_MLO.jpg,P310,L,MLO,51,C,4,Malignant,Diffuse edematous changes,calcification;asymmetry,2,False,False,,,,,,False,7,1,GE,,False,other,pool
-P310_R_DM_CC,images/low_energy/P310_R_DM_CC.jpg,P310,R,CC,51,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P310_R_DM_MLO,images/low_energy/P310_R_DM_MLO.jpg,P310,R,MLO,51,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P314_L_DM_CC,images/low_energy/P314_L_DM_CC.jpg,P314,L,CC,60,B,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and equal density mass with circumscribed margin,mass;asymmetry,2,True,False,1,Multiple,High - Equal,Irregular - Round,Microlobulated - Circumscribed,False,3,1,GE,,False,mass,pool
-P314_L_DM_MLO,images/low_energy/P314_L_DM_MLO.jpg,P314,L,MLO,60,B,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and equal density mass with circumscribed margin,mass;asymmetry,2,True,False,1,Multiple,High - Equal,Irregular - Round,Microlobulated - Circumscribed,False,3,1,GE,,False,mass,pool
-P314_R_DM_CC,images/low_energy/P314_R_DM_CC.jpg,P314,R,CC,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P314_R_DM_MLO,images/low_energy/P314_R_DM_MLO.jpg,P314,R,MLO,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P316_L_DM_CC,images/low_energy/P316_L_DM_CC.jpg,P316,L,CC,68,B,5$2,Malignant,Diffuse edematous changes and high density mass lesion with speculated margin and overlying calcification$Benign macrocalcification,mass;calcification;asymmetry,3,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P316_L_DM_MLO,images/low_energy/P316_L_DM_MLO.jpg,P316,L,MLO,68,B,5$2,Malignant,Diffuse edematous changes and high density mass lesion with speculated margin and overlying calcification$Benign macrocalcification,mass;calcification;asymmetry,3,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,4,1,GE,,False,mass,pool
-P316_R_DM_CC,images/low_energy/P316_R_DM_CC.jpg,P316,R,CC,68,B,4$2,Benign,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P316_R_DM_MLO,images/low_energy/P316_R_DM_MLO.jpg,P316,R,MLO,68,B,4$2,Benign,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P318_L_DM_CC,images/low_energy/P318_L_DM_CC.jpg,P318,L,CC,60,C,2,Benign,Vascular calcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P318_L_DM_MLO,images/low_energy/P318_L_DM_MLO.jpg,P318,L,MLO,60,C,2,Benign,Vascular calcification,calcification,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P318_R_DM_CC,images/low_energy/P318_R_DM_CC.jpg,P318,R,CC,60,C,5,Malignant,Diffuse edematous changes with clusters of pleomorphic microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,False,other,pool
-P318_R_DM_MLO,images/low_energy/P318_R_DM_MLO.jpg,P318,R,MLO,60,C,5,Malignant,Diffuse edematous changes with clusters of pleomorphic microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,False,other,pool
-P319_L_DM_CC,images/low_energy/P319_L_DM_CC.jpg,P319,L,CC,46,B,2,Benign,Circumscribed mixed iso and low density mass,mass,1,True,False,1,Single,Mixed equal and low,Oval,Circumscribed,False,4,1,GE,,False,mass,pool
-P319_L_DM_MLO,images/low_energy/P319_L_DM_MLO.jpg,P319,L,MLO,46,B,2,Benign,Circumscribed mixed iso and low density mass,mass,1,True,False,1,Single,Mixed equal and low,Oval,Circumscribed,False,4,1,GE,,False,mass,pool
-P319_R_DM_CC,images/low_energy/P319_R_DM_CC.jpg,P319,R,CC,46,B,3$2,Benign,Equal density mass with obscured margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,Equal,Oval,Obscured,False,4,1,GE,,False,mass,pool
-P319_R_DM_MLO,images/low_energy/P319_R_DM_MLO.jpg,P319,R,MLO,46,B,3$2,Benign,Equal density mass with obscured margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,Equal,Oval,Obscured,False,3,1,GE,,False,mass,pool
-P321_R_DM_CC,images/low_energy/P321_R_DM_CC.jpg,P321,R,CC,48,,4,Malignant,Postoperative scar and surgical clip with architectural distorton and nodular increased density with overlying clusters of pleomorphic microcalcification,calcification;asymmetry;postoperative,3,False,False,,,,,,False,7,1,GE,,False,other,pool
-P321_R_DM_MLO,images/low_energy/P321_R_DM_MLO.jpg,P321,R,MLO,48,,4,Malignant,Postoperative scar and surgical clip with architectural distorton and nodular increased density with overlying clusters of pleomorphic microcalcification,calcification;asymmetry;postoperative,3,False,False,,,,,,False,5,1,GE,,False,other,pool
-P322_L_DM_CC,images/low_energy/P322_L_DM_CC.jpg,P322,L,CC,76,B,4,Malignant,Architectural distortion and nipple retraction,distortion,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P322_L_DM_MLO,images/low_energy/P322_L_DM_MLO.jpg,P322,L,MLO,76,B,4,Malignant,Architectural distortion and nipple retraction,distortion,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P322_R_DM_CC,images/low_energy/P322_R_DM_CC.jpg,P322,R,CC,76,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P322_R_DM_MLO,images/low_energy/P322_R_DM_MLO.jpg,P322,R,MLO,76,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P324_L_DM_CC,images/low_energy/P324_L_DM_CC.jpg,P324,L,CC,25,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P324_L_DM_MLO,images/low_energy/P324_L_DM_MLO.jpg,P324,L,MLO,25,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P324_R_DM_MLO,images/low_energy/P324_R_DM_MLO.jpg,P324,R,MLO,25,C,3,Benign,Diffuse edematous changes with diffuse air/dark density,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P325_L_DM_CC,images/low_energy/P325_L_DM_CC.jpg,P325,L,CC,49,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P325_L_DM_MLO,images/low_energy/P325_L_DM_MLO.jpg,P325,L,MLO,49,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P325_R_DM_CC,images/low_energy/P325_R_DM_CC.jpg,P325,R,CC,49,B,3$2,Benign,Nodular asymmetrical increased density$IMLN,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Circumscribed,False,2,1,GE,,False,mass,pool
-P325_R_DM_MLO,images/low_energy/P325_R_DM_MLO.jpg,P325,R,MLO,49,B,3$2,Benign,Nodular asymmetrical increased density$IMLN,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Circumscribed,False,2,1,GE,,False,mass,pool
-P33_L_DM_CC,images/low_energy/P33_L_DM_CC.jpg,P33,L,CC,42,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P33_L_DM_MLO,images/low_energy/P33_L_DM_MLO.jpg,P33,L,MLO,42,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P34_L_DM_CC,images/low_energy/P34_L_DM_CC.jpg,P34,L,CC,46,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P34_R_DM_MLO,images/low_energy/P34_R_DM_MLO.jpg,P34,R,MLO,46,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P4_L_DM_MLO,images/low_energy/P4_L_DM_MLO.jpg,P4,L,MLO,37,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P4_R_DM_CC,images/low_energy/P4_R_DM_CC.jpg,P4,R,CC,37,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P40_L_DM_CC,images/low_energy/P40_L_DM_CC.jpg,P40,L,CC,28,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,False,mass,pool
-P40_L_DM_MLO,images/low_energy/P40_L_DM_MLO.jpg,P40,L,MLO,28,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,False,mass,pool
-P40_R_DM_CC,images/low_energy/P40_R_DM_CC.jpg,P40,R,CC,28,B,4,Benign,High density mass with indistinct margin,mass,1,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,False,mass,pool
-P40_R_DM_MLO,images/low_energy/P40_R_DM_MLO.jpg,P40,R,MLO,28,B,4,Benign,High density mass with indistinct margin,mass,1,True,False,1,Single,High,Round,Indistinct,False,1,1,GE,,False,mass,pool
-P44_L_DM_CC,images/low_energy/P44_L_DM_CC.jpg,P44,L,CC,40,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,False,mass,pool
-P44_L_DM_MLO,images/low_energy/P44_L_DM_MLO.jpg,P44,L,MLO,40,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P44_R_DM_CC,images/low_energy/P44_R_DM_CC.jpg,P44,R,CC,40,C,2,Benign,Mixed density mass with circumscribed margin,mass,1,True,False,1,Single,Mixed,Oval,Circumscribed,False,1,1,GE,,False,mass,pool
-P48_L_DM_CC,images/low_energy/P48_L_DM_CC.jpg,P48,L,CC,44,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P5_L_DM_CC,images/low_energy/P5_L_DM_CC.jpg,P5,L,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P5_L_DM_MLO,images/low_energy/P5_L_DM_MLO.jpg,P5,L,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P5_R_DM_CC,images/low_energy/P5_R_DM_CC.jpg,P5,R,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P5_R_DM_MLO,images/low_energy/P5_R_DM_MLO.jpg,P5,R,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P51_L_DM_CC,images/low_energy/P51_L_DM_CC.jpg,P51,L,CC,64,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P51_L_DM_MLO,images/low_energy/P51_L_DM_MLO.jpg,P51,L,MLO,64,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P51_R_DM_CC,images/low_energy/P51_R_DM_CC.jpg,P51,R,CC,64,C,5,Malignant,Asymmetrical increased density and overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P51_R_DM_MLO,images/low_energy/P51_R_DM_MLO.jpg,P51,R,MLO,64,C,5,Malignant,Asymmetrical increased density and overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P53_R_DM_CC,images/low_energy/P53_R_DM_CC.jpg,P53,R,CC,46,C,4,Malignant,Asymmetrical increased density and edema pattern,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P55_L_DM_CC,images/low_energy/P55_L_DM_CC.jpg,P55,L,CC,55,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P55_L_DM_MLO,images/low_energy/P55_L_DM_MLO.jpg,P55,L,MLO,55,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P55_R_DM_CC,images/low_energy/P55_R_DM_CC.jpg,P55,R,CC,55,,5,Malignant,Edema and postoperative scar with two focal asymmetrical increased densities and nipple retraction,asymmetry;postoperative,2,False,False,,,,,,False,5,1,GE,,False,other,pool
-P55_R_DM_MLO,images/low_energy/P55_R_DM_MLO.jpg,P55,R,MLO,55,,5,Malignant,Edema and postoperative scar with two focal asymmetrical increased densities and nipple retraction,asymmetry;postoperative,2,False,False,,,,,,False,2,1,GE,,False,other,pool
-P56_L_DM_MLO,images/low_energy/P56_L_DM_MLO.jpg,P56,L,MLO,38,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,2,Hologic,,False,other,pool
-P56_R_DM_CC,images/low_energy/P56_R_DM_CC.jpg,P56,R,CC,38,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P56_R_DM_MLO,images/low_energy/P56_R_DM_MLO.jpg,P56,R,MLO,38,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,False,other,pool
-P59_L_DM_CC,images/low_energy/P59_L_DM_CC.jpg,P59,L,CC,84,B,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,3,1,GE,,False,mass,pool
-P59_L_DM_MLO,images/low_energy/P59_L_DM_MLO.jpg,P59,L,MLO,84,B,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,2,1,GE,,False,mass,pool
-P59_R_DM_CC,images/low_energy/P59_R_DM_CC.jpg,P59,R,CC,84,B,5,Malignant,High density ulcerating mass with overlying mircocalcifications and edema pattern,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Speculated ulcerating,False,2,1,GE,,False,mass,pool
-P59_R_DM_MLO,images/low_energy/P59_R_DM_MLO.jpg,P59,R,MLO,84,B,5,Malignant,High density ulcerating mass with overlying mircocalcifications and edema pattern,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Speculated ulcerating,False,2,1,GE,,False,mass,pool
-P60_L_DM_MLO,images/low_energy/P60_L_DM_MLO.jpg,P60,L,MLO,74,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P61_L_DM_CC,images/low_energy/P61_L_DM_CC.jpg,P61,L,CC,30,,4,Benign,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P61_L_DM_MLO,images/low_energy/P61_L_DM_MLO.jpg,P61,L,MLO,30,,4,Benign,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,False,other,pool
-P61_R_DM_CC,images/low_energy/P61_R_DM_CC.jpg,P61,R,CC,30,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P61_R_DM_MLO,images/low_energy/P61_R_DM_MLO.jpg,P61,R,MLO,30,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P62_L_DM_CC,images/low_energy/P62_L_DM_CC.jpg,P62,L,CC,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,False,mass,pool
-P62_L_DM_MLO,images/low_energy/P62_L_DM_MLO.jpg,P62,L,MLO,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,False,mass,pool
-P62_R_DM_CC,images/low_energy/P62_R_DM_CC.jpg,P62,R,CC,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,False,mass,pool
-P62_R_DM_MLO,images/low_energy/P62_R_DM_MLO.jpg,P62,R,MLO,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,False,mass,pool
-P63_R_DM_CC,images/low_energy/P63_R_DM_CC.jpg,P63,R,CC,61,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P65_L_DM_CC,images/low_energy/P65_L_DM_CC.jpg,P65,L,CC,34,D,4,Benign,Equal density mass with microlobulated margin,mass,1,True,False,1,Single,Equal,Oval,Microlobulated,False,1,1,GE,,False,mass,pool
-P65_L_DM_MLO,images/low_energy/P65_L_DM_MLO.jpg,P65,L,MLO,34,D,4,Benign,Equal density mass with microlobulated margin,mass,1,True,False,1,Single,Equal,Oval,Microlobulated,False,1,1,GE,,False,mass,pool
-P65_R_DM_CC,images/low_energy/P65_R_DM_CC.jpg,P65,R,CC,34,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P65_R_DM_MLO,images/low_energy/P65_R_DM_MLO.jpg,P65,R,MLO,34,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P66_L_DM_CC,images/low_energy/P66_L_DM_CC.jpg,P66,L,CC,57,D,5,Malignant,High density irregular mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P66_L_DM_MLO,images/low_energy/P66_L_DM_MLO.jpg,P66,L,MLO,57,D,5,Malignant,High density irregular mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P66_R_DM_CC,images/low_energy/P66_R_DM_CC.jpg,P66,R,CC,57,D,4,Malignant,High density irregular mass,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P66_R_DM_MLO,images/low_energy/P66_R_DM_MLO.jpg,P66,R,MLO,57,D,4,Malignant,High density irregular mass,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,False,mass,pool
-P68_L_DM_CC,images/low_energy/P68_L_DM_CC.jpg,P68,L,CC,34,C,3,Benign,Multiple equal density masses with circumscribed margin,mass,1,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,7,1,GE,,False,mass,pool
-P68_L_DM_MLO,images/low_energy/P68_L_DM_MLO.jpg,P68,L,MLO,34,C,3,Benign,Multiple equal density masses with circumscribed margin,mass,1,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,3,1,GE,,False,mass,pool
-P69_L_DM_CC,images/low_energy/P69_L_DM_CC.jpg,P69,L,CC,60,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,2,Hologic,,False,other,pool
-P69_L_DM_MLO,images/low_energy/P69_L_DM_MLO.jpg,P69,L,MLO,60,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,0,2,Hologic,,False,other,pool
-P70_L_DM_CC,images/low_energy/P70_L_DM_CC.jpg,P70,L,CC,41,D,4,Malignant,Clusters of pleomorphic microcalcification,calcification,1,False,False,,,,,,False,5,1,GE,,False,other,pool
-P72_L_DM_CC,images/low_energy/P72_L_DM_CC.jpg,P72,L,CC,67,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P72_R_DM_CC,images/low_energy/P72_R_DM_CC.jpg,P72,R,CC,67,B,5,Malignant,Two high density masses with speculated margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,2,1,GE,,False,mass,pool
-P73_L_DM_CC,images/low_energy/P73_L_DM_CC.jpg,P73,L,CC,56,B,2,Benign,Prominent duct system,,0,False,False,,,,,,False,2,1,GE,,False,other,pool
-P73_L_DM_MLO,images/low_energy/P73_L_DM_MLO.jpg,P73,L,MLO,56,B,2,Benign,Prominent duct system,,0,False,False,,,,,,False,1,1,GE,,False,other,pool
-P73_R_DM_CC,images/low_energy/P73_R_DM_CC.jpg,P73,R,CC,56,B,3$2,Benign,Asymmetrical increased density with prominent duct system$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,4,1,GE,,False,other,pool
-P73_R_DM_MLO,images/low_energy/P73_R_DM_MLO.jpg,P73,R,MLO,56,B,3$2,Benign,Asymmetrical increased density with prominent duct system$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,4,1,GE,,False,other,pool
-P77_L_DM_MLO,images/low_energy/P77_L_DM_MLO.jpg,P77,L,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P77_R_DM_CC,images/low_energy/P77_R_DM_CC.jpg,P77,R,CC,41,C,3,Benign,Equal density lobulated mass with partially obscured margin,mass,1,True,False,1,Single,Equal,Oval,Partially obscured lobulated,False,1,1,GE,,False,mass,pool
-P78_L_DM_CC,images/low_energy/P78_L_DM_CC.jpg,P78,L,CC,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P79_L_DM_CC,images/low_energy/P79_L_DM_CC.jpg,P79,L,CC,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P79_L_DM_MLO,images/low_energy/P79_L_DM_MLO.jpg,P79,L,MLO,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,normal,pool
-P8_L_DM_MLO,images/low_energy/P8_L_DM_MLO.jpg,P8,L,MLO,53,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P80_L_DM_CC,images/low_energy/P80_L_DM_CC.jpg,P80,L,CC,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P80_L_DM_MLO,images/low_energy/P80_L_DM_MLO.jpg,P80,L,MLO,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P80_R_DM_MLO,images/low_energy/P80_R_DM_MLO.jpg,P80,R,MLO,50,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P83_L_DM_CC,images/low_energy/P83_L_DM_CC.jpg,P83,L,CC,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,2,1,GE,,False,other,pool
-P83_L_DM_MLO,images/low_energy/P83_L_DM_MLO.jpg,P83,L,MLO,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,3,1,GE,,False,other,pool
-P83_R_DM_CC,images/low_energy/P83_R_DM_CC.jpg,P83,R,CC,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P83_R_DM_MLO,images/low_energy/P83_R_DM_MLO.jpg,P83,R,MLO,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P84_L_DM_CC,images/low_energy/P84_L_DM_CC.jpg,P84,L,CC,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,2,1,GE,,False,other,pool
-P84_L_DM_MLO,images/low_energy/P84_L_DM_MLO.jpg,P84,L,MLO,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,2,1,GE,,False,other,pool
-P84_R_DM_CC,images/low_energy/P84_R_DM_CC.jpg,P84,R,CC,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P84_R_DM_MLO,images/low_energy/P84_R_DM_MLO.jpg,P84,R,MLO,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P88_L_DM_CC,images/low_energy/P88_L_DM_CC.jpg,P88,L,CC,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P88_L_DM_MLO,images/low_energy/P88_L_DM_MLO.jpg,P88,L,MLO,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,other,pool
-P88_R_DM_CC,images/low_energy/P88_R_DM_CC.jpg,P88,R,CC,29,C,3,Benign,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,3,1,GE,,False,other,pool
-P88_R_DM_MLO,images/low_energy/P88_R_DM_MLO.jpg,P88,R,MLO,29,C,3,Benign,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,False,other,pool
-P89_L_DM_CC,images/low_energy/P89_L_DM_CC.jpg,P89,L,CC,64,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P89_L_DM_MLO,images/low_energy/P89_L_DM_MLO.jpg,P89,L,MLO,64,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P89_R_DM_CC,images/low_energy/P89_R_DM_CC.jpg,P89,R,CC,64,B,5,Malignant,High density irregular mass with indistinct margin and overlying microcalcification and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,3,1,GE,,False,mass,pool
-P89_R_DM_MLO,images/low_energy/P89_R_DM_MLO.jpg,P89,R,MLO,64,B,5,Malignant,High density irregular mass with indistinct margin and overlying microcalcification and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,3,1,GE,,False,mass,pool
-P94_L_DM_CC,images/low_energy/P94_L_DM_CC.jpg,P94,L,CC,45,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,0,2,Hologic,,False,mass,pool
-P94_L_DM_MLO,images/low_energy/P94_L_DM_MLO.jpg,P94,L,MLO,45,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,2,Hologic,,False,mass,pool
-P94_R_DM_CC,images/low_energy/P94_R_DM_CC.jpg,P94,R,CC,45,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,2,Hologic,,False,mass,pool
-P94_R_DM_MLO,images/low_energy/P94_R_DM_MLO.jpg,P94,R,MLO,45,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,2,Hologic,,False,mass,pool
-P95_L_DM_CC,images/low_energy/P95_L_DM_CC.jpg,P95,L,CC,43,C,5,Malignant,High density mass with speculated margin and nipple retraction,mass,1,True,False,1,Single,High,Irregular,Speculated,False,3,1,GE,,False,mass,pool
-P95_R_DM_MLO,images/low_energy/P95_R_DM_MLO.jpg,P95,R,MLO,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,False,mass,pool
-P96_L_DM_CC,images/low_energy/P96_L_DM_CC.jpg,P96,L,CC,63,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,5,1,GE,,False,other,pool
-P96_L_DM_MLO,images/low_energy/P96_L_DM_MLO.jpg,P96,L,MLO,63,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P96_R_DM_CC,images/low_energy/P96_R_DM_CC.jpg,P96,R,CC,63,B,4,Malignant,Global asymmetrial increased density and edema pattern,asymmetry,1,False,False,,,,,,False,2,1,GE,,False,other,pool
-P96_R_DM_MLO,images/low_energy/P96_R_DM_MLO.jpg,P96,R,MLO,63,B,4,Malignant,High density mass with indistinct margin and edema pattern,asymmetry,1,False,False,,,,,,False,3,1,GE,,False,other,pool
+P10_L_DM_CC,images/low_energy/P10_L_DM_CC.jpg,P10,L,CC,63,C,1,Benign,Normal,,0,False,False,,,,,,False,5,1,GE,,True,other,pool
+P10_L_DM_MLO,images/low_energy/P10_L_DM_MLO.jpg,P10,L,MLO,63,C,1,Benign,Normal,,0,False,False,,,,,,False,7,1,GE,,True,other,pool
+P10_R_DM_CC,images/low_energy/P10_R_DM_CC.jpg,P10,R,CC,63,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,8,1,GE,,True,other,pool
+P10_R_DM_MLO,images/low_energy/P10_R_DM_MLO.jpg,P10,R,MLO,63,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,12,1,GE,,True,other,pool
+P104_L_DM_MLO,images/low_energy/P104_L_DM_MLO.jpg,P104,L,MLO,52,B,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P104_R_DM_CC,images/low_energy/P104_R_DM_CC.jpg,P104,R,CC,52,,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P106_L_DM_MLO,images/low_energy/P106_L_DM_MLO.jpg,P106,L,MLO,47,C,5,Malignant,Architectural distortion and focal skin thickening,distortion,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P106_R_DM_CC,images/low_energy/P106_R_DM_CC.jpg,P106,R,CC,47,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,True,mass,pool
+P112_L_DM_CC,images/low_energy/P112_L_DM_CC.jpg,P112,L,CC,47,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P113_L_DM_CC,images/low_energy/P113_L_DM_CC.jpg,P113,L,CC,67,B,5$2,Malignant,High density mass with microlobulated margin and edema pattern$Vascular calcifications,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Microlobulated,False,5,1,GE,,True,mass,pool
+P113_L_DM_MLO,images/low_energy/P113_L_DM_MLO.jpg,P113,L,MLO,67,B,5$2,Malignant,High density mass with microlobulated margin and edema pattern$Vascular calcifications,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Microlobulated,False,4,1,GE,,True,mass,pool
+P113_R_DM_MLO,images/low_energy/P113_R_DM_MLO.jpg,P113,R,MLO,67,B,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,4,1,GE,,True,mass,pool
+P114_L_DM_CC,images/low_energy/P114_L_DM_CC.jpg,P114,L,CC,62,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P114_L_DM_MLO,images/low_energy/P114_L_DM_MLO.jpg,P114,L,MLO,62,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P114_R_DM_CC,images/low_energy/P114_R_DM_CC.jpg,P114,R,CC,62,B,4,Benign,Architectural distortion,distortion,1,False,False,,,,,,False,0,2,Hologic,,True,other,pool
+P114_R_DM_MLO,images/low_energy/P114_R_DM_MLO.jpg,P114,R,MLO,62,B,4,Benign,Architectural distortion,distortion,1,False,False,,,,,,False,0,2,Hologic,,True,other,pool
+P115_L_DM_CC,images/low_energy/P115_L_DM_CC.jpg,P115,L,CC,62,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,True,other,pool
+P115_L_DM_MLO,images/low_energy/P115_L_DM_MLO.jpg,P115,L,MLO,62,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,True,other,pool
+P115_R_DM_CC,images/low_energy/P115_R_DM_CC.jpg,P115,R,CC,62,C,4,Malignant,Focal asymmetrical increased density with nipple retraction and edema pattern,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P115_R_DM_MLO,images/low_energy/P115_R_DM_MLO.jpg,P115,R,MLO,62,C,4,Malignant,Focal asymmetrical increased density with nipple retraction and edema pattern,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P119_L_DM_CC,images/low_energy/P119_L_DM_CC.jpg,P119,L,CC,59,C,4,Malignant,Multiple high density masses with indistinct margin and edema pattern,mass,1,True,False,1,Multiple,High,Irregular,Indistinct,False,5,1,GE,,True,mass,pool
+P119_L_DM_MLO,images/low_energy/P119_L_DM_MLO.jpg,P119,L,MLO,59,C,4,Malignant,Multiple high density masses with indistinct margin and edema pattern,mass,1,True,False,1,Multiple,High,Irregular,Indistinct,False,9,1,GE,,True,mass,pool
+P119_R_DM_CC,images/low_energy/P119_R_DM_CC.jpg,P119,R,CC,59,C,2,Benign,Benign calcific foci,calcification,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P119_R_DM_MLO,images/low_energy/P119_R_DM_MLO.jpg,P119,R,MLO,59,C,2,Benign,Benign calcific foci,calcification,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P120_L_DM_MLO,images/low_energy/P120_L_DM_MLO.jpg,P120,L,MLO,44,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P122_L_DM_CC,images/low_energy/P122_L_DM_CC.jpg,P122,L,CC,57,C,5,Malignant,Three high density masses with speculated margin and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,True,mass,pool
+P122_L_DM_MLO,images/low_energy/P122_L_DM_MLO.jpg,P122,L,MLO,57,C,5,Malignant,Three high density masses with speculated margin and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,True,mass,pool
+P122_R_DM_CC,images/low_energy/P122_R_DM_CC.jpg,P122,R,CC,57,C,4,Benign,Equal density mass with indistinct margin,mass,1,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,True,mass,pool
+P122_R_DM_MLO,images/low_energy/P122_R_DM_MLO.jpg,P122,R,MLO,57,C,4,Benign,High density mass with indistinct margin,mass,1,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,True,mass,pool
+P123_L_DM_CC,images/low_energy/P123_L_DM_CC.jpg,P123,L,CC,56,C,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P123_L_DM_MLO,images/low_energy/P123_L_DM_MLO.jpg,P123,L,MLO,56,C,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P123_R_DM_CC,images/low_energy/P123_R_DM_CC.jpg,P123,R,CC,56,C,5,Malignant,Architectural distortion with overlying microcalcifications and edema pattern and nipple retraction,calcification;distortion,2,False,False,,,,,,False,5,1,GE,,True,other,pool
+P123_R_DM_MLO,images/low_energy/P123_R_DM_MLO.jpg,P123,R,MLO,56,C,5,Malignant,Architectural distortion with overlying microcalcifications and edema pattern and nipple retraction,calcification;distortion,2,False,False,,,,,,False,3,1,GE,,True,other,pool
+P124_L_DM_CC,images/low_energy/P124_L_DM_CC.jpg,P124,L,CC,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P124_L_DM_MLO,images/low_energy/P124_L_DM_MLO.jpg,P124,L,MLO,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P124_R_DM_CC,images/low_energy/P124_R_DM_CC.jpg,P124,R,CC,39,C,4,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P124_R_DM_MLO,images/low_energy/P124_R_DM_MLO.jpg,P124,R,MLO,39,C,4,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P128_L_DM_CC,images/low_energy/P128_L_DM_CC.jpg,P128,L,CC,57,C,5,Benign,Asymmetrical increased density and equal density nodule with indistinct margin and overlying linear branching macrocalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,Equal,Oval,Indistinct,False,2,1,GE,,True,mass,pool
+P128_L_DM_MLO,images/low_energy/P128_L_DM_MLO.jpg,P128,L,MLO,57,C,5,Benign,Asymmetrical increased density and equal density nodule with indistinct margin and overlying linear branching macrocalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,Equal,Oval,Indistinct,False,2,1,GE,,True,mass,pool
+P128_R_DM_CC,images/low_energy/P128_R_DM_CC.jpg,P128,R,CC,57,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P128_R_DM_MLO,images/low_energy/P128_R_DM_MLO.jpg,P128,R,MLO,57,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P130_L_DM_CC,images/low_energy/P130_L_DM_CC.jpg,P130,L,CC,57,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P131_L_DM_MLO,images/low_energy/P131_L_DM_MLO.jpg,P131,L,MLO,30,C,3,Malignant,Global asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P132_L_DM_CC,images/low_energy/P132_L_DM_CC.jpg,P132,L,CC,25,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P132_L_DM_MLO,images/low_energy/P132_L_DM_MLO.jpg,P132,L,MLO,25,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P132_R_DM_CC,images/low_energy/P132_R_DM_CC.jpg,P132,R,CC,25,D,1,Benign,Normal,,0,False,False,,,,,,False,0,1,GE,,True,mass,pool
+P132_R_DM_MLO,images/low_energy/P132_R_DM_MLO.jpg,P132,R,MLO,25,D,4,Benign,Equal density lobulated mass with indistinct margin,mass,1,True,False,1,Single,Equal,Round,Indistinct,False,1,1,GE,,True,mass,pool
+P133_R_DM_CC,images/low_energy/P133_R_DM_CC.jpg,P133,R,CC,55,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P135_L_DM_MLO,images/low_energy/P135_L_DM_MLO.jpg,P135,L,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P136_L_DM_MLO,images/low_energy/P136_L_DM_MLO.jpg,P136,L,MLO,47,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P136_R_DM_CC,images/low_energy/P136_R_DM_CC.jpg,P136,R,CC,47,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P136_R_DM_MLO,images/low_energy/P136_R_DM_MLO.jpg,P136,R,MLO,47,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P137_L_DM_MLO,images/low_energy/P137_L_DM_MLO.jpg,P137,L,MLO,45,B,1,Malignant,Normal,,0,False,False,,,,,,False,2,1,GE,,True,other,pool
+P138_L_DM_CC,images/low_energy/P138_L_DM_CC.jpg,P138,L,CC,36,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,True,mass,pool
+P138_L_DM_MLO,images/low_energy/P138_L_DM_MLO.jpg,P138,L,MLO,36,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,True,mass,pool
+P138_R_DM_CC,images/low_energy/P138_R_DM_CC.jpg,P138,R,CC,36,C,5,Malignant,High density mass with speculated margin and overlying microcalcification and nipple retraction,mass;calcification,2,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P138_R_DM_MLO,images/low_energy/P138_R_DM_MLO.jpg,P138,R,MLO,36,C,5,Malignant,High density mass with speculated margin and overlying microcalcification and nipple retraction,mass;calcification,2,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P139_R_DM_CC,images/low_energy/P139_R_DM_CC.jpg,P139,R,CC,67,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P139_R_DM_MLO,images/low_energy/P139_R_DM_MLO.jpg,P139,R,MLO,67,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P14_L_DM_CC,images/low_energy/P14_L_DM_CC.jpg,P14,L,CC,56,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P14_L_DM_MLO,images/low_energy/P14_L_DM_MLO.jpg,P14,L,MLO,56,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P14_R_DM_CC,images/low_energy/P14_R_DM_CC.jpg,P14,R,CC,56,,4,Benign,Post operative scar with diffuse edematous changes,postoperative,1,False,False,,,,,,False,2,2,Hologic,,True,other,pool
+P14_R_DM_MLO,images/low_energy/P14_R_DM_MLO.jpg,P14,R,MLO,56,,4,Benign,Post operative scar with diffuse edematous changes,postoperative,1,False,False,,,,,,False,2,2,Hologic,,True,other,pool
+P140_L_DM_CC,images/low_energy/P140_L_DM_CC.jpg,P140,L,CC,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,True,other,pool
+P140_L_DM_MLO,images/low_energy/P140_L_DM_MLO.jpg,P140,L,MLO,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,1,1,GE,,True,other,pool
+P140_R_DM_CC,images/low_energy/P140_R_DM_CC.jpg,P140,R,CC,43,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P140_R_DM_MLO,images/low_energy/P140_R_DM_MLO.jpg,P140,R,MLO,43,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P142_R_DM_CC,images/low_energy/P142_R_DM_CC.jpg,P142,R,CC,36,D,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,2,Hologic,,True,mass,pool
+P142_R_DM_MLO,images/low_energy/P142_R_DM_MLO.jpg,P142,R,MLO,36,D,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,2,Hologic,,True,mass,pool
+P144_L_DM_CC,images/low_energy/P144_L_DM_CC.jpg,P144,L,CC,47,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P144_L_DM_MLO,images/low_energy/P144_L_DM_MLO.jpg,P144,L,MLO,47,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P144_R_DM_CC,images/low_energy/P144_R_DM_CC.jpg,P144,R,CC,47,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P144_R_DM_MLO,images/low_energy/P144_R_DM_MLO.jpg,P144,R,MLO,47,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P145_L_DM_CC,images/low_energy/P145_L_DM_CC.jpg,P145,L,CC,50,C,5,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P145_L_DM_MLO,images/low_energy/P145_L_DM_MLO.jpg,P145,L,MLO,50,C,5,Malignant,Asymmetrical increased density with overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P145_R_DM_CC,images/low_energy/P145_R_DM_CC.jpg,P145,R,CC,50,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P145_R_DM_MLO,images/low_energy/P145_R_DM_MLO.jpg,P145,R,MLO,50,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P148_L_DM_CC,images/low_energy/P148_L_DM_CC.jpg,P148,L,CC,63,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P148_L_DM_MLO,images/low_energy/P148_L_DM_MLO.jpg,P148,L,MLO,63,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P148_R_DM_CC,images/low_energy/P148_R_DM_CC.jpg,P148,R,CC,63,B,3,Benign,Equal density mass with circumscribed margin and dilated retroareolar ducts,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,3,1,GE,,True,mass,pool
+P148_R_DM_MLO,images/low_energy/P148_R_DM_MLO.jpg,P148,R,MLO,63,B,3,Benign,Equal density mass with circumscribed margin and dilated retroareolar ducts,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,3,1,GE,,True,mass,pool
+P15_L_DM_MLO,images/low_energy/P15_L_DM_MLO.jpg,P15,L,MLO,49,C,3,Benign,Equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P15_R_DM_MLO,images/low_energy/P15_R_DM_MLO.jpg,P15,R,MLO,49,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P151_L_DM_CC,images/low_energy/P151_L_DM_CC.jpg,P151,L,CC,57,,2,Benign,Edema and postoperative scar with flap,postoperative,1,False,False,,,,,,False,3,2,Hologic,,True,other,pool
+P153_L_DM_CC,images/low_energy/P153_L_DM_CC.jpg,P153,L,CC,67,B,3$2$2,Benign,Equal density mass with circumscribed margin$IMLN$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,Equal,Round - Oval,Circumscribed,False,9,1,GE,,True,mass,pool
+P153_L_DM_MLO,images/low_energy/P153_L_DM_MLO.jpg,P153,L,MLO,67,B,3$2$2,Benign,Equal density mass with circumscribed margin$IMLN$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,Equal,Round - Oval,Circumscribed,False,6,1,GE,,True,mass,pool
+P153_R_DM_MLO,images/low_energy/P153_R_DM_MLO.jpg,P153,R,MLO,67,B,3$2,Benign,Equal density mass with circumscribed margin$IMLN,mass,1,True,False,1,Multiple,Equal,Round - Oval,Circumscribed,False,3,1,GE,,True,mass,pool
+P154_L_DM_CC,images/low_energy/P154_L_DM_CC.jpg,P154,L,CC,54,,4,Malignant,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P154_L_DM_MLO,images/low_energy/P154_L_DM_MLO.jpg,P154,L,MLO,54,,4,Malignant,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P154_R_DM_CC,images/low_energy/P154_R_DM_CC.jpg,P154,R,CC,54,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P154_R_DM_MLO,images/low_energy/P154_R_DM_MLO.jpg,P154,R,MLO,54,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P156_L_DM_CC,images/low_energy/P156_L_DM_CC.jpg,P156,L,CC,38,C,6,Normal,Diffuse edematous changes,postneoadjuvant,1,False,False,,,,,,False,1,2,Hologic,,True,mass,pool
+P156_L_DM_MLO,images/low_energy/P156_L_DM_MLO.jpg,P156,L,MLO,38,C,6,Normal,Diffuse edematous changes,postneoadjuvant,1,False,False,,,,,,False,1,2,Hologic,,True,mass,pool
+P156_R_DM_CC,images/low_energy/P156_R_DM_CC.jpg,P156,R,CC,38,C,4$2,Benign,Diffuse edematous changes$IMLN,mass;asymmetry,2,True,False,1,Single,Equal,Round,Circumscribed,False,2,2,Hologic,,True,mass,pool
+P156_R_DM_MLO,images/low_energy/P156_R_DM_MLO.jpg,P156,R,MLO,38,C,4$2,Benign,Diffuse edematous changes$IMLN,mass;asymmetry,2,True,False,1,Single,Equal,Round,Circumscribed,False,2,2,Hologic,,True,mass,pool
+P158_L_DM_MLO,images/low_energy/P158_L_DM_MLO.jpg,P158,L,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P162_L_DM_CC,images/low_energy/P162_L_DM_CC.jpg,P162,L,CC,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P162_L_DM_MLO,images/low_energy/P162_L_DM_MLO.jpg,P162,L,MLO,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P162_R_DM_CC,images/low_energy/P162_R_DM_CC.jpg,P162,R,CC,29,C,4,Malignant,Asymmetrical increased density and cluster of microcalcifications,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,True,mass,pool
+P162_R_DM_MLO,images/low_energy/P162_R_DM_MLO.jpg,P162,R,MLO,29,C,4,Malignant,High density mass with indistinct margin,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,True,mass,pool
+P164_L_DM_CC,images/low_energy/P164_L_DM_CC.jpg,P164,L,CC,47,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,True,other,pool
+P166_L_DM_CC,images/low_energy/P166_L_DM_CC.jpg,P166,L,CC,58,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P168_L_DM_MLO,images/low_energy/P168_L_DM_MLO.jpg,P168,L,MLO,70,B,5,Malignant,Multiple high density masses with microlobulated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Microlobulated,False,10,1,GE,,True,mass,pool
+P174_L_DM_CC,images/low_energy/P174_L_DM_CC.jpg,P174,L,CC,53,B,4$2,Malignant,High density mass with microlobulated margin$Benign macrocalcification,mass;calcification;postoperative,3,True,False,1,Single,High,Irregular,Microlobulated,False,3,1,GE,,True,mass,pool
+P174_L_DM_MLO,images/low_energy/P174_L_DM_MLO.jpg,P174,L,MLO,53,B,4$2,Malignant,High density mass with microlobulated margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,True,mass,pool
+P174_R_DM_CC,images/low_energy/P174_R_DM_CC.jpg,P174,R,CC,53,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P174_R_DM_MLO,images/low_energy/P174_R_DM_MLO.jpg,P174,R,MLO,53,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,True,mass,pool
+P178_R_DM_MLO,images/low_energy/P178_R_DM_MLO.jpg,P178,R,MLO,48,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P180_L_DM_CC,images/low_energy/P180_L_DM_CC.jpg,P180,L,CC,81,B,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P180_L_DM_MLO,images/low_energy/P180_L_DM_MLO.jpg,P180,L,MLO,81,B,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P180_R_DM_CC,images/low_energy/P180_R_DM_CC.jpg,P180,R,CC,81,B,4,Malignant,High density mass with microlobulated margin,mass,1,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,True,mass,pool
+P180_R_DM_MLO,images/low_energy/P180_R_DM_MLO.jpg,P180,R,MLO,81,B,4,Malignant,High density mass with microlobulated margin,mass,1,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,True,mass,pool
+P182_R_DM_MLO,images/low_energy/P182_R_DM_MLO.jpg,P182,R,MLO,47,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P186_L_DM_CC,images/low_energy/P186_L_DM_CC.jpg,P186,L,CC,47,,2$4,Malignant,Postoperative scar$ cluster of microcalcifications,calcification;postoperative,2,False,False,,,,,,False,4,1,GE,,True,other,pool
+P186_L_DM_MLO,images/low_energy/P186_L_DM_MLO.jpg,P186,L,MLO,47,,2$4,Malignant,Postoperative scar$ cluster of microcalcifications,calcification;postoperative,2,False,False,,,,,,False,3,1,GE,,True,other,pool
+P186_R_DM_CC,images/low_energy/P186_R_DM_CC.jpg,P186,R,CC,47,,2,Benign,Postoperative scar$Benign macrocalcifications,calcification;postoperative,2,False,False,,,,,,False,5,1,GE,,True,other,pool
+P189_L_DM_CC,images/low_energy/P189_L_DM_CC.jpg,P189,L,CC,43,C,4,Benign,Three ill defined high density masses,mass,1,True,False,1,Multiple,High,Oval - Round,Indistinct,False,5,1,GE,,True,mass,pool
+P189_R_DM_MLO,images/low_energy/P189_R_DM_MLO.jpg,P189,R,MLO,43,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P19_L_DM_CC,images/low_energy/P19_L_DM_CC.jpg,P19,L,CC,54,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,True,mass,pool
+P19_L_DM_MLO,images/low_energy/P19_L_DM_MLO.jpg,P19,L,MLO,54,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,True,mass,pool
+P19_R_DM_MLO,images/low_energy/P19_R_DM_MLO.jpg,P19,R,MLO,54,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P190_L_DM_CC,images/low_energy/P190_L_DM_CC.jpg,P190,L,CC,54,B,4,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P190_L_DM_MLO,images/low_energy/P190_L_DM_MLO.jpg,P190,L,MLO,54,B,4,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P190_R_DM_MLO,images/low_energy/P190_R_DM_MLO.jpg,P190,R,MLO,54,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P192_L_DM_CC,images/low_energy/P192_L_DM_CC.jpg,P192,L,CC,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,6,1,GE,,True,other,pool
+P192_L_DM_MLO,images/low_energy/P192_L_DM_MLO.jpg,P192,L,MLO,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P192_R_DM_CC,images/low_energy/P192_R_DM_CC.jpg,P192,R,CC,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,True,other,pool
+P192_R_DM_MLO,images/low_energy/P192_R_DM_MLO.jpg,P192,R,MLO,40,D,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,True,other,pool
+P194_L_DM_CC,images/low_energy/P194_L_DM_CC.jpg,P194,L,CC,77,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P194_L_DM_MLO,images/low_energy/P194_L_DM_MLO.jpg,P194,L,MLO,77,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P194_R_DM_CC,images/low_energy/P194_R_DM_CC.jpg,P194,R,CC,77,D,5,Malignant,High density mass with indistinct margin and overlying segmental microcalcification,mass;calcification,2,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,2,1,GE,,True,mass,pool
+P194_R_DM_MLO,images/low_energy/P194_R_DM_MLO.jpg,P194,R,MLO,77,D,5,Malignant,High density mass with indistinct margin and overlying segmental microcalcification,mass;calcification,2,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,2,1,GE,,True,mass,pool
+P196_L_DM_CC,images/low_energy/P196_L_DM_CC.jpg,P196,L,CC,31,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P196_L_DM_MLO,images/low_energy/P196_L_DM_MLO.jpg,P196,L,MLO,31,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P196_R_DM_MLO,images/low_energy/P196_R_DM_MLO.jpg,P196,R,MLO,31,C,4,Malignant,Two equal density masses with indistinct margin and architectural distortion,mass;distortion,2,True,False,1,Multiple,Equal,Irregular,Indistinct,False,4,1,GE,,True,mass,pool
+P198_L_DM_CC,images/low_energy/P198_L_DM_CC.jpg,P198,L,CC,52,,5,Malignant,Postoperative scar with two high density masses with speculated margin and surrounding satellites,mass;postoperative,2,True,False,1,Multiple,High,Irregular,Speculated,False,9,1,GE,,True,mass,pool
+P198_L_DM_MLO,images/low_energy/P198_L_DM_MLO.jpg,P198,L,MLO,52,,5,Malignant,Postoperative scar with two high density masses with speculated margin and surrounding satellites,mass;postoperative,2,True,False,1,Multiple,High,Irregular,Speculated,False,8,1,GE,,True,mass,pool
+P2_L_DM_CC,images/low_energy/P2_L_DM_CC.jpg,P2,L,CC,31,,2,Benign,Flap,postoperative,1,False,False,,,,,,False,4,2,Hologic,,True,mass,pool
+P2_L_DM_MLO,images/low_energy/P2_L_DM_MLO.jpg,P2,L,MLO,31,,2,Benign,Flap,postoperative,1,False,False,,,,,,False,3,2,Hologic,,True,mass,pool
+P2_R_DM_CC,images/low_energy/P2_R_DM_CC.jpg,P2,R,CC,31,C,3$2,Benign,Multiple equal density  masses$Benign macrocalcifications,mass;calcification,2,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,9,2,Hologic,,True,mass,pool
+P2_R_DM_MLO,images/low_energy/P2_R_DM_MLO.jpg,P2,R,MLO,31,C,3$2,Benign,Multiple equal density masses$Benign macrocalcifications,mass;calcification,2,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,10,2,Hologic,,True,mass,pool
+P202_L_DM_CC,images/low_energy/P202_L_DM_CC.jpg,P202,L,CC,58,B,4$2,Malignant,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,True,other,pool
+P202_L_DM_MLO,images/low_energy/P202_L_DM_MLO.jpg,P202,L,MLO,58,B,4$2,Malignant,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,4,1,GE,,True,other,pool
+P202_R_DM_CC,images/low_energy/P202_R_DM_CC.jpg,P202,R,CC,58,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P202_R_DM_MLO,images/low_energy/P202_R_DM_MLO.jpg,P202,R,MLO,58,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P203_R_DM_CC,images/low_energy/P203_R_DM_CC.jpg,P203,R,CC,43,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P203_R_DM_MLO,images/low_energy/P203_R_DM_MLO.jpg,P203,R,MLO,43,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P204_L_DM_CC,images/low_energy/P204_L_DM_CC.jpg,P204,L,CC,64,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P206_L_DM_CC,images/low_energy/P206_L_DM_CC.jpg,P206,L,CC,37,B,4,Malignant,High density mass with indistinct margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Indistinct,False,2,1,GE,,True,mass,pool
+P206_L_DM_MLO,images/low_energy/P206_L_DM_MLO.jpg,P206,L,MLO,37,B,4,Malignant,High density mass with indistinct margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Indistinct,False,3,1,GE,,True,mass,pool
+P206_R_DM_CC,images/low_energy/P206_R_DM_CC.jpg,P206,R,CC,37,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P206_R_DM_MLO,images/low_energy/P206_R_DM_MLO.jpg,P206,R,MLO,37,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P207_L_DM_CC,images/low_energy/P207_L_DM_CC.jpg,P207,L,CC,55,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P207_L_DM_MLO,images/low_energy/P207_L_DM_MLO.jpg,P207,L,MLO,55,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P207_R_DM_CC,images/low_energy/P207_R_DM_CC.jpg,P207,R,CC,55,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P207_R_DM_MLO,images/low_energy/P207_R_DM_MLO.jpg,P207,R,MLO,55,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P209_L_DM_CC,images/low_energy/P209_L_DM_CC.jpg,P209,L,CC,31,D,5,Malignant,High density mass with microlobulated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,True,mass,pool
+P209_L_DM_MLO,images/low_energy/P209_L_DM_MLO.jpg,P209,L,MLO,31,D,5,Malignant,High density mass with microlobulated margin and edema pattern,mass;asymmetry,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,True,mass,pool
+P209_R_DM_CC,images/low_energy/P209_R_DM_CC.jpg,P209,R,CC,31,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P209_R_DM_MLO,images/low_energy/P209_R_DM_MLO.jpg,P209,R,MLO,31,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P212_L_DM_CC,images/low_energy/P212_L_DM_CC.jpg,P212,L,CC,41,C,5,Malignant,Multiple high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,2,1,GE,,True,mass,pool
+P212_L_DM_MLO,images/low_energy/P212_L_DM_MLO.jpg,P212,L,MLO,41,C,5,Malignant,Multiple high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,5,1,GE,,True,mass,pool
+P212_R_DM_CC,images/low_energy/P212_R_DM_CC.jpg,P212,R,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P212_R_DM_MLO,images/low_energy/P212_R_DM_MLO.jpg,P212,R,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P214_L_DM_CC,images/low_energy/P214_L_DM_CC.jpg,P214,L,CC,45,C,1,Malignant,Normal,,0,False,False,,,,,,False,0,1,GE,,True,other,pool
+P214_L_DM_MLO,images/low_energy/P214_L_DM_MLO.jpg,P214,L,MLO,45,C,1,Malignant,Normal,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P214_R_DM_CC,images/low_energy/P214_R_DM_CC.jpg,P214,R,CC,45,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P214_R_DM_MLO,images/low_energy/P214_R_DM_MLO.jpg,P214,R,MLO,45,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P215_L_DM_CC,images/low_energy/P215_L_DM_CC.jpg,P215,L,CC,90,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P215_R_DM_CC,images/low_energy/P215_R_DM_CC.jpg,P215,R,CC,90,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P215_R_DM_MLO,images/low_energy/P215_R_DM_MLO.jpg,P215,R,MLO,90,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P216_L_DM_CC,images/low_energy/P216_L_DM_CC.jpg,P216,L,CC,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P216_L_DM_MLO,images/low_energy/P216_L_DM_MLO.jpg,P216,L,MLO,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P216_R_DM_CC,images/low_energy/P216_R_DM_CC.jpg,P216,R,CC,50,B,5,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P216_R_DM_MLO,images/low_energy/P216_R_DM_MLO.jpg,P216,R,MLO,50,B,5,Malignant,High density mass with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,9,1,GE,,True,mass,pool
+P217_L_DM_CC,images/low_energy/P217_L_DM_CC.jpg,P217,L,CC,48,C,3,Benign,Equal density mass with partially obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,True,mass,pool
+P217_L_DM_MLO,images/low_energy/P217_L_DM_MLO.jpg,P217,L,MLO,48,C,3,Benign,Equal density mass with partially obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,True,mass,pool
+P220_L_DM_CC,images/low_energy/P220_L_DM_CC.jpg,P220,L,CC,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P220_L_DM_MLO,images/low_energy/P220_L_DM_MLO.jpg,P220,L,MLO,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P220_R_DM_CC,images/low_energy/P220_R_DM_CC.jpg,P220,R,CC,68,B,5,Malignant,High density mass with speculated margin and edema pattern with asymmetrical increased density and overlying microcalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Speculated,False,9,1,GE,,True,mass,pool
+P220_R_DM_MLO,images/low_energy/P220_R_DM_MLO.jpg,P220,R,MLO,68,B,5,Malignant,High density mass with speculated margin and edema pattern with asymmetrical increased density and overlying microcalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Speculated,False,9,1,GE,,True,mass,pool
+P221_L_DM_CC,images/low_energy/P221_L_DM_CC.jpg,P221,L,CC,44,C,1,Malignant,Normal,,0,False,False,,,,,,False,5,1,GE,,True,other,pool
+P222_L_DM_CC,images/low_energy/P222_L_DM_CC.jpg,P222,L,CC,38,C,3,Normal,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,0,1,GE,,True,other,pool
+P223_L_DM_CC,images/low_energy/P223_L_DM_CC.jpg,P223,L,CC,39,B,4,Malignant,Asymmetrical increased density and high density mass with indistinct margin,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Indistinct,False,6,1,GE,,True,mass,pool
+P223_L_DM_MLO,images/low_energy/P223_L_DM_MLO.jpg,P223,L,MLO,39,B,4,Malignant,Asymmetrical increased density and high density mass with indistinct margin,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Indistinct,False,4,1,GE,,True,mass,pool
+P223_R_DM_MLO,images/low_energy/P223_R_DM_MLO.jpg,P223,R,MLO,39,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P224_L_DM_CC,images/low_energy/P224_L_DM_CC.jpg,P224,L,CC,58,B,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P225_L_DM_CC,images/low_energy/P225_L_DM_CC.jpg,P225,L,CC,41,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P225_L_DM_MLO,images/low_energy/P225_L_DM_MLO.jpg,P225,L,MLO,41,,2,Benign,Postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P225_R_DM_CC,images/low_energy/P225_R_DM_CC.jpg,P225,R,CC,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P225_R_DM_MLO,images/low_energy/P225_R_DM_MLO.jpg,P225,R,MLO,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P226_L_DM_CC,images/low_energy/P226_L_DM_CC.jpg,P226,L,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P226_L_DM_MLO,images/low_energy/P226_L_DM_MLO.jpg,P226,L,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P226_R_DM_CC,images/low_energy/P226_R_DM_CC.jpg,P226,R,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P226_R_DM_MLO,images/low_energy/P226_R_DM_MLO.jpg,P226,R,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P227_L_DM_CC,images/low_energy/P227_L_DM_CC.jpg,P227,L,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P227_L_DM_MLO,images/low_energy/P227_L_DM_MLO.jpg,P227,L,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P227_R_DM_CC,images/low_energy/P227_R_DM_CC.jpg,P227,R,CC,51,B,3,Benign,Asymmetrical increased density with overlying loose clusters of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P227_R_DM_MLO,images/low_energy/P227_R_DM_MLO.jpg,P227,R,MLO,51,B,3,Benign,Asymmetrical increased density with overlying loose clusters of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P229_R_DM_MLO,images/low_energy/P229_R_DM_MLO.jpg,P229,R,MLO,52,B,3,Benign,Equal density mass with lobulated margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P23_R_DM_CC,images/low_energy/P23_R_DM_CC.jpg,P23,R,CC,47,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P233_L_DM_CC,images/low_energy/P233_L_DM_CC.jpg,P233,L,CC,60,,3$2,Malignant,Postoperative scar and assymetrical increased density$Benign macrocalcifications,calcification;asymmetry;postoperative,3,False,False,,,,,,False,3,1,GE,,True,other,pool
+P233_L_DM_MLO,images/low_energy/P233_L_DM_MLO.jpg,P233,L,MLO,60,,3$2,Malignant,Postoperative scar and assymetrical increased density$Benign macrocalcifications,calcification;asymmetry;postoperative,3,False,False,,,,,,False,3,1,GE,,True,other,pool
+P233_R_DM_CC,images/low_energy/P233_R_DM_CC.jpg,P233,R,CC,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P233_R_DM_MLO,images/low_energy/P233_R_DM_MLO.jpg,P233,R,MLO,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P234_L_DM_CC,images/low_energy/P234_L_DM_CC.jpg,P234,L,CC,73,C,2,Benign,Vascular calcifications and benign macrocalcification,calcification,1,False,False,,,,,,False,12,1,GE,,True,other,pool
+P236_L_DM_CC,images/low_energy/P236_L_DM_CC.jpg,P236,L,CC,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P236_L_DM_MLO,images/low_energy/P236_L_DM_MLO.jpg,P236,L,MLO,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P236_R_DM_CC,images/low_energy/P236_R_DM_CC.jpg,P236,R,CC,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P236_R_DM_MLO,images/low_energy/P236_R_DM_MLO.jpg,P236,R,MLO,50,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P237_L_DM_CC,images/low_energy/P237_L_DM_CC.jpg,P237,L,CC,53,B,2,Benign,Dilated retroareolar duct and benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P237_L_DM_MLO,images/low_energy/P237_L_DM_MLO.jpg,P237,L,MLO,53,B,2,Benign,Dilated retroareolar duct and benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P237_R_DM_CC,images/low_energy/P237_R_DM_CC.jpg,P237,R,CC,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P237_R_DM_MLO,images/low_energy/P237_R_DM_MLO.jpg,P237,R,MLO,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P238_L_DM_CC,images/low_energy/P238_L_DM_CC.jpg,P238,L,CC,38,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P238_L_DM_MLO,images/low_energy/P238_L_DM_MLO.jpg,P238,L,MLO,38,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P238_R_DM_CC,images/low_energy/P238_R_DM_CC.jpg,P238,R,CC,38,C,3,Benign,Equal density mass with obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,True,mass,pool
+P238_R_DM_MLO,images/low_energy/P238_R_DM_MLO.jpg,P238,R,MLO,38,C,3,Benign,Equal density mass with obscured margin,mass,1,True,False,1,Single,Equal,Oval,Obscured,False,1,1,GE,,True,mass,pool
+P24_L_DM_CC,images/low_energy/P24_L_DM_CC.jpg,P24,L,CC,30,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P24_L_DM_MLO,images/low_energy/P24_L_DM_MLO.jpg,P24,L,MLO,30,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P24_R_DM_CC,images/low_energy/P24_R_DM_CC.jpg,P24,R,CC,30,B,5,Malignant,"High density mass with microlobulated margin and surrounding nodules, one with overlying clusters of pleomorphic microcalcifications",mass;calcification,2,True,False,1,Multiple,High- Overlying microcalcifications,Round,Microlobulated,False,4,1,GE,,True,mass,pool
+P24_R_DM_MLO,images/low_energy/P24_R_DM_MLO.jpg,P24,R,MLO,30,B,5,Malignant,"High density mass with microlobulated margin and surrounding nodules, one with overlying clusters of pleomorphic microcalcifications",mass;calcification,2,True,False,1,Multiple,High- Overlying microcalcifications,Round,Microlobulated,False,3,1,GE,,True,mass,pool
+P240_R_DM_MLO,images/low_energy/P240_R_DM_MLO.jpg,P240,R,MLO,56,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P242_L_DM_CC,images/low_energy/P242_L_DM_CC.jpg,P242,L,CC,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P242_R_DM_MLO,images/low_energy/P242_R_DM_MLO.jpg,P242,R,MLO,51,,4,Malignant,Postoperative scar and high density mass with speculated margin,mass;postoperative,2,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,True,mass,pool
+P244_L_DM_CC,images/low_energy/P244_L_DM_CC.jpg,P244,L,CC,39,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,2,Hologic,,True,other,pool
+P244_L_DM_MLO,images/low_energy/P244_L_DM_MLO.jpg,P244,L,MLO,39,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,2,Hologic,,True,other,pool
+P244_R_DM_CC,images/low_energy/P244_R_DM_CC.jpg,P244,R,CC,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P244_R_DM_MLO,images/low_energy/P244_R_DM_MLO.jpg,P244,R,MLO,39,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P251_L_DM_CC,images/low_energy/P251_L_DM_CC.jpg,P251,L,CC,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P251_L_DM_MLO,images/low_energy/P251_L_DM_MLO.jpg,P251,L,MLO,68,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P251_R_DM_CC,images/low_energy/P251_R_DM_CC.jpg,P251,R,CC,68,B,4,Malignant,Equal density mass with indistinct margin$IMLN,mass,1,True,False,1,Single,Equal,Oval,Indistinct,False,2,1,GE,,True,mass,pool
+P251_R_DM_MLO,images/low_energy/P251_R_DM_MLO.jpg,P251,R,MLO,68,B,4,Malignant,Equal density mass with indistinct margin$IMLN,mass,1,True,False,1,Single,Equal,Oval,Indistinct,False,3,1,GE,,True,mass,pool
+P254_L_DM_CC,images/low_energy/P254_L_DM_CC.jpg,P254,L,CC,50,,1,Normal,Normal,calcification,1,False,False,,,,,,False,0,1,GE,,True,other,pool
+P254_L_DM_MLO,images/low_energy/P254_L_DM_MLO.jpg,P254,L,MLO,50,,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,4,1,GE,,True,other,pool
+P254_R_DM_CC,images/low_energy/P254_R_DM_CC.jpg,P254,R,CC,50,C,3,Malignant,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P254_R_DM_MLO,images/low_energy/P254_R_DM_MLO.jpg,P254,R,MLO,50,C,3,Malignant,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P257_L_DM_CC,images/low_energy/P257_L_DM_CC.jpg,P257,L,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P257_L_DM_MLO,images/low_energy/P257_L_DM_MLO.jpg,P257,L,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P257_R_DM_CC,images/low_energy/P257_R_DM_CC.jpg,P257,R,CC,51,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P257_R_DM_MLO,images/low_energy/P257_R_DM_MLO.jpg,P257,R,MLO,51,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P258_L_DM_CC,images/low_energy/P258_L_DM_CC.jpg,P258,L,CC,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P258_L_DM_MLO,images/low_energy/P258_L_DM_MLO.jpg,P258,L,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P258_R_DM_CC,images/low_energy/P258_R_DM_CC.jpg,P258,R,CC,51,C,5,Malignant,Architectural distortion and clusters of pleomorphic microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P258_R_DM_MLO,images/low_energy/P258_R_DM_MLO.jpg,P258,R,MLO,51,C,5,Malignant,Architectural distortion and clusters of pleomorphic microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P260_L_DM_CC,images/low_energy/P260_L_DM_CC.jpg,P260,L,CC,66,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P260_L_DM_MLO,images/low_energy/P260_L_DM_MLO.jpg,P260,L,MLO,66,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P260_R_DM_CC,images/low_energy/P260_R_DM_CC.jpg,P260,R,CC,66,B,5,Malignant,Two high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,5,1,GE,,True,mass,pool
+P260_R_DM_MLO,images/low_energy/P260_R_DM_MLO.jpg,P260,R,MLO,66,B,5,Malignant,Two high density masses with speculated margin and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P261_L_DM_CC,images/low_energy/P261_L_DM_CC.jpg,P261,L,CC,52,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P261_L_DM_MLO,images/low_energy/P261_L_DM_MLO.jpg,P261,L,MLO,52,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P261_R_DM_CC,images/low_energy/P261_R_DM_CC.jpg,P261,R,CC,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P261_R_DM_MLO,images/low_energy/P261_R_DM_MLO.jpg,P261,R,MLO,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P262_L_DM_CC,images/low_energy/P262_L_DM_CC.jpg,P262,L,CC,37,C,4,Malignant,Asymmetrical increased density and clusters of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P262_L_DM_MLO,images/low_energy/P262_L_DM_MLO.jpg,P262,L,MLO,37,C,4,Malignant,Equal density mass with indistinct margin and clusters of microcalcifications,mass;calcification;asymmetry,3,True,False,1,Multiple,Equal,Round,Indistinct,False,2,1,GE,,True,mass,pool
+P262_R_DM_CC,images/low_energy/P262_R_DM_CC.jpg,P262,R,CC,37,C,3,Benign,Punctate calcifications,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P262_R_DM_MLO,images/low_energy/P262_R_DM_MLO.jpg,P262,R,MLO,37,C,3,Benign,Punctate calcifications,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P265_L_DM_CC,images/low_energy/P265_L_DM_CC.jpg,P265,L,CC,39,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P265_L_DM_MLO,images/low_energy/P265_L_DM_MLO.jpg,P265,L,MLO,39,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P265_R_DM_CC,images/low_energy/P265_R_DM_CC.jpg,P265,R,CC,39,C,4,Malignant,High density mass with microlobulated margin,mass;asymmetry,2,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,True,mass,pool
+P265_R_DM_MLO,images/low_energy/P265_R_DM_MLO.jpg,P265,R,MLO,39,C,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P266_L_DM_CC,images/low_energy/P266_L_DM_CC.jpg,P266,L,CC,60,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P266_L_DM_MLO,images/low_energy/P266_L_DM_MLO.jpg,P266,L,MLO,60,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P266_R_DM_CC,images/low_energy/P266_R_DM_CC.jpg,P266,R,CC,60,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P266_R_DM_MLO,images/low_energy/P266_R_DM_MLO.jpg,P266,R,MLO,60,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P267_L_DM_CC,images/low_energy/P267_L_DM_CC.jpg,P267,L,CC,46,B,4,Malignant,Architectural distortion with edema pattern and nipple retraction,asymmetry;distortion,2,False,False,,,,,,False,4,1,GE,,True,other,pool
+P267_L_DM_MLO,images/low_energy/P267_L_DM_MLO.jpg,P267,L,MLO,46,B,4,Malignant,Architectural distortion with edema pattern and nipple retraction,asymmetry;distortion,2,False,False,,,,,,False,4,1,GE,,True,other,pool
+P267_R_DM_CC,images/low_energy/P267_R_DM_CC.jpg,P267,R,CC,46,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P267_R_DM_MLO,images/low_energy/P267_R_DM_MLO.jpg,P267,R,MLO,46,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P268_L_DM_CC,images/low_energy/P268_L_DM_CC.jpg,P268,L,CC,35,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P268_L_DM_MLO,images/low_energy/P268_L_DM_MLO.jpg,P268,L,MLO,35,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P268_R_DM_CC,images/low_energy/P268_R_DM_CC.jpg,P268,R,CC,35,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P268_R_DM_MLO,images/low_energy/P268_R_DM_MLO.jpg,P268,R,MLO,35,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P271_L_DM_CC,images/low_energy/P271_L_DM_CC.jpg,P271,L,CC,61,B,5,Malignant,Three high density masses with speculated margin and intraductal extension and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,True,mass,pool
+P271_L_DM_MLO,images/low_energy/P271_L_DM_MLO.jpg,P271,L,MLO,61,B,5,Malignant,Three high density masses with speculated margin and intraductal extension and nipple retraction,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,True,mass,pool
+P271_R_DM_CC,images/low_energy/P271_R_DM_CC.jpg,P271,R,CC,61,B,3,Benign,Equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P271_R_DM_MLO,images/low_energy/P271_R_DM_MLO.jpg,P271,R,MLO,61,B,3,Benign,Equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P272_L_DM_CC,images/low_energy/P272_L_DM_CC.jpg,P272,L,CC,51,C,5,Malignant,Architectural distortion with overlying microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P272_L_DM_MLO,images/low_energy/P272_L_DM_MLO.jpg,P272,L,MLO,51,C,5,Malignant,Architectural distortion with overlying microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P272_R_DM_CC,images/low_energy/P272_R_DM_CC.jpg,P272,R,CC,51,C,3,Normal,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,0,1,GE,,True,other,pool
+P272_R_DM_MLO,images/low_energy/P272_R_DM_MLO.jpg,P272,R,MLO,51,C,3,Normal,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,0,1,GE,,True,other,pool
+P273_L_DM_CC,images/low_energy/P273_L_DM_CC.jpg,P273,L,CC,57,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P273_L_DM_MLO,images/low_energy/P273_L_DM_MLO.jpg,P273,L,MLO,57,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P273_R_DM_CC,images/low_energy/P273_R_DM_CC.jpg,P273,R,CC,57,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P273_R_DM_MLO,images/low_energy/P273_R_DM_MLO.jpg,P273,R,MLO,57,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P274_L_DM_CC,images/low_energy/P274_L_DM_CC.jpg,P274,L,CC,59,B,5$2,Malignant,High density mass with speculated margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,High,Irregular,Speculated,False,6,1,GE,,True,mass,pool
+P274_L_DM_MLO,images/low_energy/P274_L_DM_MLO.jpg,P274,L,MLO,59,B,5$2,Malignant,High density mass with speculated margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,High,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P274_R_DM_CC,images/low_energy/P274_R_DM_CC.jpg,P274,R,CC,59,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P274_R_DM_MLO,images/low_energy/P274_R_DM_MLO.jpg,P274,R,MLO,59,B,2,Benign,Dilated retroareolar duct,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P275_L_DM_CC,images/low_energy/P275_L_DM_CC.jpg,P275,L,CC,51,C,5,Malignant,Two high density masses with speculated margin and skin retraction and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P275_L_DM_MLO,images/low_energy/P275_L_DM_MLO.jpg,P275,L,MLO,51,C,5,Malignant,Two high density masses with speculated margin and skin retraction and edema pattern,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P275_R_DM_CC,images/low_energy/P275_R_DM_CC.jpg,P275,R,CC,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P275_R_DM_MLO,images/low_energy/P275_R_DM_MLO.jpg,P275,R,MLO,51,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P276_L_DM_CC,images/low_energy/P276_L_DM_CC.jpg,P276,L,CC,41,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P276_L_DM_MLO,images/low_energy/P276_L_DM_MLO.jpg,P276,L,MLO,41,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P276_R_DM_CC,images/low_energy/P276_R_DM_CC.jpg,P276,R,CC,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P276_R_DM_MLO,images/low_energy/P276_R_DM_MLO.jpg,P276,R,MLO,41,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P278_L_DM_CC,images/low_energy/P278_L_DM_CC.jpg,P278,L,CC,41,D,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P278_L_DM_MLO,images/low_energy/P278_L_DM_MLO.jpg,P278,L,MLO,41,D,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,4,1,GE,,True,other,pool
+P278_R_DM_CC,images/low_energy/P278_R_DM_CC.jpg,P278,R,CC,41,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P278_R_DM_MLO,images/low_energy/P278_R_DM_MLO.jpg,P278,R,MLO,41,D,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P279_L_DM_CC,images/low_energy/P279_L_DM_CC.jpg,P279,L,CC,52,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P279_L_DM_MLO,images/low_energy/P279_L_DM_MLO.jpg,P279,L,MLO,52,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P279_R_DM_CC,images/low_energy/P279_R_DM_CC.jpg,P279,R,CC,52,C,4,Malignant,Multiple high density masses with circumscribed margin and contour bulge with overlying microcalcifications and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Round,Circumscribed,False,7,1,GE,,True,mass,pool
+P279_R_DM_MLO,images/low_energy/P279_R_DM_MLO.jpg,P279,R,MLO,52,C,4,Malignant,Multiple high density masses with circumscribed margin and contour bulge and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High,Round,Circumscribed,False,6,1,GE,,True,mass,pool
+P28_L_DM_MLO,images/low_energy/P28_L_DM_MLO.jpg,P28,L,MLO,46,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P28_R_DM_CC,images/low_energy/P28_R_DM_CC.jpg,P28,R,CC,46,C,3,Benign,Asymmetrial increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P28_R_DM_MLO,images/low_energy/P28_R_DM_MLO.jpg,P28,R,MLO,46,C,3,Benign,Asymmetrial increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P281_L_DM_CC,images/low_energy/P281_L_DM_CC.jpg,P281,L,CC,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P281_L_DM_MLO,images/low_energy/P281_L_DM_MLO.jpg,P281,L,MLO,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P281_L_DM_MLO2,images/low_energy/P281_L_DM_MLO2.jpg,P281,L,MLO,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P281_R_DM_CC,images/low_energy/P281_R_DM_CC.jpg,P281,R,CC,66,C,4,Malignant,Architectural distortion and equal density mass with indistinct margin,mass;asymmetry;distortion,3,True,False,1,Single,Equal,Round,Indistinct,False,2,1,GE,,True,mass,pool
+P281_R_DM_MLO,images/low_energy/P281_R_DM_MLO.jpg,P281,R,MLO,66,C,3,Malignant,Asymmetrical increased density,asymmetry;distortion,2,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P284_L_DM_CC,images/low_energy/P284_L_DM_CC.jpg,P284,L,CC,48,C,4,Benign,Clusters of pleomorphic microcalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P284_L_DM_MLO,images/low_energy/P284_L_DM_MLO.jpg,P284,L,MLO,48,C,4,Benign,Clusters of pleomorphic microcalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P284_R_DM_CC,images/low_energy/P284_R_DM_CC.jpg,P284,R,CC,48,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,True,mass,pool
+P284_R_DM_MLO,images/low_energy/P284_R_DM_MLO.jpg,P284,R,MLO,48,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,True,mass,pool
+P285_L_DM_CC,images/low_energy/P285_L_DM_CC.jpg,P285,L,CC,40,C,3,Benign,Focal asymmetry and two equal density masses with circumscribed margin,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P285_L_DM_MLO,images/low_energy/P285_L_DM_MLO.jpg,P285,L,MLO,40,C,3,Benign,Focal asymmetry and two equal density mass with obscured margin,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Obscured,False,1,1,GE,,True,mass,pool
+P285_R_DM_CC,images/low_energy/P285_R_DM_CC.jpg,P285,R,CC,40,C,4,Malignant,Diffuse edematous changes and overlying cluster of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,True,mass,pool
+P285_R_DM_MLO,images/low_energy/P285_R_DM_MLO.jpg,P285,R,MLO,40,C,4,Malignant,Diffuse edematous changes and overlying cluster of microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,True,mass,pool
+P286_L_DM_CC,images/low_energy/P286_L_DM_CC.jpg,P286,L,CC,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P286_L_DM_MLO,images/low_energy/P286_L_DM_MLO.jpg,P286,L,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P286_R_DM_CC,images/low_energy/P286_R_DM_CC.jpg,P286,R,CC,41,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P286_R_DM_MLO,images/low_energy/P286_R_DM_MLO.jpg,P286,R,MLO,41,C,4,Malignant,Diffuse edematous changes,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P287_L_DM_CC,images/low_energy/P287_L_DM_CC.jpg,P287,L,CC,64,A,4,Malignant,High density mass with microlobulated margin$IMLN,mass,1,True,False,1,Single,High,Irregular,Microlobulated,False,2,1,GE,,True,mass,pool
+P287_L_DM_MLO,images/low_energy/P287_L_DM_MLO.jpg,P287,L,MLO,64,A,4,Malignant,High density mass with microlobulated margin,mass,1,True,False,1,Single,High,Irregular,Microlobulated,False,1,1,GE,,True,mass,pool
+P287_R_DM_CC,images/low_energy/P287_R_DM_CC.jpg,P287,R,CC,64,A,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,True,mass,pool
+P287_R_DM_MLO,images/low_energy/P287_R_DM_MLO.jpg,P287,R,MLO,64,A,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,True,mass,pool
+P29_L_DM_CC,images/low_energy/P29_L_DM_CC.jpg,P29,L,CC,51,D,1,Malignant,Normal,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P29_R_DM_CC,images/low_energy/P29_R_DM_CC.jpg,P29,R,CC,51,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P29_R_DM_MLO,images/low_energy/P29_R_DM_MLO.jpg,P29,R,MLO,51,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P295_L_DM_CC,images/low_energy/P295_L_DM_CC.jpg,P295,L,CC,36,C,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P295_L_DM_MLO,images/low_energy/P295_L_DM_MLO.jpg,P295,L,MLO,36,C,3,Benign,Oval equal density mass with circumscribed margin,mass,1,True,False,1,Single,Equal,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P295_R_DM_CC,images/low_energy/P295_R_DM_CC.jpg,P295,R,CC,36,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P295_R_DM_MLO,images/low_energy/P295_R_DM_MLO.jpg,P295,R,MLO,36,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P296_L_DM_CC,images/low_energy/P296_L_DM_CC.jpg,P296,L,CC,65,A,5,Malignant,High density mass with speculated margin and two equal density masses with indistinct margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,5,1,GE,,True,mass,pool
+P296_L_DM_MLO,images/low_energy/P296_L_DM_MLO.jpg,P296,L,MLO,65,A,5,Malignant,High density mass with speculated margin and two equal density masses with indistinct margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P296_R_DM_CC,images/low_energy/P296_R_DM_CC.jpg,P296,R,CC,65,A,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P296_R_DM_MLO,images/low_energy/P296_R_DM_MLO.jpg,P296,R,MLO,65,A,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P297_L_DM_CC,images/low_energy/P297_L_DM_CC.jpg,P297,L,CC,49,C,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and nipple retraction,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Microlobulated,False,4,1,GE,,True,mass,pool
+P297_L_DM_MLO,images/low_energy/P297_L_DM_MLO.jpg,P297,L,MLO,49,C,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and nipple retraction,mass;asymmetry,2,True,False,1,Multiple,High,Irregular,Microlobulated,False,4,1,GE,,True,mass,pool
+P297_R_DM_CC,images/low_energy/P297_R_DM_CC.jpg,P297,R,CC,49,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,12,1,GE,,True,mass,pool
+P297_R_DM_MLO,images/low_energy/P297_R_DM_MLO.jpg,P297,R,MLO,49,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,7,1,GE,,True,mass,pool
+P299_L_DM_CC,images/low_energy/P299_L_DM_CC.jpg,P299,L,CC,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P299_L_DM_MLO,images/low_energy/P299_L_DM_MLO.jpg,P299,L,MLO,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P299_R_DM_CC,images/low_energy/P299_R_DM_CC.jpg,P299,R,CC,57,B,5,Malignant,Architectural distortion with overlying microcalcifications,calcification;distortion,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P299_R_DM_MLO,images/low_energy/P299_R_DM_MLO.jpg,P299,R,MLO,57,B,1,Malignant,Normal,,0,False,False,,,,,,False,0,1,GE,,True,other,pool
+P3_L_DM_CC,images/low_energy/P3_L_DM_CC.jpg,P3,L,CC,45,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P3_L_DM_MLO,images/low_energy/P3_L_DM_MLO.jpg,P3,L,MLO,45,C,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P3_R_DM_CC,images/low_energy/P3_R_DM_CC.jpg,P3,R,CC,45,C,2,Benign,Dilated retroareolar duct,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P3_R_DM_MLO,images/low_energy/P3_R_DM_MLO.jpg,P3,R,MLO,45,C,2,Benign,Dilated retroareolar duct,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P300_L_DM_CC,images/low_energy/P300_L_DM_CC.jpg,P300,L,CC,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P300_L_DM_MLO,images/low_energy/P300_L_DM_MLO.jpg,P300,L,MLO,57,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P300_R_DM_CC,images/low_energy/P300_R_DM_CC.jpg,P300,R,CC,57,,2,Benign,Edema and postoperative scar with surgical clips,postoperative,1,False,False,,,,,,False,6,1,GE,,True,other,pool
+P300_R_DM_MLO,images/low_energy/P300_R_DM_MLO.jpg,P300,R,MLO,57,,2,Benign,Edema and postoperative scar with surgical clips,postoperative,1,False,False,,,,,,False,7,1,GE,,True,other,pool
+P301_L_DM_CC,images/low_energy/P301_L_DM_CC.jpg,P301,L,CC,55,B,5$2,Benign,Three high density masses with speculated margin and surrounding nodules$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,High,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P301_L_DM_MLO,images/low_energy/P301_L_DM_MLO.jpg,P301,L,MLO,55,B,5$2,Benign,Three high density masses with speculated margin and surrounding nodules$Benign macrocalcification,mass;calcification,2,True,False,1,Multiple,High,Irregular,Speculated,False,3,1,GE,,True,mass,pool
+P301_R_DM_CC,images/low_energy/P301_R_DM_CC.jpg,P301,R,CC,55,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P301_R_DM_MLO,images/low_energy/P301_R_DM_MLO.jpg,P301,R,MLO,55,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P302_L_DM_CC,images/low_energy/P302_L_DM_CC.jpg,P302,L,CC,42,B,4,Benign,High density mass with circumscribed margin,mass,1,True,False,1,Single,High,Round,Circumscribed,False,1,1,GE,,True,mass,pool
+P302_L_DM_MLO,images/low_energy/P302_L_DM_MLO.jpg,P302,L,MLO,42,B,4,Benign,High density mass with circumscribed margin,mass,1,True,False,1,Single,High,Round,Circumscribed,False,1,1,GE,,True,mass,pool
+P302_R_DM_CC,images/low_energy/P302_R_DM_CC.jpg,P302,R,CC,42,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P302_R_DM_MLO,images/low_energy/P302_R_DM_MLO.jpg,P302,R,MLO,42,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P303_L_DM_CC,images/low_energy/P303_L_DM_CC.jpg,P303,L,CC,66,C,4,Malignant,Two high density masses with speculated margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P303_L_DM_MLO,images/low_energy/P303_L_DM_MLO.jpg,P303,L,MLO,66,C,4,Malignant,Two high density masses with speculated margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P303_R_DM_CC,images/low_energy/P303_R_DM_CC.jpg,P303,R,CC,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P303_R_DM_MLO,images/low_energy/P303_R_DM_MLO.jpg,P303,R,MLO,66,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P308_L_DM_CC,images/low_energy/P308_L_DM_CC.jpg,P308,L,CC,52,,4,Malignant,Postoperative scar and high density mass with microlobulated margin,mass;postoperative,2,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,True,mass,pool
+P308_L_DM_MLO,images/low_energy/P308_L_DM_MLO.jpg,P308,L,MLO,52,,4,Malignant,Postoperative scar and high density mass with microlobulated margin,mass;postoperative,2,True,False,1,Single,High,Round,Microlobulated,False,1,1,GE,,True,mass,pool
+P308_R_DM_CC,images/low_energy/P308_R_DM_CC.jpg,P308,R,CC,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P308_R_DM_MLO,images/low_energy/P308_R_DM_MLO.jpg,P308,R,MLO,52,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P309_L_DM_CC,images/low_energy/P309_L_DM_CC.jpg,P309,L,CC,37,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P309_L_DM_MLO,images/low_energy/P309_L_DM_MLO.jpg,P309,L,MLO,37,C,3,Benign,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P309_R_DM_CC,images/low_energy/P309_R_DM_CC.jpg,P309,R,CC,37,,2$3,Benign,Edema and postoperative scar$Two equal density masses with partially obscured margin,mass;postoperative,2,True,False,1,Multiple,Equal,Oval,Obscured,False,3,1,GE,,True,mass,pool
+P309_R_DM_MLO,images/low_energy/P309_R_DM_MLO.jpg,P309,R,MLO,37,,2$3,Benign,Edema and postoperative scar$Two equal density masses with partially obscured margin,mass;postoperative,2,True,False,1,Multiple,Equal,Oval,Obscured,False,3,1,GE,,True,mass,pool
+P31_L_DM_CC,images/low_energy/P31_L_DM_CC.jpg,P31,L,CC,39,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P31_L_DM_MLO,images/low_energy/P31_L_DM_MLO.jpg,P31,L,MLO,39,C,1,Benign,Normal,,0,False,False,,,,,,False,1,1,GE,,True,mass,pool
+P31_R_DM_CC,images/low_energy/P31_R_DM_CC.jpg,P31,R,CC,39,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,True,mass,pool
+P31_R_DM_MLO,images/low_energy/P31_R_DM_MLO.jpg,P31,R,MLO,39,C,4,Benign,High density mass with obscured margin,mass,1,True,False,1,Single,High,Round,Obscured,False,1,1,GE,,True,mass,pool
+P310_L_DM_CC,images/low_energy/P310_L_DM_CC.jpg,P310,L,CC,51,C,4,Malignant,Diffuse edematous changes with focal asymmetrical increased density and scattered microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,9,1,GE,,True,other,pool
+P310_L_DM_MLO,images/low_energy/P310_L_DM_MLO.jpg,P310,L,MLO,51,C,4,Malignant,Diffuse edematous changes,calcification;asymmetry,2,False,False,,,,,,False,7,1,GE,,True,other,pool
+P310_R_DM_CC,images/low_energy/P310_R_DM_CC.jpg,P310,R,CC,51,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P310_R_DM_MLO,images/low_energy/P310_R_DM_MLO.jpg,P310,R,MLO,51,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P314_L_DM_CC,images/low_energy/P314_L_DM_CC.jpg,P314,L,CC,60,B,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and equal density mass with circumscribed margin,mass;asymmetry,2,True,False,1,Multiple,High - Equal,Irregular - Round,Microlobulated - Circumscribed,False,3,1,GE,,True,mass,pool
+P314_L_DM_MLO,images/low_energy/P314_L_DM_MLO.jpg,P314,L,MLO,60,B,4,Malignant,Diffuse edematous changes and high density mass with microlobulated margin and equal density mass with circumscribed margin,mass;asymmetry,2,True,False,1,Multiple,High - Equal,Irregular - Round,Microlobulated - Circumscribed,False,3,1,GE,,True,mass,pool
+P314_R_DM_CC,images/low_energy/P314_R_DM_CC.jpg,P314,R,CC,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P314_R_DM_MLO,images/low_energy/P314_R_DM_MLO.jpg,P314,R,MLO,60,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P316_L_DM_CC,images/low_energy/P316_L_DM_CC.jpg,P316,L,CC,68,B,5$2,Malignant,Diffuse edematous changes and high density mass lesion with speculated margin and overlying calcification$Benign macrocalcification,mass;calcification;asymmetry,3,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P316_L_DM_MLO,images/low_energy/P316_L_DM_MLO.jpg,P316,L,MLO,68,B,5$2,Malignant,Diffuse edematous changes and high density mass lesion with speculated margin and overlying calcification$Benign macrocalcification,mass;calcification;asymmetry,3,True,False,1,Single,High with overlying microcalcification,Irregular,Speculated,False,4,1,GE,,True,mass,pool
+P316_R_DM_CC,images/low_energy/P316_R_DM_CC.jpg,P316,R,CC,68,B,4$2,Benign,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P316_R_DM_MLO,images/low_energy/P316_R_DM_MLO.jpg,P316,R,MLO,68,B,4$2,Benign,Diffuse edematous changes$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P318_L_DM_CC,images/low_energy/P318_L_DM_CC.jpg,P318,L,CC,60,C,2,Benign,Vascular calcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P318_L_DM_MLO,images/low_energy/P318_L_DM_MLO.jpg,P318,L,MLO,60,C,2,Benign,Vascular calcification,calcification,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P318_R_DM_CC,images/low_energy/P318_R_DM_CC.jpg,P318,R,CC,60,C,5,Malignant,Diffuse edematous changes with clusters of pleomorphic microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,True,other,pool
+P318_R_DM_MLO,images/low_energy/P318_R_DM_MLO.jpg,P318,R,MLO,60,C,5,Malignant,Diffuse edematous changes with clusters of pleomorphic microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,3,1,GE,,True,other,pool
+P319_L_DM_CC,images/low_energy/P319_L_DM_CC.jpg,P319,L,CC,46,B,2,Benign,Circumscribed mixed iso and low density mass,mass,1,True,False,1,Single,Mixed equal and low,Oval,Circumscribed,False,4,1,GE,,True,mass,pool
+P319_L_DM_MLO,images/low_energy/P319_L_DM_MLO.jpg,P319,L,MLO,46,B,2,Benign,Circumscribed mixed iso and low density mass,mass,1,True,False,1,Single,Mixed equal and low,Oval,Circumscribed,False,4,1,GE,,True,mass,pool
+P319_R_DM_CC,images/low_energy/P319_R_DM_CC.jpg,P319,R,CC,46,B,3$2,Benign,Equal density mass with obscured margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,Equal,Oval,Obscured,False,4,1,GE,,True,mass,pool
+P319_R_DM_MLO,images/low_energy/P319_R_DM_MLO.jpg,P319,R,MLO,46,B,3$2,Benign,Equal density mass with obscured margin$Benign macrocalcification,mass;calcification,2,True,False,1,Single,Equal,Oval,Obscured,False,3,1,GE,,True,mass,pool
+P321_R_DM_CC,images/low_energy/P321_R_DM_CC.jpg,P321,R,CC,48,,4,Malignant,Postoperative scar and surgical clip with architectural distorton and nodular increased density with overlying clusters of pleomorphic microcalcification,calcification;asymmetry;postoperative,3,False,False,,,,,,False,7,1,GE,,True,other,pool
+P321_R_DM_MLO,images/low_energy/P321_R_DM_MLO.jpg,P321,R,MLO,48,,4,Malignant,Postoperative scar and surgical clip with architectural distorton and nodular increased density with overlying clusters of pleomorphic microcalcification,calcification;asymmetry;postoperative,3,False,False,,,,,,False,5,1,GE,,True,other,pool
+P322_L_DM_CC,images/low_energy/P322_L_DM_CC.jpg,P322,L,CC,76,B,4,Malignant,Architectural distortion and nipple retraction,distortion,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P322_L_DM_MLO,images/low_energy/P322_L_DM_MLO.jpg,P322,L,MLO,76,B,4,Malignant,Architectural distortion and nipple retraction,distortion,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P322_R_DM_CC,images/low_energy/P322_R_DM_CC.jpg,P322,R,CC,76,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P322_R_DM_MLO,images/low_energy/P322_R_DM_MLO.jpg,P322,R,MLO,76,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P324_L_DM_CC,images/low_energy/P324_L_DM_CC.jpg,P324,L,CC,25,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P324_L_DM_MLO,images/low_energy/P324_L_DM_MLO.jpg,P324,L,MLO,25,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P324_R_DM_MLO,images/low_energy/P324_R_DM_MLO.jpg,P324,R,MLO,25,C,3,Benign,Diffuse edematous changes with diffuse air/dark density,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P325_L_DM_CC,images/low_energy/P325_L_DM_CC.jpg,P325,L,CC,49,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P325_L_DM_MLO,images/low_energy/P325_L_DM_MLO.jpg,P325,L,MLO,49,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P325_R_DM_CC,images/low_energy/P325_R_DM_CC.jpg,P325,R,CC,49,B,3$2,Benign,Nodular asymmetrical increased density$IMLN,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Circumscribed,False,2,1,GE,,True,mass,pool
+P325_R_DM_MLO,images/low_energy/P325_R_DM_MLO.jpg,P325,R,MLO,49,B,3$2,Benign,Nodular asymmetrical increased density$IMLN,mass;asymmetry,2,True,False,1,Multiple,Equal,Oval,Circumscribed,False,2,1,GE,,True,mass,pool
+P33_L_DM_CC,images/low_energy/P33_L_DM_CC.jpg,P33,L,CC,42,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P33_L_DM_MLO,images/low_energy/P33_L_DM_MLO.jpg,P33,L,MLO,42,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P34_L_DM_CC,images/low_energy/P34_L_DM_CC.jpg,P34,L,CC,46,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P34_R_DM_MLO,images/low_energy/P34_R_DM_MLO.jpg,P34,R,MLO,46,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P4_L_DM_MLO,images/low_energy/P4_L_DM_MLO.jpg,P4,L,MLO,37,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P4_R_DM_CC,images/low_energy/P4_R_DM_CC.jpg,P4,R,CC,37,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P40_L_DM_CC,images/low_energy/P40_L_DM_CC.jpg,P40,L,CC,28,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,True,mass,pool
+P40_L_DM_MLO,images/low_energy/P40_L_DM_MLO.jpg,P40,L,MLO,28,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,True,mass,pool
+P40_R_DM_CC,images/low_energy/P40_R_DM_CC.jpg,P40,R,CC,28,B,4,Benign,High density mass with indistinct margin,mass,1,True,False,1,Single,High,Irregular,Indistinct,False,1,1,GE,,True,mass,pool
+P40_R_DM_MLO,images/low_energy/P40_R_DM_MLO.jpg,P40,R,MLO,28,B,4,Benign,High density mass with indistinct margin,mass,1,True,False,1,Single,High,Round,Indistinct,False,1,1,GE,,True,mass,pool
+P44_L_DM_CC,images/low_energy/P44_L_DM_CC.jpg,P44,L,CC,40,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,3,1,GE,,True,mass,pool
+P44_L_DM_MLO,images/low_energy/P44_L_DM_MLO.jpg,P44,L,MLO,40,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P44_R_DM_CC,images/low_energy/P44_R_DM_CC.jpg,P44,R,CC,40,C,2,Benign,Mixed density mass with circumscribed margin,mass,1,True,False,1,Single,Mixed,Oval,Circumscribed,False,1,1,GE,,True,mass,pool
+P48_L_DM_CC,images/low_energy/P48_L_DM_CC.jpg,P48,L,CC,44,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P5_L_DM_CC,images/low_energy/P5_L_DM_CC.jpg,P5,L,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P5_L_DM_MLO,images/low_energy/P5_L_DM_MLO.jpg,P5,L,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P5_R_DM_CC,images/low_energy/P5_R_DM_CC.jpg,P5,R,CC,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P5_R_DM_MLO,images/low_energy/P5_R_DM_MLO.jpg,P5,R,MLO,51,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P51_L_DM_CC,images/low_energy/P51_L_DM_CC.jpg,P51,L,CC,64,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P51_L_DM_MLO,images/low_energy/P51_L_DM_MLO.jpg,P51,L,MLO,64,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P51_R_DM_CC,images/low_energy/P51_R_DM_CC.jpg,P51,R,CC,64,C,5,Malignant,Asymmetrical increased density and overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P51_R_DM_MLO,images/low_energy/P51_R_DM_MLO.jpg,P51,R,MLO,64,C,5,Malignant,Asymmetrical increased density and overlying microcalcifications,calcification;asymmetry,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P53_R_DM_CC,images/low_energy/P53_R_DM_CC.jpg,P53,R,CC,46,C,4,Malignant,Asymmetrical increased density and edema pattern,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P55_L_DM_CC,images/low_energy/P55_L_DM_CC.jpg,P55,L,CC,55,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P55_L_DM_MLO,images/low_energy/P55_L_DM_MLO.jpg,P55,L,MLO,55,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P55_R_DM_CC,images/low_energy/P55_R_DM_CC.jpg,P55,R,CC,55,,5,Malignant,Edema and postoperative scar with two focal asymmetrical increased densities and nipple retraction,asymmetry;postoperative,2,False,False,,,,,,False,5,1,GE,,True,other,pool
+P55_R_DM_MLO,images/low_energy/P55_R_DM_MLO.jpg,P55,R,MLO,55,,5,Malignant,Edema and postoperative scar with two focal asymmetrical increased densities and nipple retraction,asymmetry;postoperative,2,False,False,,,,,,False,2,1,GE,,True,other,pool
+P56_L_DM_MLO,images/low_energy/P56_L_DM_MLO.jpg,P56,L,MLO,38,C,4,Malignant,Architectural distortion,distortion,1,False,False,,,,,,False,1,2,Hologic,,True,other,pool
+P56_R_DM_CC,images/low_energy/P56_R_DM_CC.jpg,P56,R,CC,38,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P56_R_DM_MLO,images/low_energy/P56_R_DM_MLO.jpg,P56,R,MLO,38,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,2,Hologic,,True,other,pool
+P59_L_DM_CC,images/low_energy/P59_L_DM_CC.jpg,P59,L,CC,84,B,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,3,1,GE,,True,mass,pool
+P59_L_DM_MLO,images/low_energy/P59_L_DM_MLO.jpg,P59,L,MLO,84,B,2,Benign,Vascular calcifications,calcification,1,False,False,,,,,,False,2,1,GE,,True,mass,pool
+P59_R_DM_CC,images/low_energy/P59_R_DM_CC.jpg,P59,R,CC,84,B,5,Malignant,High density ulcerating mass with overlying mircocalcifications and edema pattern,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Speculated ulcerating,False,2,1,GE,,True,mass,pool
+P59_R_DM_MLO,images/low_energy/P59_R_DM_MLO.jpg,P59,R,MLO,84,B,5,Malignant,High density ulcerating mass with overlying mircocalcifications and edema pattern,mass;calcification;asymmetry,3,True,False,1,Single,High,Irregular,Speculated ulcerating,False,2,1,GE,,True,mass,pool
+P60_L_DM_MLO,images/low_energy/P60_L_DM_MLO.jpg,P60,L,MLO,74,B,5,Malignant,High density mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P61_L_DM_CC,images/low_energy/P61_L_DM_CC.jpg,P61,L,CC,30,,4,Benign,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P61_L_DM_MLO,images/low_energy/P61_L_DM_MLO.jpg,P61,L,MLO,30,,4,Benign,Postoperative scar and asymmetrical increased density,asymmetry;postoperative,2,False,False,,,,,,False,1,1,GE,,True,other,pool
+P61_R_DM_CC,images/low_energy/P61_R_DM_CC.jpg,P61,R,CC,30,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P61_R_DM_MLO,images/low_energy/P61_R_DM_MLO.jpg,P61,R,MLO,30,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P62_L_DM_CC,images/low_energy/P62_L_DM_CC.jpg,P62,L,CC,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,True,mass,pool
+P62_L_DM_MLO,images/low_energy/P62_L_DM_MLO.jpg,P62,L,MLO,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,True,mass,pool
+P62_R_DM_CC,images/low_energy/P62_R_DM_CC.jpg,P62,R,CC,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,2,1,GE,,True,mass,pool
+P62_R_DM_MLO,images/low_energy/P62_R_DM_MLO.jpg,P62,R,MLO,52,C,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,1,GE,,True,mass,pool
+P63_R_DM_CC,images/low_energy/P63_R_DM_CC.jpg,P63,R,CC,61,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P65_L_DM_CC,images/low_energy/P65_L_DM_CC.jpg,P65,L,CC,34,D,4,Benign,Equal density mass with microlobulated margin,mass,1,True,False,1,Single,Equal,Oval,Microlobulated,False,1,1,GE,,True,mass,pool
+P65_L_DM_MLO,images/low_energy/P65_L_DM_MLO.jpg,P65,L,MLO,34,D,4,Benign,Equal density mass with microlobulated margin,mass,1,True,False,1,Single,Equal,Oval,Microlobulated,False,1,1,GE,,True,mass,pool
+P65_R_DM_CC,images/low_energy/P65_R_DM_CC.jpg,P65,R,CC,34,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P65_R_DM_MLO,images/low_energy/P65_R_DM_MLO.jpg,P65,R,MLO,34,D,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P66_L_DM_CC,images/low_energy/P66_L_DM_CC.jpg,P66,L,CC,57,D,5,Malignant,High density irregular mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P66_L_DM_MLO,images/low_energy/P66_L_DM_MLO.jpg,P66,L,MLO,57,D,5,Malignant,High density irregular mass with speculated margin,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P66_R_DM_CC,images/low_energy/P66_R_DM_CC.jpg,P66,R,CC,57,D,4,Malignant,High density irregular mass,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P66_R_DM_MLO,images/low_energy/P66_R_DM_MLO.jpg,P66,R,MLO,57,D,4,Malignant,High density irregular mass,mass,1,True,False,1,Single,High,Irregular,Speculated,False,1,1,GE,,True,mass,pool
+P68_L_DM_CC,images/low_energy/P68_L_DM_CC.jpg,P68,L,CC,34,C,3,Benign,Multiple equal density masses with circumscribed margin,mass,1,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,7,1,GE,,True,mass,pool
+P68_L_DM_MLO,images/low_energy/P68_L_DM_MLO.jpg,P68,L,MLO,34,C,3,Benign,Multiple equal density masses with circumscribed margin,mass,1,True,False,1,Multiple,Equal,Round-Oval,Circumscribed-Obscured,False,3,1,GE,,True,mass,pool
+P69_L_DM_CC,images/low_energy/P69_L_DM_CC.jpg,P69,L,CC,60,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,1,2,Hologic,,True,other,pool
+P69_L_DM_MLO,images/low_energy/P69_L_DM_MLO.jpg,P69,L,MLO,60,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,0,2,Hologic,,True,other,pool
+P70_L_DM_CC,images/low_energy/P70_L_DM_CC.jpg,P70,L,CC,41,D,4,Malignant,Clusters of pleomorphic microcalcification,calcification,1,False,False,,,,,,False,5,1,GE,,True,other,pool
+P72_L_DM_CC,images/low_energy/P72_L_DM_CC.jpg,P72,L,CC,67,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P72_R_DM_CC,images/low_energy/P72_R_DM_CC.jpg,P72,R,CC,67,B,5,Malignant,Two high density masses with speculated margin,mass,1,True,False,1,Multiple,High,Irregular,Speculated,False,2,1,GE,,True,mass,pool
+P73_L_DM_CC,images/low_energy/P73_L_DM_CC.jpg,P73,L,CC,56,B,2,Benign,Prominent duct system,,0,False,False,,,,,,False,2,1,GE,,True,other,pool
+P73_L_DM_MLO,images/low_energy/P73_L_DM_MLO.jpg,P73,L,MLO,56,B,2,Benign,Prominent duct system,,0,False,False,,,,,,False,1,1,GE,,True,other,pool
+P73_R_DM_CC,images/low_energy/P73_R_DM_CC.jpg,P73,R,CC,56,B,3$2,Benign,Asymmetrical increased density with prominent duct system$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,4,1,GE,,True,other,pool
+P73_R_DM_MLO,images/low_energy/P73_R_DM_MLO.jpg,P73,R,MLO,56,B,3$2,Benign,Asymmetrical increased density with prominent duct system$Benign macrocalcification,calcification;asymmetry,2,False,False,,,,,,False,4,1,GE,,True,other,pool
+P77_L_DM_MLO,images/low_energy/P77_L_DM_MLO.jpg,P77,L,MLO,41,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P77_R_DM_CC,images/low_energy/P77_R_DM_CC.jpg,P77,R,CC,41,C,3,Benign,Equal density lobulated mass with partially obscured margin,mass,1,True,False,1,Single,Equal,Oval,Partially obscured lobulated,False,1,1,GE,,True,mass,pool
+P78_L_DM_CC,images/low_energy/P78_L_DM_CC.jpg,P78,L,CC,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P79_L_DM_CC,images/low_energy/P79_L_DM_CC.jpg,P79,L,CC,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P79_L_DM_MLO,images/low_energy/P79_L_DM_MLO.jpg,P79,L,MLO,53,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,normal,pool
+P8_L_DM_MLO,images/low_energy/P8_L_DM_MLO.jpg,P8,L,MLO,53,C,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P80_L_DM_CC,images/low_energy/P80_L_DM_CC.jpg,P80,L,CC,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P80_L_DM_MLO,images/low_energy/P80_L_DM_MLO.jpg,P80,L,MLO,50,,2,Benign,Edema and postoperative scar,postoperative,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P80_R_DM_MLO,images/low_energy/P80_R_DM_MLO.jpg,P80,R,MLO,50,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P83_L_DM_CC,images/low_energy/P83_L_DM_CC.jpg,P83,L,CC,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,2,1,GE,,True,other,pool
+P83_L_DM_MLO,images/low_energy/P83_L_DM_MLO.jpg,P83,L,MLO,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,3,1,GE,,True,other,pool
+P83_R_DM_CC,images/low_energy/P83_R_DM_CC.jpg,P83,R,CC,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P83_R_DM_MLO,images/low_energy/P83_R_DM_MLO.jpg,P83,R,MLO,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P84_L_DM_CC,images/low_energy/P84_L_DM_CC.jpg,P84,L,CC,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,2,1,GE,,True,other,pool
+P84_L_DM_MLO,images/low_energy/P84_L_DM_MLO.jpg,P84,L,MLO,61,B,4,Malignant,Architectural distortion with overlying macrocalcification  and edema pattern,calcification;asymmetry;distortion,3,False,False,,,,,,False,2,1,GE,,True,other,pool
+P84_R_DM_CC,images/low_energy/P84_R_DM_CC.jpg,P84,R,CC,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P84_R_DM_MLO,images/low_energy/P84_R_DM_MLO.jpg,P84,R,MLO,61,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P88_L_DM_CC,images/low_energy/P88_L_DM_CC.jpg,P88,L,CC,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P88_L_DM_MLO,images/low_energy/P88_L_DM_MLO.jpg,P88,L,MLO,29,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,other,pool
+P88_R_DM_CC,images/low_energy/P88_R_DM_CC.jpg,P88,R,CC,29,C,3,Benign,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,3,1,GE,,True,other,pool
+P88_R_DM_MLO,images/low_energy/P88_R_DM_MLO.jpg,P88,R,MLO,29,C,3,Benign,Focal asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,1,GE,,True,other,pool
+P89_L_DM_CC,images/low_energy/P89_L_DM_CC.jpg,P89,L,CC,64,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P89_L_DM_MLO,images/low_energy/P89_L_DM_MLO.jpg,P89,L,MLO,64,B,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P89_R_DM_CC,images/low_energy/P89_R_DM_CC.jpg,P89,R,CC,64,B,5,Malignant,High density irregular mass with indistinct margin and overlying microcalcification and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,3,1,GE,,True,mass,pool
+P89_R_DM_MLO,images/low_energy/P89_R_DM_MLO.jpg,P89,R,MLO,64,B,5,Malignant,High density irregular mass with indistinct margin and overlying microcalcification and edema pattern,mass;calcification;asymmetry,3,True,False,1,Multiple,High with overlying microcalcification,Irregular,Indistinct,False,3,1,GE,,True,mass,pool
+P94_L_DM_CC,images/low_energy/P94_L_DM_CC.jpg,P94,L,CC,45,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,0,2,Hologic,,True,mass,pool
+P94_L_DM_MLO,images/low_energy/P94_L_DM_MLO.jpg,P94,L,MLO,45,B,2,Benign,IMLN,mass,1,True,False,1,Single,IMLN,Round,Circumscribed,True,1,2,Hologic,,True,mass,pool
+P94_R_DM_CC,images/low_energy/P94_R_DM_CC.jpg,P94,R,CC,45,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,2,Hologic,,True,mass,pool
+P94_R_DM_MLO,images/low_energy/P94_R_DM_MLO.jpg,P94,R,MLO,45,B,3,Malignant,Asymmetrical increased density,asymmetry,1,False,False,,,,,,False,1,2,Hologic,,True,mass,pool
+P95_L_DM_CC,images/low_energy/P95_L_DM_CC.jpg,P95,L,CC,43,C,5,Malignant,High density mass with speculated margin and nipple retraction,mass,1,True,False,1,Single,High,Irregular,Speculated,False,3,1,GE,,True,mass,pool
+P95_R_DM_MLO,images/low_energy/P95_R_DM_MLO.jpg,P95,R,MLO,43,C,1,Normal,Normal,,0,False,True,0,,,,,False,0,1,GE,,True,mass,pool
+P96_L_DM_CC,images/low_energy/P96_L_DM_CC.jpg,P96,L,CC,63,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,5,1,GE,,True,other,pool
+P96_L_DM_MLO,images/low_energy/P96_L_DM_MLO.jpg,P96,L,MLO,63,B,2,Benign,Benign macrocalcification,calcification,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P96_R_DM_CC,images/low_energy/P96_R_DM_CC.jpg,P96,R,CC,63,B,4,Malignant,Global asymmetrial increased density and edema pattern,asymmetry,1,False,False,,,,,,False,2,1,GE,,True,other,pool
+P96_R_DM_MLO,images/low_energy/P96_R_DM_MLO.jpg,P96,R,MLO,63,B,4,Malignant,High density mass with indistinct margin and edema pattern,asymmetry,1,False,False,,,,,,False,3,1,GE,,True,other,pool

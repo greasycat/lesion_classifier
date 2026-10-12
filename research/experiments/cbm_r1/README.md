@@ -88,6 +88,214 @@ Scripts: `scripts/cbm/prep_cbm.py` (frames, A1 candidates), `train_cbm.py`, `eva
 - It does not touch the small-mass failure. That sits in A1's candidate generation: only 0.23 of masses <= 5 mm reach
   A1's top 5. Any text or verification layer on A1 inherits it.
 
+## Option 1: an LLM writes the report from the concepts (`scripts/cbm/verbalize.py`, no training)
+
+**Setup.**
+- A text-only LLM gets the CBM's structured output for the region it chose: listed shapes and margins with probabilities,
+  radius, malignancy probability, and the top-3 contributions. It sees no image.
+- It writes Findings + Impression (at most 120 words) under fixed rules:
+  - most likely shape and margin first, with probabilities;
+  - malignancy exactly as given, plus the features that moved it most;
+  - impression word fixed by probability bin: likely benign < 0.30 <= indeterminate <= 0.70 < suspicious;
+  - nothing outside the input (no BI-RADS category, recommendation, calcifications, density, history, diagnosis).
+- Greedy decoding, vLLM.
+- Writers:
+  - main: Qwen3-30B-A3B-Instruct-2507 (AWQ 4-bit);
+  - second: Qwen3-VL-8B-Instruct, used as text-only.
+
+**Checks (rule-based, so the checker is not another LLM).**
+- *Grounding:* first-named shape and margin = the input's top; the malignancy number and radius appear; the impression
+  uses the right bin; the top contributing feature is named; no descriptor outside the input; no forbidden term.
+- *Counterfactual sensitivity:* each image is re-written three times with perturbed concepts. Malignancy is recomputed
+  with the same head, so every input stays self-consistent:
+  - swap the top-2 margins;
+  - swap the top-2 shapes;
+  - flip the case benign-looking <-> suspicious.
+- The text must follow the change.
+- One checker fix after the first run: shapes are now listed by probability, so architectural distortion can be the
+  top shape. Before the fix, 9 correct reports were scored as failures.
+
+| | Qwen3-30B-A3B | Qwen3-VL-8B (text) |
+|---|---|---|
+| reports passing every check (348) | **0.977** | 0.796 |
+| shape named first correctly | 0.989 | 0.894 |
+| margin named first correctly | 1.000 | 0.971 |
+| malignancy number / radius stated correctly | 1.000 / 1.000 | 1.000 / 1.000 |
+| impression bin correct | 0.989 | 0.922 |
+| any unsupported descriptor or forbidden term | 0 | 1 (one "circumscribed") |
+| median words | 58 | 38 |
+| text follows margin swap / shape swap / flip | 0.994 / 0.982 / 1.000 | 0.991 / 0.933 / 1.000 |
+| perturbed report passes every check | 0.957 / 0.972 / 1.000 | 0.829 / 0.869 / 1.000 |
+| unchanged text after a change in input | 0 | 0 |
+
+**Results.**
+- **Fluent text and the guarantee can coexist, given a strong enough writer and a checker.**
+  - The 30B writer never invented a finding, category or recommendation.
+  - It stated every number correctly.
+  - It moved with every perturbation.
+- **Its 8 failures are the two places where wording needs judgement.**
+  - 4 reports called probabilities of 0.305-0.334 "likely benign" (the boundary is 0.30).
+  - 4 led with the second-listed shape when architectural distortion was the top one.
+- **The 8B writer fails 20 % of reports.**
+  - It often names the second shape first.
+  - It calls 0.60-0.64 "suspicious".
+- So the writer must be checked per report, not assumed faithful. The template stays the fallback when a check fails.
+- **The LLM only rewrites; it adds no information.** Faithfulness comes from the bottleneck plus the check; the LLM is
+  there for readability. Faithful text plus fluency costs one 30B forward pass per report and a regex checker.
+
+Example (30B, image 0):
+> Findings: A mass is identified with a most likely shape of round (48% probability) and a second option of irregular
+> (18% probability). The margin is most likely ill-defined (55% probability), with a secondary possibility of obscured
+> (33% probability). The estimated radius is 8.4 mm.
+> Impression: Indeterminate (malignancy probability 0.42). The likelihood was increased by size and ill-defined
+> margin, and decreased by obscured margin.
+
+Files: `verbalize_<model>.json` (aggregates), `verbalize_<model>.csv` (every report, original and perturbed, with its checks).
+
+## External validation: CDD-CESM low-energy (digital) mammograms (`scripts/cbm/eval_external.py`)
+
+**Data.**
+- CDD-CESM low-energy images (TCIA, CC BY 4.0), Cairo; GE Senographe Essential and Hologic. Never used in training.
+- TCIA's Aspera package still fails (HTTP 500), so the 1,003 JPEGs came from a Kaggle mirror (`hanaraafatt/cdd-cesm`).
+  All 1,003 match the MD5s in the package's own `CDD-CESM.sums`, and the names match TCIA's annotation file exactly.
+  Provenance: `<cdd>/images/low_energy.meta.toml`.
+- Spacing is inferred from the machine code:
+  - code 1: 0.1 mm (largest frame 2394 x 3062, the GE Essential native size);
+  - code 2: 0.065 mm (Hologic, up to 4096 rows);
+  - most images are cropped, not resized.
+- Hand-drawn regions carry no class, so regions of equivalent radius 2-30 mm count as masses.
+- Labels are per image (BI-RADS 2013 shape and margin, pathology or follow-up).
+- Images:
+  - **all**: 287 mass images, 148 patients; a hit on any region counts;
+  - **clean**: 104 images labelled "single mass" with exactly one region. Only here does a label belong to one region.
+- **Everything is fixed on CBIS:** models, task head, re-rank weight and scales. Nothing is tuned on CDD.
+
+**Results.**
+
+| | CDD all (287) | CDD clean (104) | CBIS Mass-Test (348) |
+|---|---|---|---|
+| A1 top-1 hit | 0.596 | 0.500 | 0.376 |
+| re-ranked by mass-present | **0.679** (+0.084 [+0.030, +0.137]) | **0.596** (+0.096 [+0.019, +0.184]) | 0.511 (+0.135) |
+| ceiling (mass in A1 top 5) | 0.822 | 0.702 | 0.609 |
+
+Concepts on the clean subset (lesion-centred):
+- Shape AUROC: irregular 0.86, oval 0.69, round 0.60.
+- Margin AUROC: spiculated **0.93**, circumscribed **0.90**, obscured 0.70, microlobulated 0.68, ill-defined (CDD "indistinct") 0.58.
+- Top-1 shape:
+  - among the 4 CBIS shapes it is 0.17, because the model answers "lobulated" for 66 % of masses and CDD (BI-RADS 2013) has no lobulated class;
+  - among round/oval/irregular it is 0.52 (always-irregular 0.375).
+- Top-1 margin: 0.44 (always-circumscribed 0.35).
+- Size: r = 0.61. The predicted radius is about 0.67 x the hand-drawn region, which is often a loose ellipse.
+
+Malignancy, lesion-centred, clean subset (104 masses, 44 malignant):
+
+| | AUROC |
+|---|---|
+| CBM (head fitted on CBIS true concepts) | **0.866** [0.764, 0.943] |
+| black box | 0.804 [0.692, 0.901] |
+| CDD's true descriptors swapped in (same CBIS head) | 0.960 [0.909, 0.991] |
+
+- Black box minus CBM: -0.063 [-0.142, +0.010].
+- End to end on all 287 images (region chosen by re-rank, then concepts, then head): AUROC 0.650 [0.571, 0.724]. It is
+  0.723 when the chosen region is a labelled region. Labels are per image, and 112 images hold several masses with one label.
+
+**What this says.**
+- **The parts that matter transfer to digital mammograms from another country and scanner.**
+  - The mass-present re-rank still beats A1 by about 0.08-0.10.
+  - Spiculated and circumscribed margins and irregular shape keep AUROC 0.86-0.93.
+  - Malignancy from concepts holds: 0.87, against 0.83 on CBIS.
+- **The bottleneck held up better than the black box out of domain** (0.87 vs 0.80; the CI just includes 0). On CBIS
+  the two were level. This is the robustness argument for concept bottlenecks, but one dataset of 104 masses is not enough to claim it.
+- **Vocabulary drift is the main concept failure, not vision.** The model's "lobulated" answers are wrong by definition
+  under BI-RADS 2013. Any external use needs a mapping to the target lexicon (lobulated -> oval is the usual 2013 mapping).
+- **Swapping in the readers' descriptors gives 0.96.** The concept head is not the bottleneck on CDD; concept accuracy
+  is. This is also a warning: CDD descriptors were assigned by readers who may have known the outcome, so this ceiling is optimistic.
+- **End to end is weaker (0.65)** because of per-image labels on multi-mass images, not only the model. The clean-subset
+  numbers are the fair ones.
+
+**Caveats.**
+- The spacing is inferred, not read from DICOM.
+- Low-energy CESM images are close to, but not the same as, standard FFDM.
+- Some benign labels come from follow-up, not biopsy.
+- Region classes are inferred from size, and size truth comes from loose hand-drawn outlines.
+- The clean subset is small (104 images, 61 patients), and its CIs are wide.
+
+Files: `external_cdd.json`, `external_cdd_per_image.csv`.
+
+## External validation 2: TOMPEI-CMMD (CMMD full-field digital, MLO) (`prep_tompei.py`, `eval_external.py --dataset tompei`)
+
+**Data.**
+- TOMPEI-CMMD (TCIA analysis result v1, 2025, CC BY 4.0) on the local CMMD DICOMs: GE Senographe DS, China, 0.094 mm.
+- Downloaded: the 4.8 MB annotation zip (1,385 JSON polygon files, MLO only) and the clinical sheet, into `/data/1TB/breasts/tompei-cmmd/`.
+- **Matching annotations to local images.** TOMPEI drew on its own re-release of CMMD, with some left/right corrections.
+  - Default: the local MLO image of the stated side, as-is, if 95 % of the polygon pixels fall inside the breast.
+    This holds for 1,367 / 1,385 files.
+  - 4 needed the other side or a mirror. 14 were dropped.
+  - Four overlays checked by eye sit on visible masses.
+  - Picking the best-scoring of all placements does not work: MLO masses usually lie where both the image and its mirror are breast.
+- **Labels are per breast.** Shape irregular / round-oval / lobular / polygonal; polygonal has no CBIS term and is unscored.
+  Margin indistinct (= ill-defined), microlobulated, spiculated, circumscribed, obscured. Pathology from CMMD biopsy.
+- Images:
+  - 997 lesion images with a mass-like polygon (mass, fibroadenoma, lipoma) of 2-30 mm radius;
+  - **clean** 951: one polygon and no second mass in the sheet;
+  - plus 1,051 normal breasts.
+- Heavily malignant: 832 of 951 clean masses.
+- Everything fixed on CBIS, as for CDD.
+
+**Results, next to CDD and CBIS.**
+
+| | TOMPEI clean (951) | CDD clean (104) | CBIS Mass-Test |
+|---|---|---|---|
+| A1 top-1 hit | 0.452 | 0.500 | 0.376 |
+| re-ranked by mass-present | **0.521** (+0.068 [+0.033, +0.103]) | 0.596 (+0.096) | 0.511 (+0.135) |
+| ceiling (mass in A1 top 5) | 0.868 | 0.702 | 0.609 |
+| shape AUROC: irregular / oval / round / lobulated | 0.63 / 0.68 / 0.63 / 0.63 | 0.86 / 0.69 / 0.60 / - | 0.87 / 0.71 / 0.65 / 0.77 |
+| margin AUROC: spiculated / circumscribed / ill-defined / microlobulated | 0.80 / 0.76 / 0.64 / 0.59 | 0.93 / 0.90 / 0.58 / 0.68 | 0.89 / 0.85 / 0.71 / 0.61 |
+| shape top-1 (majority) | 0.29 (0.45) | 0.17 (0.38) | 0.50 (0.35) |
+| margin top-1 (majority) | **0.33 (0.55)** | 0.44 (0.35) | 0.52 (0.33) |
+| size r (log) | 0.39 | 0.61 | 0.77 |
+| malignancy AUROC, CBM | **0.755** [0.705, 0.804] | 0.866 | 0.826 |
+| malignancy AUROC, black box | 0.739 [0.685, 0.788] | 0.804 | 0.819 |
+| readers' descriptors through the same head | 0.859 | 0.960 | 0.826 |
+
+- Black box minus CBM: -0.017 [-0.056, +0.022].
+- End to end over all 997 lesion images: AUROC 0.636 [0.593, 0.680], and 0.815 when the chosen region is the lesion.
+- Mass vs normal breast (997 vs 1,051, image score = best candidate):
+  - A1 0.670 [0.648, 0.693];
+  - CBM re-rank score 0.675;
+  - difference +0.005 [-0.022, +0.033], i.e. no gain.
+
+**What this says.**
+- **What transfers to a third, genuinely FFDM dataset:**
+  - the mass-present re-rank (+0.07 over A1, CI clear of 0);
+  - spiculated and circumscribed AUROC (0.80 / 0.76);
+  - malignancy from concepts, at or above the black box.
+- The CBM >= black box ordering now holds on all three test sets (CBIS +0.006, CDD +0.063, TOMPEI +0.017). Each external
+  CI includes 0, so this is a consistent tendency, not a shown effect.
+- **What does not transfer: the concept decisions.**
+  - The model answers "lobulated" for 77 % and "circumscribed" for 50 % of TOMPEI masses.
+  - So top-1 shape and margin fall *below* always guessing the commonest answer (margin 0.33 vs 0.55).
+  - The ranking information is partly kept (AUROCs 0.59-0.80), but the probabilities are miscalibrated under the domain shift.
+  - The template and LLM reports print these top-1 words, so on this dataset **the text would be confidently wrong about
+    descriptors** even while the malignancy ranking stays useful.
+  - Faithful-to-the-model is not correct-about-the-image. A deployment needs per-site concept recalibration (threshold or
+    prior shift fitted on a small labelled target set), and the report should carry the concept probabilities, not only the top word.
+- **Readers differ.** TOMPEI calls 55 % of masses "indistinct", CBIS 32 %, CDD 14 %. Part of the "error" is lexicon
+  use, not vision. That is also why the readers' descriptors through the CBIS head give 0.86 here, not 0.96.
+- **Detection of mass vs normal does not improve.** Both are near 0.67. The re-rank picks the right place among candidates
+  but cannot say whether a breast has a mass. It was never trained against normal breasts: its negatives are A1 false
+  positives in mass-bearing CBIS images.
+
+**Caveats.**
+- Descriptors are per breast and MLO only.
+- 140 "invisible" malignant breasts are excluded by TOMPEI.
+- The malignancy AUROC rests on 119 benign masses.
+- Alignment assumes TOMPEI reused CMMD pixels for the as-is files (supported by the overlays and by A1 hitting the
+  polygons as often as on CDD, not proven per file).
+- Spacing is the CMMD paper value; the DICOMs carry no PixelSpacing.
+
+Files: `external_tompei.json`, `external_tompei_per_image.csv`; matching table `<tompei>/derived_match.csv`.
+
 ## Caveats
 - One seed and one backbone. Checkpoints were chosen on validation and evaluated once on test.
   - The black box peaked early (epoch 3, val malignancy 0.81) and its selection metric mixes in present AUROC.

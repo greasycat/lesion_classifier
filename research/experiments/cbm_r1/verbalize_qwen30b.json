@@ -1,0 +1,42 @@
+{
+ "model": "cyankiwi/Qwen3-30B-A3B-Instruct-2507-AWQ-4bit",
+ "n_images": 348,
+ "grounding_original": {
+  "all_ok": 0.9770114942528736,
+  "shape_first_ok": 0.9885057471264368,
+  "margin_first_ok": 1.0,
+  "malig_stated": 1.0,
+  "radius_ok": 1.0,
+  "category_ok": 0.9885057471264368,
+  "top_feature_named": 1.0,
+  "no_unsupported_descriptor": 1.0,
+  "no_forbidden": 1.0
+ },
+ "words_median": 58.0,
+ "unsupported_counts": {},
+ "forbidden_counts": {},
+ "counterfactual_sensitivity": {
+  "margin": {
+   "n_where_input_changed": 346,
+   "text_follows": 0.9942196531791907,
+   "malig_updated": 1.0,
+   "all_ok": 0.9566473988439307,
+   "text_identical_to_original": 0.0
+  },
+  "shape": {
+   "n_where_input_changed": 327,
+   "text_follows": 0.981651376146789,
+   "malig_updated": 1.0,
+   "all_ok": 0.9724770642201835,
+   "text_identical_to_original": 0.0
+  },
+  "flip": {
+   "n_where_input_changed": 348,
+   "text_follows": 1.0,
+   "malig_updated": 1.0,
+   "all_ok": 1.0,
+   "text_identical_to_original": 0.0
+  }
+ },
+ "all_ok_any_input": 0.9770114942528736
+}

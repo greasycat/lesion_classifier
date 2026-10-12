@@ -1,6 +1,6 @@
 purpose     = "T-CDD: test-patient half of CDD-CESM low-energy; mass (1) vs normal (0) in tcdd_label"
 expectation = "never fitted on; rows with empty tcdd_label are not scored"
-created     = 2026-10-04
+created     = 2026-10-11
 produced_by = "scripts/prep/cdd_cesm.py"
 seed        = 0
 source      = "Radiology-manual-annotations.xlsx (TCIA CDD-CESM v1)"
