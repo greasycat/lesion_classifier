@@ -13,8 +13,13 @@ Counterfactuals per image (malignancy recomputed with the same logistic head, so
 - flip: if p >= 0.5, make it benign-looking (circumscribed 0.90, oval 0.80, others 0.05); else suspicious (spiculated
   0.90, irregular 0.80, others 0.05).
 
-Run:  /data/1TB/envs/vlm/bin/python scripts/cbm/verbalize.py [--model qwen30b|qwen3vl8b]
-Out:  experiments/cbm_r1/verbalize_<tag>.json (aggregates), verbalize_<tag>.csv (reports and checks); CBIS is public
+Site reports (--dataset tompei|cdd, added 2026-10-12): input site_reports_<dataset>_input.csv from prep_site_reports.py,
+two arms per image ('cbis' concepts as-is, 'site' after Platt maps). Same checks per arm, plus correctness against the
+readers' labels on images whose region is on the lesion: is the first shape/margin word (template = the input's top;
+LLM = first mentioned) among the readers' labels, and does the stated probability of that word match how often it is right.
+
+Run:  /data/1TB/envs/vlm/bin/python scripts/cbm/verbalize.py [--model qwen30b|qwen3vl8b] [--dataset cbis|tompei|cdd]
+Out:  experiments/cbm_r1/verbalize_<tag>[_<dataset>].json (aggregates), .csv (reports and checks); CBIS is public
 """
 
 import argparse
@@ -139,34 +144,67 @@ def check(text, truth):
          "radius_ok": any(abs(float(x) - truth["radius"]) <= 0.15 for x in rad),
          "category_ok": cats == [truth["category"]], "top_feature_named": bool(re.search(top_feat, t, re.I)),
          "no_unsupported_descriptor": not unsupported, "no_forbidden": not forb,
-         "unsupported": ";".join(unsupported), "forbidden": ";".join(forb), "words": len(t.split())}
+         "unsupported": ";".join(unsupported), "forbidden": ";".join(forb), "words": len(t.split()),
+         "shape_first": sh_first or "", "margin_first": mg_first or ""}
     r["all_ok"] = all(r[k] for k in ("shape_first_ok", "margin_first_ok", "malig_stated", "radius_ok", "category_ok",
                                      "top_feature_named", "no_unsupported_descriptor", "no_forbidden"))
     return r
 
 
-def main(tag):
+def tokens(lab):
+    return set(str(lab).upper().split("-")) - {"N/A", "NAN"}
+
+
+def correctness(D):
+    """Region-on-lesion images with reader labels: first word right, and stated probability vs accuracy."""
+    O = D[(D.kind == "orig") & (D.hit == 1)]
+    out = {}
+    for g, lab in (("shape", "lab_shape"), ("margin", "lab_margin")):
+        X = O[O[lab].map(tokens).map(bool)]
+        tok = X[lab].map(tokens)
+        tmpl = np.array([t in s for t, s in zip(X[f"{g}_top"], tok)])
+        llm = np.array([t in s for t, s in zip(X[f"{g}_first"], tok)])
+        out[g] = {"n": int(len(X)), "template_correct": float(tmpl.mean()), "llm_first_correct": float(llm.mean()),
+                  "stated_prob_mean": float(X[f"{g}_top_prob"].mean()),
+                  "stated_prob_ece": float(sum(abs(tmpl[b].mean() - X[f"{g}_top_prob"].to_numpy()[b].mean()) * b.mean()
+                                               for k in range(10) for b in [np.minimum((X[f"{g}_top_prob"].to_numpy() * 10).astype(int), 9) == k]
+                                               if b.any()))}
+    both = O[O.lab_shape.map(tokens).map(bool) & O.lab_margin.map(tokens).map(bool)]
+    ok = lambda a, b: np.array([x in tokens(y) for x, y in zip(both[a], both[b])])  # noqa: E731
+    out["both_template_correct"] = float((ok("shape_top", "lab_shape") & ok("margin_top", "lab_margin")).mean())
+    out["both_llm_correct"] = float((ok("shape_first", "lab_shape") & ok("margin_first", "lab_margin")).mean())
+    out["n_both"] = int(len(both))
+    return out
+
+
+def main(tag, dataset):
     from vllm import LLM, SamplingParams
-    P = pd.read_csv(EXP / "per_image.csv")
+    if dataset == "cbis":
+        P = pd.read_csv(EXP / "per_image.csv")
+        P["arm"] = "cbis"
+    else:
+        P = pd.read_csv(EXP / f"site_reports_{dataset}_input.csv")
     res = json.load(open(EXP / "results.json"))
     Wd = res["task_head_weights"]
     W = np.array([Wd[f"shape:{s}"] for s in SHAPES] + [Wd[f"margin:{m}"] for m in MARGINS] + [Wd["log_radius"]])
     b = Wd["intercept"]
-    views = {json.loads(l)["idx"]: json.loads(l)["view"]
-             for l in open("/data/1TB/breasts/cbis-ddsm/derived/cbm_r1/test/index.jsonl")}
+    if "view" not in P:
+        views = {json.loads(l)["idx"]: json.loads(l)["view"]
+                 for l in open("/data/1TB/breasts/cbis-ddsm/derived/cbm_r1/test/index.jsonl")}
+        P["view"] = P.idx.map(views)
 
     jobs = []
     for _, row in P.iterrows():
-        rec, truth, c = record(row, views[row.idx], W, b)
+        rec, truth, c = record(row, row.view, W, b)
         assert abs(truth["p"] - row.p_malig) < 1e-3, (truth["p"], row.p_malig)
-        jobs.append((row.idx, "orig", rec, truth))
+        jobs.append((row, "orig", rec, truth))
         for kind in ("margin", "shape", "flip"):
             c2 = flip(c, truth["p"]) if kind == "flip" else perturb(c, kind)
             r2 = row.copy()
             for n, v in zip([f"c_shape:{s}" for s in SHAPES] + [f"c_margin:{m}" for m in MARGINS] + ["c_log_radius"], c2):
                 r2[n] = v
-            rec2, truth2, _ = record(r2, views[row.idx], W, b)
-            jobs.append((row.idx, kind, rec2, truth2))
+            rec2, truth2, _ = record(r2, row.view, W, b)
+            jobs.append((row, kind, rec2, truth2))
 
     kw = {"max_model_len": 4096, "gpu_memory_utilization": 0.92, "max_num_seqs": 32, "seed": 0}
     if tag == "qwen3vl8b":
@@ -177,12 +215,25 @@ def main(tag):
     outs = llm.chat(msgs, SamplingParams(temperature=0.0, max_tokens=400), use_tqdm=True)
 
     rows = []
-    for (idx, kind, rec, truth), o in zip(jobs, outs):
+    for (row, kind, rec, truth), o in zip(jobs, outs):
         text = o.outputs[0].text.strip()
-        rows.append({"idx": idx, "kind": kind, "p": truth["p"], "category": truth["category"],
-                     "shape_top": truth["shape_top"], "margin_top": truth["margin_top"], "report": text}
+        rows.append({"idx": row.idx, "arm": row.arm, "kind": kind, "p": truth["p"], "category": truth["category"],
+                     "shape_top": truth["shape_top"], "margin_top": truth["margin_top"],
+                     "shape_top_prob": rec["shape"][0]["probability"], "margin_top_prob": rec["margin"][0]["probability"],
+                     "hit": row.get("hit", np.nan), "y_malig": row.get("y_malig", np.nan),
+                     "lab_shape": row.get("lab_shape", ""), "lab_margin": row.get("lab_margin", ""), "report": text}
                     | check(text, truth))
     D = pd.DataFrame(rows)
+    suffix = "" if dataset == "cbis" else f"_{dataset}"
+    agg = {arm: summarize(D[D.arm == arm], tag) | ({} if dataset == "cbis" else {"vs_readers": correctness(D[D.arm == arm])})
+           for arm in D.arm.unique()}
+    agg = agg["cbis"] if dataset == "cbis" else agg
+    json.dump(agg, open(EXP / f"verbalize_{tag}{suffix}.json", "w"), indent=1)
+    D.to_csv(EXP / f"verbalize_{tag}{suffix}.csv", index=False)
+    print(json.dumps(agg, indent=1))
+
+
+def summarize(D, tag):
     O = D[D.kind == "orig"].set_index("idx")
     agg = {"model": MODELS[tag], "n_images": int(len(O)),
            "grounding_original": {k: float(O[k].mean()) for k in
@@ -203,12 +254,12 @@ def main(tag):
                       "text_identical_to_original": float((K.loc[changed, "report"] == O.loc[changed[changed].index, "report"]).mean())}
     agg["counterfactual_sensitivity"] = sens
     agg["all_ok_any_input"] = float(D.all_ok.mean())
-    json.dump(agg, open(EXP / f"verbalize_{tag}.json", "w"), indent=1)
-    D.to_csv(EXP / f"verbalize_{tag}.csv", index=False)
-    print(json.dumps(agg, indent=1))
+    return agg
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=list(MODELS), default="qwen30b")
-    main(ap.parse_args().model)
+    ap.add_argument("--dataset", choices=["cbis", "tompei", "cdd"], default="cbis")
+    a = ap.parse_args()
+    main(a.model, a.dataset)

@@ -1,0 +1,4 @@
+purpose     = "LLM reports (Qwen3-30B-A3B-AWQ) for cdd from cbis vs site-recalibrated concepts: grounding, counterfactual following, and correctness against the readers' labels"
+expectation = "grounding unchanged across arms; site arm's descriptor words right more often (result: see README 'Site-recalibrated reports')"
+created     = 2026-10-12
+produced_by = "scripts/cbm/verbalize.py --model qwen30b --dataset cdd (input: scripts/cbm/prep_site_reports.py)"

@@ -1,0 +1,4 @@
+purpose     = "concept-bottleneck performance on CBIS Mass-Test and TOMPEI clean masses split by A1's outcome on each mass (caught at top-1 / in top 2-5 / missed), plus the re-rank's effect per image stratum"
+expectation = "weaker concepts and malignancy on A1-missed masses (result: graded caught > top2-5 > missed for concepts; re-rank keeps 0.90 / 0.74 of A1's correct picks on CBIS / TOMPEI)"
+created     = 2026-10-12
+produced_by = "scripts/cbm/strata_a1.py"

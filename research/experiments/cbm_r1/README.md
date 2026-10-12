@@ -360,6 +360,183 @@ Question: can a small labelled sample from a new site fix the top shape and marg
 
 Files: `recal_tompei.json`, `recal_cdd.json`.
 
+## Site-recalibrated reports (`prep_site_reports.py`, `verbalize.py --dataset tompei|cdd`, no training)
+Question: do the reports get the descriptors right once the concepts are recalibrated, and does the LLM stay faithful?
+
+**Setup.**
+- One patient halving per site (seed 0). Platt maps are fitted on the lesion-centred crops of the calibration half.
+- Reports are written for the test half's clean images, from the region the CBIS re-rank picks. Each image gets two
+  arms with the same region:
+  - **cbis**: concepts as-is.
+  - **site**: Platt-mapped shape and margin probabilities.
+- Malignancy in both arms = the fixed CBIS head on that arm's concepts, so each report input is self-consistent.
+- Writer: Qwen3-30B-A3B-AWQ, same prompt and checks as option 1, plus the three counterfactuals.
+- Correctness against the readers is scored only where the region is on the lesion:
+  - **first word**: is the first shape (margin) word in the report among the readers' labels?
+  - **stated-probability ECE**: does the probability printed for that word match how often it is right?
+- Differences are paired over images; CIs are 2,000 patient-bootstrap replicates.
+
+**TOMPEI (477 test images; 238 with the region on the lesion, 181 with both labels scorable; LLM first word).**
+
+| | cbis | site | site - cbis |
+|---|---|---|---|
+| Shape word right | 0.38 | 0.51 | +0.14 [0.03, 0.24] |
+| Margin word right | 0.40 | 0.51 | +0.11 [0.03, 0.18] |
+| Both words right | 0.17 | **0.30** | +0.13 [0.04, 0.20] |
+| Stated-probability ECE, shape / margin | 0.25 / 0.24 | **0.06 / 0.13** | |
+| All grounding checks pass | 0.973 | 0.975 | |
+| Text follows margin / shape / flip counterfactual | 0.99 / 1.00 / 1.00 | 1.00 / 0.99 / 1.00 | |
+
+**CDD (57 test images; 35 with the region on the lesion; about 30 calibration patients).**
+
+| | cbis | site | site - cbis |
+|---|---|---|---|
+| Shape word right | 0.09 | 0.49 | +0.40 [0.24, 0.56] |
+| Margin word right | 0.40 | 0.49 | +0.09 [-0.03, 0.21] |
+| Both words right | 0.09 | **0.40** | +0.31 [0.14, 0.50] |
+| Stated-probability ECE, shape / margin | 0.59 / 0.27 | 0.16 / 0.21 | |
+| All grounding checks pass | 0.947 | 0.947 | |
+
+**Other checks.**
+- **Grounding is unchanged by recalibration.**
+  - There are no unsupported descriptors and no forbidden content in either arm on either site.
+  - The LLM's first word equals the input's top word in all but 1-3 reports, so correctness is set by the concepts,
+    not the writer.
+  - The remaining check failures are the impression word at bin edges (7-11 of 477 on TOMPEI).
+- **Example (TOMPEI; readers: irregular, spiculated).**
+  - cbis: "lobulated shape (0.57) and spiculated margin (0.54)".
+  - site: "most likely irregular (0.51) and has ill-defined margins (0.63), with a secondary possibility of spiculated (0.53)".
+  - The shape is fixed, but the margin prior shift towards TOMPEI's common "indistinct" demotes a correct
+    "spiculated". The probabilities are honest about the closeness; the top word alone is not.
+- **The malignancy probability is the next problem.** The CBIS head's impression bins are badly calibrated off-site:
+  - TOMPEI: 88 % of the test masses are malignant. Masses the report calls "likely benign" are 85 % malignant in the
+    cbis arm and 82 % in the site arm.
+  - Recalibrating the concepts moves 179 images out of "likely benign" (307 to 128), but it does not fix the bins.
+    The head's intercept encodes CBIS prevalence (about 40 % malignant).
+  - CDD (46 % malignant) is closer: "likely benign" is 41 % malignant (cbis) and 34 % (site).
+  - So the impression word needs its own per-site calibration (e.g. an intercept on the malignancy logit), and on a
+    high-prevalence population "likely benign" should not be printed from a CBIS-calibrated number.
+  - End-to-end malignancy AUROC over the test half is 0.60 (cbis) and 0.61 (site) on TOMPEI; 0.64 and 0.74 on CDD
+    (57 images).
+
+**What this says.**
+- With a per-site calibration fitted on tens to hundreds of patients, the descriptor words in the reports become right
+  about 1.7× (TOMPEI) to 4× (CDD) as often, and the printed probabilities become honest for shape (ECE 0.06 on TOMPEI).
+- The LLM writer adds no error of its own: grounding and counterfactual-following are the same in both arms.
+- Still, both words are right in under a third of TOMPEI reports. Recalibration fixes miscalibration, not
+  discrimination. The next lever is the concepts themselves, or the impression word's own calibration.
+
+Files: `site_reports_<dataset>_input.csv` (both arms' concepts per image), `verbalize_qwen30b_<dataset>.json` / `.csv`.
+
+## Split by what A1 did with the mass (`scripts/cbm/strata_a1.py`)
+Strata per mass: **caught** = A1's top-1 peak is on it; **top 2-5** = in A1's top 5 but not first; **missed** = not
+in A1's top 5. Lesion-centred crops; everything fixed on CBIS. Malignancy CIs: patient bootstrap.
+
+| | CBIS caught | CBIS top 2-5 | CBIS missed | TOMPEI caught | TOMPEI top 2-5 | TOMPEI missed |
+|---|---|---|---|---|---|---|
+| Masses | 131 | 90 | 144 | 430 | 395 | 126 |
+| Median radius (mm) | 6.9 | 7.3 | 5.3 | 10.8 | 10.9 | 7.4 |
+| CBIS subtlety (1-5, 5 = obvious) | 4.15 | 3.69 | 3.44 | - | - | - |
+| Malignant share | 0.45 | 0.42 | 0.35 | 0.87 | 0.87 | 0.89 |
+| Mean concept AUROC | 0.78 | 0.77 | 0.74 | 0.69 | 0.66 | 0.60 |
+| Shape / margin top-1 | 0.55 / 0.61 | 0.46 / 0.48 | 0.44 / 0.52 | 0.33 / 0.36 | 0.27 / 0.29 | 0.20 / 0.33 |
+| Both right | **0.40** | 0.24 | 0.24 | 0.12 | 0.14 | 0.09 |
+| Size r (log) | 0.73 | 0.72 | 0.74 | 0.38 | 0.34 | 0.30 |
+| Malignancy, CBM | 0.84 [0.76, 0.92] | 0.78 [0.67, 0.88] | 0.82 [0.74, 0.89] | 0.78 [0.71, 0.85] | 0.74 [0.66, 0.81] | 0.70 [0.55, 0.83] |
+| Malignancy, black box | 0.89 | 0.78 | 0.78 | 0.78 | 0.74 | 0.59 |
+| Malignancy, readers' descriptors | 0.85 | 0.77 | 0.84 | 0.87 | 0.85 | 0.84 |
+
+Re-rank, by image stratum (share of images whose re-ranked top-1 is on a mass):
+
+| | CBIS | TOMPEI |
+|---|---|---|
+| A1 caught: kept | 0.90 (131) | **0.74** (430) |
+| A1 top 2-5: rescued | 0.70 (81) | 0.44 (395) |
+| A1 missed | 0 (136) | 0 (126) |
+| Overall A1 -> re-rank | 0.38 -> 0.50 | 0.45 -> 0.52 |
+
+- **The masses A1 misses are smaller and subtler**: 5.3 vs 6.9 mm and subtlety 3.4 vs 4.2 on CBIS; 7.4 vs 10.8 mm on TOMPEI.
+  The concept model does worse on them too: concept AUROC 0.74 vs 0.78 on CBIS and 0.60 vs 0.69 on TOMPEI; on CBIS
+  "both right" is 0.24 vs 0.40. So the two models find the same masses hard.
+- **Malignancy degrades less than the concepts.** The CBM stays at 0.82 on CBIS-missed masses and 0.70 on TOMPEI-missed.
+  The black box falls further on the hard strata (CBIS 0.89 -> 0.78; TOMPEI 0.78 -> 0.59). The strata CIs overlap, so
+  this is a hint, not a result.
+- **On TOMPEI the re-rank throws away a quarter of A1's correct top picks** (keeps 0.74, vs 0.90 on CBIS).
+  - The net +0.07 is 175 rescues minus 110 losses.
+  - The re-rank weight (alpha = 20, set on CBIS) all but ignores A1's score. On a digital site where A1 is better
+    (top-1 0.45 vs 0.38), that discards information.
+  - Giving A1's score more weight is the obvious fix. Choosing that weight on TOMPEI would be site tuning, not
+    external validation.
+- The missed stratum (39 % of CBIS masses, 13 % of TOMPEI) is lost before the concept model sees it. Its concept
+  and malignancy numbers here are oracle-localized: they apply only if some other detector found these masses.
+
+Files: `strata_a1.json`.
+
+## Keep all 5 candidates instead of the re-rank pick (`scripts/cbm/all5.py`)
+Every one of A1's 5 candidates gets concepts and a malignancy estimate; none is chosen. Settings fixed on CBIS.
+
+| | CBIS (348 images) | TOMPEI (997 mass images, 1051 normals) |
+|---|---|---|
+| Mass caught: A1 top-1 / re-rank pick / any of 5 | 0.38 / 0.50 / **0.61** | 0.46 / 0.52 / **0.87** |
+| False regions per mass image, all 5 kept | 4.2 | 3.3 (5.0 per normal) |
+| Keep only mass-present >= 0.5: caught | 0.51 | 0.41 |
+| ... false regions per mass image / per normal image | 0.43 / - | 0.46 / 0.42 |
+| Keep only mass-present >= 0.9: caught | 0.41 | 0.17 |
+| ... false regions per mass image / per normal image | 0.12 / - | 0.27 / 0.22 |
+| Region with the highest malignancy is a false region | 0.73 | 0.68 |
+| Image malignancy AUROC: re-rank pick | 0.73 | 0.64 |
+| ... max over the 5 | 0.72 | 0.61 |
+| ... mean weighted by mass-present | **0.74** | **0.70** |
+
+- **Keeping all 5 catches more masses** (TOMPEI 0.52 to 0.87), but with 3-4 false regions per image. Each would get
+  its own concepts and malignancy, i.e. a report about a mass that is not there.
+- **On CBIS a mass-present threshold works like the ranker.** At 0.5 it catches 0.51 with 1.07 regions per image.
+- **On TOMPEI it does not transfer.**
+  - At 0.5 it catches only 0.41, and normal breasts get almost as many flagged regions (0.42 per image) as mass
+    images (0.46).
+  - The present probability ranks candidates within an image (the pick works) but is not calibrated across
+    images or sites. Same pattern as mass-vs-normal 0.67.
+- **Pooling malignancy needs the present weighting.** The highest-malignancy region is usually a false one, so max
+  pooling is worst. Weighting by mass-present gives the best image score: on TOMPEI 0.70 vs 0.64 for the pick, since
+  it does not bet on one region.
+
+Files: `all5.json`.
+
+## Human in the loop: show A1's top k, the expert picks the mass (`scripts/cbm/hitl_topk.py`)
+Use case: an expert sees all k candidates and picks the one on the mass. The concept model describes that candidate,
+cropped at A1's point (not the true centre). The measure is performance given that the mass is caught in the top k.
+If several candidates hit, the expert's pick is the highest-ranked one. Settings fixed on CBIS.
+
+| | CBIS k=1 | k=3 | k=5 | TOMPEI k=1 | k=3 | k=5 |
+|---|---|---|---|---|---|---|
+| Masses caught in top k | 0.36 (131) | 0.53 (193) | **0.61** (221) | 0.45 (430) | 0.78 (743) | **0.87** (825) |
+| Mean concept AUROC | 0.79 | 0.78 | 0.78 | 0.67 | 0.67 | 0.66 |
+| Shape / margin top-1 | 0.56 / 0.61 | 0.53 / 0.57 | 0.52 / 0.56 | 0.33 / 0.37 | 0.32 / 0.34 | 0.31 / 0.33 |
+| Both right | 0.39 | 0.36 | 0.33 | 0.13 | 0.13 | 0.12 |
+| Size r (log) | 0.66 | 0.65 | 0.64 | **0.08** | 0.07 | 0.07 |
+| Malignancy AUROC, CBM | 0.84 [0.76, 0.91] | 0.82 | 0.81 [0.75, 0.87] | 0.76 [0.69, 0.84] | 0.75 | 0.74 [0.68, 0.80] |
+| Same masses, true-centre crop: CBM malignancy | 0.84 | 0.83 | 0.83 | 0.78 | 0.77 | 0.76 |
+| Readers' descriptors through the head | 0.85 | 0.83 | 0.82 | 0.87 | 0.87 | 0.87 |
+
+For comparison, all masses at the true centre: CBIS 0.826 malignancy / both 0.30; TOMPEI 0.755 / 0.12.
+
+- **Going from k=1 to k=5 adds coverage at little cost in quality.**
+  - CBIS catches 0.61 of masses instead of 0.36, with malignancy 0.81 vs 0.84 and both-right 0.33 vs 0.39.
+  - TOMPEI catches 0.87 instead of 0.45, with malignancy 0.74 vs 0.76.
+  - The masses added at ranks 2-5 are a little harder, but not much.
+- **A1's off-centre point costs little for concepts and malignancy.** At A1's candidate vs the true centre on the same
+  masses: concept AUROC within 0.01-0.02, malignancy within 0.01-0.02.
+- **Size breaks on TOMPEI at A1's point** (r 0.07 vs 0.36 centred).
+  - A1's peak sits a median 6.9 mm from the mass centre on TOMPEI (90th percentile 16.7 mm), against 3.1 mm on CBIS.
+  - TOMPEI masses are larger (radius about 11 mm), and A1 peaks on a part of them. The size head was trained on crops
+    within 4 mm of the centre.
+  - Fixes with no training: let the expert click the centre, or re-centre the crop on the concept model's
+    mass-present peak around A1's point.
+- **The ceiling here is the concept model, not localization.** Given the right candidate, performance is what the
+  model does at the true centre: CBIS good, TOMPEI concept words weak until calibrated (previous sections).
+
+Files: `hitl_topk.json`.
+
 ## Caveats
 - One seed and one backbone. Checkpoints were chosen on validation and evaluated once on test.
   - The black box peaked early (epoch 3, val malignancy 0.81) and its selection metric mixes in present AUROC.

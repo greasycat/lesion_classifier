@@ -1,0 +1,4 @@
+purpose     = "report inputs for tompei: re-ranked region's concepts per test-half clean image, as CBIS gives them and after per-site Platt maps (calibration half, seed 0), with malignancy from the fixed CBIS head and the readers' labels"
+expectation = "site arm names the readers' descriptors more often than the cbis arm"
+created     = 2026-10-12
+produced_by = "scripts/cbm/prep_site_reports.py --dataset tompei"

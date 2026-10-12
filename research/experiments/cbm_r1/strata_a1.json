@@ -1,0 +1,397 @@
+{
+ "note": "strata by A1 on each mass: caught = A1 top-1 on it; top2-5 = in A1's top 5 but not first; missed = not in A1's top 5",
+ "cbis_test": {
+  "caught": {
+   "n": 131,
+   "n_patients": 92,
+   "radius_mm_median": 6.926795536042896,
+   "malignant_share": 0.45038167938931295,
+   "subtlety_mean": 4.152671755725191,
+   "concept_auroc": {
+    "shape:ROUND": 0.562,
+    "shape:OVAL": 0.751,
+    "shape:LOBULATED": 0.835,
+    "shape:IRREGULAR": 0.894,
+    "margin:CIRCUMSCRIBED": 0.862,
+    "margin:MICROLOBULATED": 0.665,
+    "margin:OBSCURED": 0.802,
+    "margin:ILL_DEFINED": 0.729,
+    "margin:SPICULATED": 0.943
+   },
+   "concept_auroc_mean": 0.7825555555555556,
+   "shape_top1": 0.549618320610687,
+   "margin_top1": 0.6124031007751938,
+   "both_top1": 0.3953488372093023,
+   "size_r_log": 0.7290521577448263,
+   "size_pred_over_true_median": 1.079405494132676,
+   "malig_auroc_p_cbm": {
+    "value": 0.8437,
+    "ci": [
+     0.7613,
+     0.9199
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.8884,
+    "ci": [
+     0.8197,
+     0.9423
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.848,
+    "ci": [
+     0.7573,
+     0.9232
+    ]
+   }
+  },
+  "top2-5": {
+   "n": 90,
+   "n_patients": 76,
+   "radius_mm_median": 7.276280480591176,
+   "malignant_share": 0.4222222222222222,
+   "subtlety_mean": 3.688888888888889,
+   "concept_auroc": {
+    "shape:ROUND": 0.7,
+    "shape:OVAL": 0.735,
+    "shape:LOBULATED": 0.828,
+    "shape:IRREGULAR": 0.826,
+    "margin:CIRCUMSCRIBED": 0.86,
+    "margin:OBSCURED": 0.709,
+    "margin:ILL_DEFINED": 0.64,
+    "margin:SPICULATED": 0.885
+   },
+   "concept_auroc_mean": 0.772875,
+   "shape_top1": 0.45555555555555555,
+   "margin_top1": 0.4827586206896552,
+   "both_top1": 0.2413793103448276,
+   "size_r_log": 0.7194560520662151,
+   "size_pred_over_true_median": 0.9800352345501002,
+   "malig_auroc_p_cbm": {
+    "value": 0.7839,
+    "ci": [
+     0.6733,
+     0.8767
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.7748,
+    "ci": [
+     0.6672,
+     0.8648
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.7649,
+    "ci": [
+     0.6557,
+     0.8588
+    ]
+   }
+  },
+  "missed": {
+   "n": 144,
+   "n_patients": 102,
+   "radius_mm_median": 5.2500933556385645,
+   "malignant_share": 0.3472222222222222,
+   "subtlety_mean": 3.4444444444444446,
+   "concept_auroc": {
+    "shape:ROUND": 0.696,
+    "shape:OVAL": 0.673,
+    "shape:LOBULATED": 0.657,
+    "shape:IRREGULAR": 0.866,
+    "margin:CIRCUMSCRIBED": 0.854,
+    "margin:MICROLOBULATED": 0.496,
+    "margin:OBSCURED": 0.801,
+    "margin:ILL_DEFINED": 0.749,
+    "margin:SPICULATED": 0.829
+   },
+   "concept_auroc_mean": 0.7356666666666667,
+   "shape_top1": 0.4444444444444444,
+   "margin_top1": 0.5151515151515151,
+   "both_top1": 0.24242424242424243,
+   "size_r_log": 0.7409211411827671,
+   "size_pred_over_true_median": 1.0573597916217734,
+   "malig_auroc_p_cbm": {
+    "value": 0.8204,
+    "ci": [
+     0.7352,
+     0.8902
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.7757,
+    "ci": [
+     0.6792,
+     0.8562
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8362,
+    "ci": [
+     0.7531,
+     0.9079
+    ]
+   }
+  },
+  "all": {
+   "n": 365,
+   "n_patients": 196,
+   "radius_mm_median": 6.293954581918401,
+   "malignant_share": 0.40273972602739727,
+   "subtlety_mean": 3.758904109589041,
+   "concept_auroc": {
+    "shape:ROUND": 0.646,
+    "shape:OVAL": 0.709,
+    "shape:LOBULATED": 0.765,
+    "shape:IRREGULAR": 0.867,
+    "margin:CIRCUMSCRIBED": 0.851,
+    "margin:MICROLOBULATED": 0.611,
+    "margin:OBSCURED": 0.775,
+    "margin:ILL_DEFINED": 0.714,
+    "margin:SPICULATED": 0.885
+   },
+   "concept_auroc_mean": 0.7581111111111111,
+   "shape_top1": 0.4849315068493151,
+   "margin_top1": 0.5431034482758621,
+   "both_top1": 0.2988505747126437,
+   "size_r_log": 0.7729013758709968,
+   "size_pred_over_true_median": 1.0435899316676875,
+   "malig_auroc_p_cbm": {
+    "value": 0.8255,
+    "ci": [
+     0.7706,
+     0.8749
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.8192,
+    "ci": [
+     0.7629,
+     0.8707
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8246,
+    "ci": [
+     0.7642,
+     0.8783
+    ]
+   }
+  },
+  "rerank_by_image_stratum": {
+   "caught": {
+    "n": 131,
+    "rerank_top1_hit": 0.9007633587786259
+   },
+   "top2-5": {
+    "n": 81,
+    "rerank_top1_hit": 0.7037037037037037
+   },
+   "missed": {
+    "n": 136,
+    "rerank_top1_hit": 0.0
+   },
+   "all": {
+    "n": 348,
+    "a1_top1_hit": 0.3764367816091954,
+    "rerank_top1_hit": 0.5028735632183908
+   }
+  }
+ },
+ "tompei_clean": {
+  "caught": {
+   "n": 430,
+   "n_patients": 429,
+   "radius_mm_median": 10.774235110806924,
+   "malignant_share": 0.8744186046511628,
+   "concept_auroc": {
+    "shape:ROUND": 0.656,
+    "shape:OVAL": 0.701,
+    "shape:LOBULATED": 0.673,
+    "shape:IRREGULAR": 0.625,
+    "margin:CIRCUMSCRIBED": 0.778,
+    "margin:MICROLOBULATED": 0.592,
+    "margin:ILL_DEFINED": 0.644,
+    "margin:SPICULATED": 0.821
+   },
+   "concept_auroc_mean": 0.68625,
+   "shape_top1": 0.33432835820895523,
+   "margin_top1": 0.3608490566037736,
+   "both_top1": 0.11641791044776119,
+   "size_r_log": 0.37769685447137225,
+   "size_pred_over_true_median": 0.7533047470382903,
+   "malig_auroc_p_cbm": {
+    "value": 0.7819,
+    "ci": [
+     0.7063,
+     0.8526
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.7758,
+    "ci": [
+     0.6915,
+     0.8484
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8735,
+    "ci": [
+     0.8313,
+     0.9086
+    ]
+   }
+  },
+  "top2-5": {
+   "n": 395,
+   "n_patients": 394,
+   "radius_mm_median": 10.861821762019282,
+   "malignant_share": 0.8708860759493671,
+   "concept_auroc": {
+    "shape:ROUND": 0.637,
+    "shape:OVAL": 0.661,
+    "shape:LOBULATED": 0.599,
+    "shape:IRREGULAR": 0.642,
+    "margin:CIRCUMSCRIBED": 0.727,
+    "margin:MICROLOBULATED": 0.623,
+    "margin:ILL_DEFINED": 0.597,
+    "margin:SPICULATED": 0.777
+   },
+   "concept_auroc_mean": 0.657875,
+   "shape_top1": 0.27147766323024053,
+   "margin_top1": 0.29015544041450775,
+   "both_top1": 0.140893470790378,
+   "size_r_log": 0.33819882671580526,
+   "size_pred_over_true_median": 0.7362323029345536,
+   "malig_auroc_p_cbm": {
+    "value": 0.7394,
+    "ci": [
+     0.6554,
+     0.8123
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.7361,
+    "ci": [
+     0.6689,
+     0.806
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8466,
+    "ci": [
+     0.7894,
+     0.8981
+    ]
+   }
+  },
+  "missed": {
+   "n": 126,
+   "n_patients": 126,
+   "radius_mm_median": 7.3829315377004985,
+   "malignant_share": 0.8888888888888888,
+   "concept_auroc": {
+    "shape:ROUND": 0.519,
+    "shape:OVAL": 0.637,
+    "shape:LOBULATED": 0.408,
+    "shape:IRREGULAR": 0.606,
+    "margin:CIRCUMSCRIBED": 0.759,
+    "margin:MICROLOBULATED": 0.486,
+    "margin:ILL_DEFINED": 0.648,
+    "margin:SPICULATED": 0.75
+   },
+   "concept_auroc_mean": 0.6016250000000001,
+   "shape_top1": 0.2,
+   "margin_top1": 0.328,
+   "both_top1": 0.09411764705882353,
+   "size_r_log": 0.2994138489189517,
+   "size_pred_over_true_median": 0.9381495979891075,
+   "malig_auroc_p_cbm": {
+    "value": 0.7041,
+    "ci": [
+     0.554,
+     0.8326
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.5883,
+    "ci": [
+     0.4366,
+     0.7495
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8386,
+    "ci": [
+     0.7474,
+     0.9155
+    ]
+   }
+  },
+  "all": {
+   "n": 951,
+   "n_patients": 943,
+   "radius_mm_median": 10.517925022935344,
+   "malignant_share": 0.8748685594111462,
+   "concept_auroc": {
+    "shape:ROUND": 0.631,
+    "shape:OVAL": 0.678,
+    "shape:LOBULATED": 0.63,
+    "shape:IRREGULAR": 0.626,
+    "margin:CIRCUMSCRIBED": 0.756,
+    "margin:MICROLOBULATED": 0.591,
+    "margin:OBSCURED": 0.5,
+    "margin:ILL_DEFINED": 0.638,
+    "margin:SPICULATED": 0.801
+   },
+   "concept_auroc_mean": 0.6501111111111112,
+   "shape_top1": 0.29254571026722925,
+   "margin_top1": 0.32727272727272727,
+   "both_top1": 0.12376933895921238,
+   "size_r_log": 0.39053784609678377,
+   "size_pred_over_true_median": 0.7575994254136682,
+   "malig_auroc_p_cbm": {
+    "value": 0.7553,
+    "ci": [
+     0.7026,
+     0.8065
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.7385,
+    "ci": [
+     0.6864,
+     0.7874
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8586,
+    "ci": [
+     0.8256,
+     0.8883
+    ]
+   }
+  },
+  "rerank_by_image_stratum": {
+   "caught": {
+    "n": 430,
+    "rerank_top1_hit": 0.7441860465116279
+   },
+   "top2-5": {
+    "n": 395,
+    "rerank_top1_hit": 0.4430379746835443
+   },
+   "missed": {
+    "n": 126,
+    "rerank_top1_hit": 0.0
+   },
+   "all": {
+    "n": 951,
+    "a1_top1_hit": 0.45215562565720296,
+    "rerank_top1_hit": 0.5205047318611987
+   }
+  }
+ }
+}

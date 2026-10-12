@@ -1,0 +1,4 @@
+purpose     = "keep all 5 of A1's candidates instead of the re-rank pick: masses caught, false regions per image, mass-present threshold sweep (incl. TOMPEI normals), and image malignancy pooled over the 5 regions"
+expectation = "catch rises to the top-5 ceiling at ~4 false regions per image (result: CBIS 0.50 -> 0.61, TOMPEI 0.52 -> 0.87; the region with the highest malignancy is a false one 68-73 % of the time; present-weighted pooling best for malignancy)"
+created     = 2026-10-12
+produced_by = "scripts/cbm/all5.py"

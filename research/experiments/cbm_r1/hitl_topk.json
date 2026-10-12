@@ -1,0 +1,644 @@
+{
+ "note": "expert picks A1's highest-ranked top-k candidate on the mass; crops centred on that candidate",
+ "cbis_test": {
+  "n_masses": 365,
+  "top1": {
+   "caught_share": 0.3589041095890411,
+   "at_A1_candidate": {
+    "n": 131,
+    "n_patients": 92,
+    "radius_mm_median": 6.926795536042896,
+    "malignant_share": 0.45038167938931295,
+    "subtlety_mean": 4.152671755725191,
+    "concept_auroc": {
+     "shape:ROUND": 0.616,
+     "shape:OVAL": 0.762,
+     "shape:LOBULATED": 0.804,
+     "shape:IRREGULAR": 0.926,
+     "margin:CIRCUMSCRIBED": 0.865,
+     "margin:MICROLOBULATED": 0.666,
+     "margin:OBSCURED": 0.817,
+     "margin:ILL_DEFINED": 0.752,
+     "margin:SPICULATED": 0.941
+    },
+    "concept_auroc_mean": 0.7943333333333333,
+    "shape_top1": 0.5572519083969466,
+    "margin_top1": 0.6124031007751938,
+    "both_top1": 0.3875968992248062,
+    "size_r_log": 0.6590048270570008,
+    "size_pred_over_true_median": 1.0303503406546124,
+    "malig_auroc_p_cbm": {
+     "value": 0.8395,
+     "ci": [
+      0.7615,
+      0.9102
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.873,
+     "ci": [
+      0.8013,
+      0.9309
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8453,
+     "ci": [
+      0.7517,
+      0.9211
+     ]
+    }
+   },
+   "lesion_centred_same_masses": {
+    "n": 131,
+    "n_patients": 92,
+    "radius_mm_median": 6.926795536042896,
+    "malignant_share": 0.45038167938931295,
+    "subtlety_mean": 4.152671755725191,
+    "concept_auroc": {
+     "shape:ROUND": 0.562,
+     "shape:OVAL": 0.751,
+     "shape:LOBULATED": 0.835,
+     "shape:IRREGULAR": 0.894,
+     "margin:CIRCUMSCRIBED": 0.862,
+     "margin:MICROLOBULATED": 0.665,
+     "margin:OBSCURED": 0.802,
+     "margin:ILL_DEFINED": 0.729,
+     "margin:SPICULATED": 0.943
+    },
+    "concept_auroc_mean": 0.7825555555555556,
+    "shape_top1": 0.549618320610687,
+    "margin_top1": 0.6124031007751938,
+    "both_top1": 0.3953488372093023,
+    "size_r_log": 0.7290521577448263,
+    "size_pred_over_true_median": 1.079405494132676,
+    "malig_auroc_p_cbm": {
+     "value": 0.8437,
+     "ci": [
+      0.76,
+      0.915
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.8884,
+     "ci": [
+      0.8213,
+      0.9444
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.848,
+     "ci": [
+      0.7564,
+      0.9258
+     ]
+    }
+   }
+  },
+  "top3": {
+   "caught_share": 0.5287671232876713,
+   "at_A1_candidate": {
+    "n": 193,
+    "n_patients": 120,
+    "radius_mm_median": 7.036324042783247,
+    "malignant_share": 0.46113989637305697,
+    "subtlety_mean": 4.015544041450777,
+    "concept_auroc": {
+     "shape:ROUND": 0.621,
+     "shape:OVAL": 0.75,
+     "shape:LOBULATED": 0.796,
+     "shape:IRREGULAR": 0.898,
+     "margin:CIRCUMSCRIBED": 0.859,
+     "margin:MICROLOBULATED": 0.688,
+     "margin:OBSCURED": 0.769,
+     "margin:ILL_DEFINED": 0.69,
+     "margin:SPICULATED": 0.922
+    },
+    "concept_auroc_mean": 0.7769999999999999,
+    "shape_top1": 0.533678756476684,
+    "margin_top1": 0.5691489361702128,
+    "both_top1": 0.35638297872340424,
+    "size_r_log": 0.6548077784318129,
+    "size_pred_over_true_median": 1.0207612782141733,
+    "malig_auroc_p_cbm": {
+     "value": 0.8228,
+     "ci": [
+      0.7533,
+      0.8844
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.8399,
+     "ci": [
+      0.7735,
+      0.8979
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.827,
+     "ci": [
+      0.7497,
+      0.8973
+     ]
+    }
+   },
+   "lesion_centred_same_masses": {
+    "n": 193,
+    "n_patients": 120,
+    "radius_mm_median": 7.036324042783247,
+    "malignant_share": 0.46113989637305697,
+    "subtlety_mean": 4.015544041450777,
+    "concept_auroc": {
+     "shape:ROUND": 0.599,
+     "shape:OVAL": 0.746,
+     "shape:LOBULATED": 0.823,
+     "shape:IRREGULAR": 0.871,
+     "margin:CIRCUMSCRIBED": 0.869,
+     "margin:MICROLOBULATED": 0.687,
+     "margin:OBSCURED": 0.756,
+     "margin:ILL_DEFINED": 0.702,
+     "margin:SPICULATED": 0.93
+    },
+    "concept_auroc_mean": 0.7758888888888889,
+    "shape_top1": 0.5181347150259067,
+    "margin_top1": 0.574468085106383,
+    "both_top1": 0.35638297872340424,
+    "size_r_log": 0.7172228217473283,
+    "size_pred_over_true_median": 1.0512897378833381,
+    "malig_auroc_p_cbm": {
+     "value": 0.8319,
+     "ci": [
+      0.7617,
+      0.8958
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.8608,
+     "ci": [
+      0.7968,
+      0.9184
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8291,
+     "ci": [
+      0.7486,
+      0.8982
+     ]
+    }
+   }
+  },
+  "top5": {
+   "caught_share": 0.6054794520547945,
+   "at_A1_candidate": {
+    "n": 221,
+    "n_patients": 138,
+    "radius_mm_median": 7.036324042783247,
+    "malignant_share": 0.43891402714932126,
+    "subtlety_mean": 3.9638009049773757,
+    "concept_auroc": {
+     "shape:ROUND": 0.625,
+     "shape:OVAL": 0.754,
+     "shape:LOBULATED": 0.797,
+     "shape:IRREGULAR": 0.887,
+     "margin:CIRCUMSCRIBED": 0.856,
+     "margin:MICROLOBULATED": 0.676,
+     "margin:OBSCURED": 0.772,
+     "margin:ILL_DEFINED": 0.686,
+     "margin:SPICULATED": 0.918
+    },
+    "concept_auroc_mean": 0.7745555555555557,
+    "shape_top1": 0.5158371040723982,
+    "margin_top1": 0.5555555555555556,
+    "both_top1": 0.3287037037037037,
+    "size_r_log": 0.6355111225321892,
+    "size_pred_over_true_median": 1.000908314947063,
+    "malig_auroc_p_cbm": {
+     "value": 0.8131,
+     "ci": [
+      0.7507,
+      0.8714
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.8137,
+     "ci": [
+      0.7494,
+      0.8704
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8152,
+     "ci": [
+      0.7399,
+      0.8838
+     ]
+    }
+   },
+   "lesion_centred_same_masses": {
+    "n": 221,
+    "n_patients": 138,
+    "radius_mm_median": 7.036324042783247,
+    "malignant_share": 0.43891402714932126,
+    "subtlety_mean": 3.9638009049773757,
+    "concept_auroc": {
+     "shape:ROUND": 0.615,
+     "shape:OVAL": 0.746,
+     "shape:LOBULATED": 0.826,
+     "shape:IRREGULAR": 0.869,
+     "margin:CIRCUMSCRIBED": 0.86,
+     "margin:MICROLOBULATED": 0.692,
+     "margin:OBSCURED": 0.758,
+     "margin:ILL_DEFINED": 0.694,
+     "margin:SPICULATED": 0.924
+    },
+    "concept_auroc_mean": 0.7760000000000001,
+    "shape_top1": 0.5113122171945701,
+    "margin_top1": 0.5601851851851852,
+    "both_top1": 0.3333333333333333,
+    "size_r_log": 0.717386286112503,
+    "size_pred_over_true_median": 1.0423640207417348,
+    "malig_auroc_p_cbm": {
+     "value": 0.8247,
+     "ci": [
+      0.7541,
+      0.8854
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.8417,
+     "ci": [
+      0.777,
+      0.8971
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8168,
+     "ci": [
+      0.7423,
+      0.8819
+     ]
+    }
+   }
+  },
+  "all_masses_lesion_centred": {
+   "n": 365,
+   "n_patients": 196,
+   "radius_mm_median": 6.293954581918401,
+   "malignant_share": 0.40273972602739727,
+   "subtlety_mean": 3.758904109589041,
+   "concept_auroc": {
+    "shape:ROUND": 0.646,
+    "shape:OVAL": 0.709,
+    "shape:LOBULATED": 0.765,
+    "shape:IRREGULAR": 0.867,
+    "margin:CIRCUMSCRIBED": 0.851,
+    "margin:MICROLOBULATED": 0.611,
+    "margin:OBSCURED": 0.775,
+    "margin:ILL_DEFINED": 0.714,
+    "margin:SPICULATED": 0.885
+   },
+   "concept_auroc_mean": 0.7581111111111111,
+   "shape_top1": 0.4849315068493151,
+   "margin_top1": 0.5431034482758621,
+   "both_top1": 0.2988505747126437,
+   "size_r_log": 0.7729013758709968,
+   "size_pred_over_true_median": 1.0435899316676875,
+   "malig_auroc_p_cbm": {
+    "value": 0.8255,
+    "ci": [
+     0.7679,
+     0.8741
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.8192,
+    "ci": [
+     0.7621,
+     0.8699
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8246,
+    "ci": [
+     0.7669,
+     0.8776
+    ]
+   }
+  }
+ },
+ "tompei_clean": {
+  "n_masses": 951,
+  "top1": {
+   "caught_share": 0.45215562565720296,
+   "at_A1_candidate": {
+    "n": 430,
+    "n_patients": 429,
+    "radius_mm_median": 10.774235110806924,
+    "malignant_share": 0.8744186046511628,
+    "concept_auroc": {
+     "shape:ROUND": 0.664,
+     "shape:OVAL": 0.677,
+     "shape:LOBULATED": 0.618,
+     "shape:IRREGULAR": 0.642,
+     "margin:CIRCUMSCRIBED": 0.79,
+     "margin:MICROLOBULATED": 0.61,
+     "margin:ILL_DEFINED": 0.568,
+     "margin:SPICULATED": 0.812
+    },
+    "concept_auroc_mean": 0.672625,
+    "shape_top1": 0.33432835820895523,
+    "margin_top1": 0.37264150943396224,
+    "both_top1": 0.12835820895522387,
+    "size_r_log": 0.07774084891247389,
+    "size_pred_over_true_median": 0.6959944014289268,
+    "malig_auroc_p_cbm": {
+     "value": 0.7644,
+     "ci": [
+      0.6853,
+      0.8381
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.776,
+     "ci": [
+      0.6978,
+      0.8473
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8713,
+     "ci": [
+      0.8288,
+      0.9067
+     ]
+    }
+   },
+   "lesion_centred_same_masses": {
+    "n": 430,
+    "n_patients": 429,
+    "radius_mm_median": 10.774235110806924,
+    "malignant_share": 0.8744186046511628,
+    "concept_auroc": {
+     "shape:ROUND": 0.656,
+     "shape:OVAL": 0.701,
+     "shape:LOBULATED": 0.673,
+     "shape:IRREGULAR": 0.625,
+     "margin:CIRCUMSCRIBED": 0.778,
+     "margin:MICROLOBULATED": 0.592,
+     "margin:ILL_DEFINED": 0.644,
+     "margin:SPICULATED": 0.821
+    },
+    "concept_auroc_mean": 0.68625,
+    "shape_top1": 0.33432835820895523,
+    "margin_top1": 0.3608490566037736,
+    "both_top1": 0.11641791044776119,
+    "size_r_log": 0.37769685447137225,
+    "size_pred_over_true_median": 0.7533047470382903,
+    "malig_auroc_p_cbm": {
+     "value": 0.7819,
+     "ci": [
+      0.7048,
+      0.8535
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.7758,
+     "ci": [
+      0.6955,
+      0.8525
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8735,
+     "ci": [
+      0.8336,
+      0.9095
+     ]
+    }
+   }
+  },
+  "top3": {
+   "caught_share": 0.7812828601472135,
+   "at_A1_candidate": {
+    "n": 743,
+    "n_patients": 738,
+    "radius_mm_median": 10.974827812283618,
+    "malignant_share": 0.8694481830417228,
+    "concept_auroc": {
+     "shape:ROUND": 0.664,
+     "shape:OVAL": 0.676,
+     "shape:LOBULATED": 0.609,
+     "shape:IRREGULAR": 0.651,
+     "margin:CIRCUMSCRIBED": 0.765,
+     "margin:MICROLOBULATED": 0.596,
+     "margin:ILL_DEFINED": 0.58,
+     "margin:SPICULATED": 0.796
+    },
+    "concept_auroc_mean": 0.667125,
+    "shape_top1": 0.32149200710479575,
+    "margin_top1": 0.336986301369863,
+    "both_top1": 0.1261101243339254,
+    "size_r_log": 0.07460501388151691,
+    "size_pred_over_true_median": 0.6831239788843172,
+    "malig_auroc_p_cbm": {
+     "value": 0.7518,
+     "ci": [
+      0.692,
+      0.806
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.7691,
+     "ci": [
+      0.7144,
+      0.8189
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8677,
+     "ci": [
+      0.832,
+      0.8984
+     ]
+    }
+   },
+   "lesion_centred_same_masses": {
+    "n": 743,
+    "n_patients": 738,
+    "radius_mm_median": 10.974827812283618,
+    "malignant_share": 0.8694481830417228,
+    "concept_auroc": {
+     "shape:ROUND": 0.644,
+     "shape:OVAL": 0.693,
+     "shape:LOBULATED": 0.644,
+     "shape:IRREGULAR": 0.631,
+     "margin:CIRCUMSCRIBED": 0.765,
+     "margin:MICROLOBULATED": 0.592,
+     "margin:ILL_DEFINED": 0.631,
+     "margin:SPICULATED": 0.813
+    },
+    "concept_auroc_mean": 0.676625,
+    "shape_top1": 0.325044404973357,
+    "margin_top1": 0.33424657534246577,
+    "both_top1": 0.13143872113676733,
+    "size_r_log": 0.36903036932371497,
+    "size_pred_over_true_median": 0.7391020932509959,
+    "malig_auroc_p_cbm": {
+     "value": 0.7688,
+     "ci": [
+      0.7085,
+      0.8237
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.7667,
+     "ci": [
+      0.708,
+      0.819
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8629,
+     "ci": [
+      0.8259,
+      0.894
+     ]
+    }
+   }
+  },
+  "top5": {
+   "caught_share": 0.8675078864353313,
+   "at_A1_candidate": {
+    "n": 825,
+    "n_patients": 818,
+    "radius_mm_median": 10.817585682906975,
+    "malignant_share": 0.8727272727272727,
+    "concept_auroc": {
+     "shape:ROUND": 0.656,
+     "shape:OVAL": 0.661,
+     "shape:LOBULATED": 0.606,
+     "shape:IRREGULAR": 0.65,
+     "margin:CIRCUMSCRIBED": 0.756,
+     "margin:MICROLOBULATED": 0.594,
+     "margin:ILL_DEFINED": 0.581,
+     "margin:SPICULATED": 0.784
+    },
+    "concept_auroc_mean": 0.661,
+    "shape_top1": 0.3083067092651757,
+    "margin_top1": 0.32839506172839505,
+    "both_top1": 0.12300319488817892,
+    "size_r_log": 0.07319655191829051,
+    "size_pred_over_true_median": 0.6853028154135247,
+    "malig_auroc_p_cbm": {
+     "value": 0.7427,
+     "ci": [
+      0.6844,
+      0.7966
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.7553,
+     "ci": [
+      0.7027,
+      0.8033
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8658,
+     "ci": [
+      0.8328,
+      0.8964
+     ]
+    }
+   },
+   "lesion_centred_same_masses": {
+    "n": 825,
+    "n_patients": 818,
+    "radius_mm_median": 10.817585682906975,
+    "malignant_share": 0.8727272727272727,
+    "concept_auroc": {
+     "shape:ROUND": 0.644,
+     "shape:OVAL": 0.683,
+     "shape:LOBULATED": 0.644,
+     "shape:IRREGULAR": 0.628,
+     "margin:CIRCUMSCRIBED": 0.756,
+     "margin:MICROLOBULATED": 0.603,
+     "margin:ILL_DEFINED": 0.626,
+     "margin:SPICULATED": 0.805
+    },
+    "concept_auroc_mean": 0.673625,
+    "shape_top1": 0.305111821086262,
+    "margin_top1": 0.3271604938271605,
+    "both_top1": 0.12779552715654952,
+    "size_r_log": 0.3593221284549722,
+    "size_pred_over_true_median": 0.7473647448435038,
+    "malig_auroc_p_cbm": {
+     "value": 0.7631,
+     "ci": [
+      0.7045,
+      0.8136
+     ]
+    },
+    "malig_auroc_p_bb": {
+     "value": 0.7593,
+     "ci": [
+      0.7047,
+      0.8105
+     ]
+    },
+    "malig_auroc_p_true": {
+     "value": 0.8616,
+     "ci": [
+      0.8262,
+      0.8938
+     ]
+    }
+   }
+  },
+  "all_masses_lesion_centred": {
+   "n": 951,
+   "n_patients": 943,
+   "radius_mm_median": 10.517925022935344,
+   "malignant_share": 0.8748685594111462,
+   "concept_auroc": {
+    "shape:ROUND": 0.631,
+    "shape:OVAL": 0.678,
+    "shape:LOBULATED": 0.63,
+    "shape:IRREGULAR": 0.626,
+    "margin:CIRCUMSCRIBED": 0.756,
+    "margin:MICROLOBULATED": 0.591,
+    "margin:OBSCURED": 0.5,
+    "margin:ILL_DEFINED": 0.638,
+    "margin:SPICULATED": 0.801
+   },
+   "concept_auroc_mean": 0.6501111111111112,
+   "shape_top1": 0.29254571026722925,
+   "margin_top1": 0.32727272727272727,
+   "both_top1": 0.12376933895921238,
+   "size_r_log": 0.39053784609678377,
+   "size_pred_over_true_median": 0.7575994254136682,
+   "malig_auroc_p_cbm": {
+    "value": 0.7553,
+    "ci": [
+     0.7006,
+     0.8036
+    ]
+   },
+   "malig_auroc_p_bb": {
+    "value": 0.7385,
+    "ci": [
+     0.6886,
+     0.7887
+    ]
+   },
+   "malig_auroc_p_true": {
+    "value": 0.8586,
+    "ci": [
+     0.8257,
+     0.889
+    ]
+   }
+  }
+ }
+}
