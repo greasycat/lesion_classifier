@@ -1,0 +1,4 @@
+purpose     = "per-lesion M-SYNTH test features and A1 top-3 outcome (public data)"
+expectation = "reference distribution for the INbreast misses"
+created     = 2026-10-11
+produced_by = "scripts/eda/frequency_misses.py"

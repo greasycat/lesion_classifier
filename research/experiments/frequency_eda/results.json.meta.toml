@@ -1,0 +1,4 @@
+purpose     = "aggregates of the frequency-domain EDA of A1 misses: counts, miss rates by size/view, feature comparisons, INbreast-in-M-SYNTH percentiles"
+expectation = "exploratory (result: real misses are small masses; no frequency feature separates misses once size is fixed; real backgrounds have a shallower spectrum than every M-SYNTH image)"
+created     = 2026-10-11
+produced_by = "scripts/eda/frequency_misses_analyze.py"

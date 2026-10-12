@@ -1,0 +1,4 @@
+purpose     = "T-CBIS replication of the test-time slope reshaping (frozen A1): top-3 recall by size/view, paired patient-bootstrap CIs"
+expectation = "replicate the INbreast small-mass gain under toward (result: no; toward -0.07 [-0.11, -0.03] at <= 8 mm)"
+created     = 2026-10-11
+produced_by = "scripts/eda/slope_whitening_test.py --dataset cbis"

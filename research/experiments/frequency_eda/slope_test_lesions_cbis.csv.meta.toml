@@ -1,0 +1,4 @@
+purpose     = "per-lesion rows of the T-CBIS slope reshaping test (public data)"
+expectation = "see slope_test_results_cbis.json"
+created     = 2026-10-11
+produced_by = "scripts/eda/slope_whitening_test.py --dataset cbis"

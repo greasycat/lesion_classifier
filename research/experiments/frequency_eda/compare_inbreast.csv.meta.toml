@@ -1,0 +1,4 @@
+purpose     = "per-feature missed vs found comparison (inbreast): medians, AUC, Mann-Whitney + Holm, size-adjusted logistic with cluster-bootstrap CI"
+expectation = "exploratory"
+created     = 2026-10-11
+produced_by = "scripts/eda/frequency_misses_analyze.py"

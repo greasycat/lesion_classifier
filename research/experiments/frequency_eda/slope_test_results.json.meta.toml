@@ -1,0 +1,4 @@
+purpose     = "test-time spectral slope reshaping of INbreast (toward / away from M-SYNTH beta) re-scored with frozen A1: top-3 recall by size, image AUROC, paired patient-bootstrap CIs"
+expectation = "if the slope gap causes small-mass misses, toward raises and away lowers small-mass recall (result: yes for 5-8 mm, +0.15 [0.05, 0.27] at <= 8 mm; <= 5 mm mostly still missed)"
+created     = 2026-10-11
+produced_by = "scripts/eda/slope_whitening_test.py"

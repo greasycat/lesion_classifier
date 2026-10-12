@@ -1,0 +1,4 @@
+purpose     = "band contrast, texture energy, background PSD and lesion spectral excess: INbreast found/missed vs M-SYNTH found/missed"
+expectation = "exploratory"
+created     = 2026-10-11
+produced_by = "scripts/eda/frequency_misses_analyze.py"
