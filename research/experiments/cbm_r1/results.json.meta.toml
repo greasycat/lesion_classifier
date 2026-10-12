@@ -1,0 +1,4 @@
+purpose     = "concept-bottleneck region model on A1's top-5 candidates, T-CBIS Mass-Test: results outputs (concepts, malignancy from concepts vs black box, interventions, re-ranking, template reports)"
+expectation = "concepts above majority/VLM; CBM malignancy slightly below black box; re-rank lifts A1 top-1 but not small-mass misses (result: shape/margin top-1 0.50/0.52; CBM 0.826 vs black box 0.819; top-1 0.376 -> 0.511; <=5 mm 0.13 -> 0.19, capped by A1 top-5 at 0.23)"
+created     = 2026-10-11
+produced_by = "scripts/cbm/eval_cbm.py (models: scripts/cbm/train_cbm.py, checkpoints /data/1TB/breasts/artifacts/classifiers/cbm_r1/, SHA256SUMS)"

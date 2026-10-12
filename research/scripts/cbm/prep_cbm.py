@@ -1,0 +1,153 @@
+# purpose:     data for the concept-bottleneck experiment: per CBIS image, the breast frame at 0.125 mm (uint8), the
+#              breast mask, lesion masks / centroids / BI-RADS labels, and the frozen A1's top-5 candidate peaks with hits
+# expectation: none (data prep). Mass-Test A1 top-1 / top-3 image hit should match multimodal_r1 (0.376 / 0.532)
+# created:     2026-10-11
+"""A1 (models/A1_centre.pt) is run as-is (no training here).
+
+Splits: train = CBIS Mass-Training (manifests/cbis_ddsm/mass_train_lesions.csv, images with a mis-sized/missing mask
+dropped); test = T-CBIS Mass-Test (round-2 phase-0 table, mis-sized excluded). Patient-disjoint (checked upstream).
+Frame: A's breast frame (0.085 mm, chest wall on top) resized by 0.68 to 0.125 mm, windowed to uint8 over the breast
+(1st-99.5th percentile), outside breast 0. Candidates: A1 cell peaks >= 10 mm apart inside the breast, top 5, centres
+in 0.125 mm pixels; hit = centre within 4 mm of a lesion mask (as multimodal_r1).
+Negatives for training: candidates that hit nothing + 4 random breast points >= 15 mm from every lesion.
+
+Run:  cd research && PYTHONPATH=../third_party/GMIC uv run --project .. --with pydicom --with scikit-learn \\
+        --with scipy --with pandas python scripts/cbm/prep_cbm.py --split train|test
+Out:  <cbis>/derived/cbm_r1/<split>/ (frames/*.npz, index.jsonl)
+"""
+
+import argparse
+import json
+import sys
+from multiprocessing import get_context
+from pathlib import Path
+
+import cv2
+import numpy as np
+import pandas as pd
+
+cv2.setNumThreads(1)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "eda"))
+import frequency_misses as fm  # noqa: E402
+from frequency_misses import core, rc  # noqa: E402
+
+CBIS = fm.dataset_dir("cbis_ddsm")
+MAN = fm.RESEARCH / "manifests" / "cbis_ddsm"
+P0 = fm.RESEARCH / "experiments" / "mammography-lesion-classification-r2-phase0"
+OUT = CBIS / "derived" / "cbm_r1"
+PX, OS = fm.PX, fm.OS
+PX2 = 0.125
+HIT_MM, SEP_MM = 4.0, 15.0
+
+
+def records(split):
+    if split == "test":
+        P = pd.read_csv(P0 / "per_lesion_tcbis.csv").rename(columns={"mask_file": "mask"})
+    else:
+        P = pd.read_csv(MAN / "mass_train_lesions.csv")
+        bad = set(P.image[P["mask"].isna()])
+        P = P[~P.image.isin(bad)]
+        sp = pd.read_csv(MAN / "spacing.csv").set_index("image").spacing_mm
+        P["spacing_mm"] = sp.loc[P.image].to_numpy()
+    P = P[P.spacing_mm.notna()]
+    return [{"image": img, "patient_id": g.patient_id.iloc[0], "view": g.view.iloc[0],
+             "spacing_mm": float(g.spacing_mm.iloc[0]),
+             "lesions": [{"mask": r["mask"], "shape": str(r["mass_shape"]), "margins": str(r["mass_margins"]),
+                          "pathology": r["pathology"], "subtlety": int(r["subtlety"]),
+                          "density": int(r["breast_density"])} for _, r in g.iterrows()]}
+            for img, g in P.groupby("image", sort=True)]
+
+
+def load(r):
+    img = rc.read_image(CBIS / r["image"])
+    g, crop, _ = rc.frame_geom(img, r["spacing_mm"])
+    cr = cv2.resize(crop.astype(np.float32), (g["nw"], g["nh"]),
+                    interpolation=cv2.INTER_AREA if g["s"] < 1 else cv2.INTER_LINEAR)
+    cr = np.ascontiguousarray(np.rot90(cr, -1))
+    les = []
+    for L in r["lesions"]:
+        m = rc.read_image(CBIS / L["mask"]) > 0
+        les.append(rc.mask_to_frame(m, g) if m.shape == tuple(g["orig_shape"]) else None)
+    return r, cr, les
+
+
+def peaks(z, bm, k):
+    H, W = z.shape
+    cov = np.pad(bm.astype(np.float32), ((0, H * OS - bm.shape[0]), (0, W * OS - bm.shape[1])))
+    cov = cov.reshape(H, OS, W, OS).mean((1, 3))
+    zz = np.where(cov > 0.5, z, -np.inf)
+    sep = 10.0 / (OS * PX)
+    acc = []
+    for o in np.argsort(zz.ravel())[::-1]:
+        if not np.isfinite(zz.flat[o]) or len(acc) >= k:
+            break
+        r, c = divmod(int(o), W)
+        if all((r - a) ** 2 + (c - b) ** 2 >= sep ** 2 for a, b, _ in acc):
+            acc.append((r, c, float(z[r, c])))
+    return acc
+
+
+def main(split):
+    out = OUT / split
+    (out / "frames").mkdir(parents=True, exist_ok=True)
+    net = core.load_model()
+    D = records(split)
+    rows = []
+    s = PX / PX2
+    with get_context("spawn").Pool(6) as pool:
+        for i, (r, cr, les) in enumerate(pool.imap(load, D, chunksize=2)):
+            if min(cr.shape) < fm.PATCH or any(L is None for L in les):
+                continue
+            bm = rc.breast_mask(cr)
+            x, bg = core.standardise(cr, bm)
+            z = core.cell_logits(net, x, bg)
+            hz = [cv2.dilate(L.astype(np.uint8), fm.disk(HIT_MM / PX)).astype(bool) for L in les]
+            H, W = cr.shape
+            h2, w2 = int(round(H * s)), int(round(W * s))
+            v = cr[bm]
+            lo, hi = np.percentile(v, [1, 99.5])
+            u8 = np.clip((cr - lo) / max(hi - lo, 1e-6) * 255, 0, 255).astype(np.uint8)
+            u8[~bm] = 0
+            f8 = cv2.resize(u8, (w2, h2), interpolation=cv2.INTER_AREA)
+            bm2 = cv2.resize(bm.astype(np.uint8), (w2, h2), interpolation=cv2.INTER_NEAREST).astype(bool)
+            les2 = [cv2.resize(L.astype(np.uint8), (w2, h2), interpolation=cv2.INTER_NEAREST).astype(bool) for L in les]
+            cands = []
+            for rr, cc, zv in peaks(z, bm, 5):
+                ay, ax = min(rr * OS + OS // 2, H - 1), min(cc * OS + OS // 2, W - 1)
+                cands.append({"y": round(ay * s, 1), "x": round(ax * s, 1), "z": zv,
+                              "hits": [int(h[ay, ax]) for h in hz]})
+            far = np.zeros_like(bm2)
+            for L in les2:
+                far |= L
+            far = cv2.dilate(far.astype(np.uint8), fm.disk(SEP_MM / PX2)).astype(bool)
+            inner = cv2.erode(bm2.astype(np.uint8), fm.disk(10 / PX2)).astype(bool) & ~far
+            ys, xs = np.nonzero(inner)
+            rng = np.random.default_rng(i)
+            rand = [{"y": int(ys[j]), "x": int(xs[j])} for j in rng.choice(len(ys), min(4, len(ys)), replace=False)] \
+                if len(ys) else []
+            lrows = []
+            for L, L2, meta in zip(les, les2, r["lesions"]):
+                yy, xx = np.nonzero(L2)
+                lrows.append({k: meta[k] for k in ("shape", "margins", "pathology", "subtlety", "density")} |
+                             {"r_eq_mm": float(np.sqrt(L.sum() / np.pi) * PX), "cy": float(yy.mean()) if len(yy) else None,
+                              "cx": float(xx.mean()) if len(xx) else None,
+                              "bbox": [int(yy.min()), int(xx.min()), int(yy.max()), int(xx.max())] if len(yy) else None})
+            f = out / "frames" / f"{i:05d}.npz"
+            np.savez_compressed(f, img=f8, breast=bm2, lesions=np.stack(les2) if les2 else np.zeros((0, h2, w2), bool))
+            rows.append({"idx": i, "frame": str(f), "image": r["image"], "patient_id": r["patient_id"], "view": r["view"],
+                         "hw": [h2, w2], "z_max": cands[0]["z"] if cands else None, "cands": cands, "rand": rand,
+                         "lesions": lrows})
+            if i % 50 == 0:
+                print(f"{i}/{len(D)}", flush=True)
+    with open(out / "index.jsonl", "w") as fo:
+        for row in rows:
+            fo.write(json.dumps(row) + "\n")
+    h1 = np.mean([any(r["cands"][0]["hits"]) for r in rows if r["cands"]])
+    h3 = np.mean([any(any(c["hits"]) for c in r["cands"][:3]) for r in rows])
+    print(f"{split}: images {len(rows)}, lesions {sum(len(r['lesions']) for r in rows)}; A1 top-1 {h1:.3f}, top-3 {h3:.3f}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", choices=["train", "test"], default="test")
+    main(ap.parse_args().split)

@@ -1,0 +1,265 @@
+{
+ "n_test_lesions": 365,
+ "n_test_images": 348,
+ "checkpoint_epochs": {
+  "cbm": 8,
+  "bb": 11
+ },
+ "val": {
+  "cbm": {
+   "present_auc": 0.9719799554155383,
+   "concept_auc_mean": 0.7613609374379038,
+   "size_r": 0.7208843209793471,
+   "select": 1.733340892853442,
+   "epoch": 8,
+   "train_loss": 0.6333762856595444,
+   "sec": 19
+  },
+  "bb": {
+   "present_auc": 0.97203891007572,
+   "malig_auc": 0.8452635327635328,
+   "select": 1.8173024428392528,
+   "epoch": 11,
+   "train_loss": 0.2586442002405723,
+   "sec": 19
+  }
+ },
+ "concepts": {
+  "shape": {
+   "n_labelled": 365,
+   "ROUND": {
+    "auroc": 0.646,
+    "prevalence": 0.107
+   },
+   "OVAL": {
+    "auroc": 0.709,
+    "prevalence": 0.227
+   },
+   "LOBULATED": {
+    "auroc": 0.765,
+    "prevalence": 0.225
+   },
+   "IRREGULAR": {
+    "auroc": 0.867,
+    "prevalence": 0.329
+   },
+   "ARCHITECTURAL_DISTORTION": {
+    "auroc": 0.9,
+    "prevalence": 0.082
+   },
+   "LYMPH_NODE": {
+    "auroc": 0.79,
+    "prevalence": 0.027
+   },
+   "ASYMMETRY": {
+    "auroc": 0.688,
+    "prevalence": 0.033
+   }
+  },
+  "margin": {
+   "n_labelled": 348,
+   "CIRCUMSCRIBED": {
+    "auroc": 0.851,
+    "prevalence": 0.296
+   },
+   "MICROLOBULATED": {
+    "auroc": 0.611,
+    "prevalence": 0.078
+   },
+   "OBSCURED": {
+    "auroc": 0.775,
+    "prevalence": 0.155
+   },
+   "ILL_DEFINED": {
+    "auroc": 0.714,
+    "prevalence": 0.322
+   },
+   "SPICULATED": {
+    "auroc": 0.885,
+    "prevalence": 0.256
+   }
+  },
+  "size_r_log": 0.7729013787079854,
+  "top1_single_mass": {
+   "n": 335,
+   "shape_acc": 0.5014925373134328,
+   "margin_acc": 0.5223880597014925,
+   "reference": "multimodal_r1: VLM image-only shape 0.26 / margin 0.27; majority 0.35 / 0.33"
+  }
+ },
+ "malignancy_auroc_lesion_centred": {
+  "p_ind": {
+   "value": 0.8255,
+   "ci": [
+    0.7712,
+    0.8726
+   ]
+  },
+  "p_seq": {
+   "value": 0.8077,
+   "ci": [
+    0.7507,
+    0.8578
+   ]
+  },
+  "p_bb": {
+   "value": 0.8192,
+   "ci": [
+    0.7612,
+    0.8675
+   ]
+  },
+  "p_true": {
+   "value": 0.8259,
+   "ci": [
+    0.7697,
+    0.8781
+   ]
+  },
+  "p_true_shape": {
+   "value": 0.8405,
+   "ci": [
+    0.7871,
+    0.8874
+   ]
+  },
+  "p_true_margin": {
+   "value": 0.8227,
+   "ci": [
+    0.7647,
+    0.8754
+   ]
+  },
+  "p_true_size": {
+   "value": 0.8267,
+   "ci": [
+    0.7722,
+    0.8735
+   ]
+  },
+  "bb_minus_ind": {
+   "value": -0.0063,
+   "ci": [
+    -0.0433,
+    0.0313
+   ]
+  },
+  "true_minus_ind": {
+   "value": 0.0004,
+   "ci": [
+    -0.0407,
+    0.0409
+   ]
+  },
+  "reference": "multimodal_r1: A1 max logit 0.55, VLM 0.48-0.51 (image level)",
+  "by_size": {
+   "5-8": {
+    "p_ind": 0.808,
+    "p_bb": 0.809,
+    "p_true": 0.838,
+    "n": 198
+   },
+   "<=5": {
+    "p_ind": 0.829,
+    "p_bb": 0.807,
+    "p_true": 0.793,
+    "n": 79
+   },
+   ">8": {
+    "p_ind": 0.819,
+    "p_bb": 0.859,
+    "p_true": 0.779,
+    "n": 88
+   }
+  }
+ },
+ "task_head_weights": {
+  "shape:ROUND": -0.369,
+  "shape:OVAL": -0.134,
+  "shape:LOBULATED": 0.217,
+  "shape:IRREGULAR": 0.841,
+  "shape:ARCHITECTURAL_DISTORTION": -0.113,
+  "shape:LYMPH_NODE": -1.135,
+  "shape:ASYMMETRY": -0.694,
+  "margin:CIRCUMSCRIBED": -1.085,
+  "margin:MICROLOBULATED": 1.477,
+  "margin:OBSCURED": -0.813,
+  "margin:ILL_DEFINED": 1.393,
+  "margin:SPICULATED": 2.753,
+  "log_radius": 0.685,
+  "intercept": -2.34
+ },
+ "rerank_A1_top5": {
+  "alpha": {
+   "pc": 20.0,
+   "pb": 20.0
+  },
+  "ceiling_any_top5": 0.6091954022988506,
+  "ceiling_any_top3": 0.5316091954022989,
+  "z": {
+   "test_top1_hit": 0.3764367816091954,
+   "val_top1_hit": 0.3446327683615819
+  },
+  "pc": {
+   "test_top1_hit": 0.5114942528735632,
+   "val_top1_hit": 0.5254237288135594,
+   "minus_A1": {
+    "diff": 0.13505747126436782,
+    "ci": [
+     0.0872,
+     0.1851
+    ]
+   }
+  },
+  "pb": {
+   "test_top1_hit": 0.514367816091954,
+   "val_top1_hit": 0.519774011299435
+  },
+  "s_cbm": {
+   "test_top1_hit": 0.5028735632183908,
+   "val_top1_hit": 0.5310734463276836,
+   "minus_A1": {
+    "diff": 0.12643678160919541,
+    "ci": [
+     0.0789,
+     0.1775
+    ]
+   }
+  },
+  "s_bb": {
+   "test_top1_hit": 0.5229885057471264,
+   "val_top1_hit": 0.5254237288135594,
+   "minus_A1": {
+    "diff": 0.14655172413793102,
+    "ci": [
+     0.1023,
+     0.1914
+    ]
+   }
+  },
+  "lesion_found_by_size": {
+   "5-8": {
+    "z": 0.409,
+    "s_cbm": 0.551,
+    "in_top5": 0.687
+   },
+   "<=5": {
+    "z": 0.127,
+    "s_cbm": 0.19,
+    "in_top5": 0.228
+   },
+   ">8": {
+    "z": 0.455,
+    "s_cbm": 0.58,
+    "in_top5": 0.761
+   }
+  }
+ },
+ "end_to_end_image": {
+  "n": 348,
+  "top1_hit": 0.5028735632183908,
+  "malignancy_auroc_all": 0.7316459996602684,
+  "malignancy_auroc_when_hit": 0.8450980392156863
+ },
+ "report_decomposition_max_abs_error": 2.220446049250313e-16
+}
