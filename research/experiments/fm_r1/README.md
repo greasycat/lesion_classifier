@@ -65,8 +65,52 @@ holds a focal-density axis that a probe would find, not a zero-shot result.
 - Zero-shot prompts are unreliable: the sign of the "mass" direction flips between models and prompts, and descriptor
   / malignancy prompts are at chance (as expected from screening BI-RADS 0-2 reports that rarely describe suspicious
   masses). Mammo-CLIP and Mammo-FM add nothing to the concept or report side.
-- Next, if wanted (needs a go: it is a fit, though a light one): logistic probes on the frozen region embeddings
-  (mass-present, shape, margin) fitted on CBIS Mass-Training, scored on TOMPEI, against the concept model.
+- Next: logistic probes on the frozen embeddings (below).
+
+## Probes on the frozen embeddings (`scripts/fm/fm_probe.py`, training go 2026-10-13)
+
+Logistic (ridge for size) probes on the concatenated 20 + 40 mm region embeddings, fitted on CBIS Mass-Training
+patients outside the concept model's validation split; that split picks C / alpha and the fusion weights. Features,
+targets and negatives as the concept model; nothing tuned on Mass-Test or TOMPEI.
+
+**Mass-present probe as the second opinion** (TOMPEI clean + normals; CBIS in brackets):
+
+| | Candidate AUROC | R@1 | R@5 | R@10 | Sens. at 0.5 / 1 / 2 false per image | Mass vs normal |
+|---|---|---|---|---|---|---|
+| A1 | 0.68 [0.76] | 0.45 [0.36] | 0.87 [0.61] | 0.94 | 0.40 / 0.57 / 0.73 | 0.66 |
+| CBM present | 0.76 [0.94] | 0.43 [0.54] | 0.89 [0.71] | 0.95 | 0.29 / 0.54 / 0.78 | 0.62 |
+| Mammo-CLIP probe | 0.83 [0.94] | 0.62 [0.51] | 0.91 [0.68] | 0.95 | 0.54 / 0.69 / 0.81 | 0.73 |
+| Mammo-FM probe | **0.87** [0.95] | **0.71** [0.56] | 0.92 [0.69] | 0.95 | 0.63 / 0.73 / 0.84 | 0.77 |
+| A1 + Mammo-FM probe | 0.87 [0.94] | 0.69 [0.55] | **0.93** [0.70] | 0.96 | **0.68 / 0.79 / 0.87** | **0.79** |
+| A1 + CBM + Mammo-FM probe | 0.84 [0.96] | 0.58 [0.59] | 0.92 [0.71] | 0.96 | 0.49 / 0.72 / 0.86 | 0.71 |
+| ceiling (top 20) | | | | 0.97 [0.75] | | |
+
+Paired vs A1 on TOMPEI: A1 + Mammo-FM probe recall@1 **+0.24 [0.20, 0.28]**, recall@5 **+0.06 [0.03, 0.09]**; A1 + CBM
++ Mammo-FM probe +0.13 [0.08, 0.17] / +0.06 [0.03, 0.08]. **Passes the kill rule** (recall@5 > +0.05 and fewer false
+regions: 0.57 -> 0.79 sensitivity at 1 false region per image).
+
+- The fusion rule fixed on CBIS validation prefers the three-way fusion (val top-1 0.548 vs 0.520), because the concept
+  model is in-distribution there. Off-site the concept model's present head pulls the ranking down (its weight is
+  large), so A1 + Mammo-FM probe is better on TOMPEI. Choosing between them on TOMPEI would be test-set selection;
+  a site-neutral validation set (e.g. INbreast as calibration, per the round-2 plan) would be the right arbiter.
+- On CBIS (in-distribution for the concept model) the probes are level with or slightly below the concept model.
+
+**Lesion-centred concepts** (probe vs concept model, same masses; paired CIs):
+
+| | CBIS shape / margin / both top-1 | CBIS concept AUROC | CBIS malignancy (bottleneck / direct) | TOMPEI shape / margin / both | TOMPEI concept AUROC | TOMPEI size r | TOMPEI malignancy (bottleneck / direct) |
+|---|---|---|---|---|---|---|---|
+| Concept model | 0.49 / 0.54 / 0.30 | 0.76 | 0.83 / 0.82 (black box) | 0.29 / 0.33 / 0.12 | 0.65 | 0.39 | 0.76 / 0.74 |
+| Mammo-CLIP probe | 0.42 / 0.52 / 0.27 | 0.70 | 0.71 / 0.77 | 0.30 / 0.27 / 0.08 | 0.59 | 0.50 | 0.72 / 0.65 |
+| Mammo-FM probe | 0.44 / 0.53 / 0.25 | 0.73 | 0.74 / 0.81 | **0.46** / 0.34 / **0.18** | 0.65 | 0.50 | 0.75 / 0.77 |
+
+Mammo-FM probe vs concept model: CBIS both top-1 -0.05 [-0.11, 0.01], bottleneck malignancy -0.08 [-0.13, -0.04];
+TOMPEI both top-1 **+0.06 [0.03, 0.09]**, bottleneck malignancy -0.01 [-0.06, 0.04]. Its TOMPEI shape gain comes
+without any TOMPEI labels (the per-site Platt maps in `../cbm_r1/recal_tompei.json` reach 0.53 / 0.61 using them).
+
+**Reading.** A linear read-out of Mammo-FM's frozen region embedding is the best second opinion we have off-site: it
+puts the mass first in 69-71 % of TOMPEI images (A1 45 %), finds 79 % of masses at 1 false region per image (A1 57 %),
+and separates mass from normal images at 0.79 (A1 0.66). For descriptors it trades CBIS accuracy for transfer: below
+the concept model in-distribution, better on TOMPEI shape, level on malignancy. Mammo-CLIP is consistently weaker.
 
 ## Caveats
 - Input is our windowed 0.125 mm breast frame turned chest wall left, not the authors' DICOM -> PNG pipeline; CBIS is
@@ -75,6 +119,8 @@ holds a focal-density axis that a probe would find, not a zero-shot result.
 - Weights chosen on 175 CBIS validation images by top-1 hit among 5 candidates; noisy, and CBIS-specific.
 
 ## Files
+- `fm_probe.json`: probe fits (C / alpha, validation AUROC per slot), fusion weights, detection metrics per scorer with
+  paired CIs, lesion-centred concept / size / malignancy metrics for the probes and the concept model.
 - `fm_eval.json`: everything above, per scorer (AUROC, recall at 1/3/5/10/20, FROC, paired deltas with CIs,
   image AUROC), the fusion weights, and lesion-centred zero-shot metrics.
 - Embeddings: `/data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/{train,test,tompei,text}.npz` (not in git).
