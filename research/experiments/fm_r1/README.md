@@ -112,6 +112,49 @@ puts the mass first in 69-71 % of TOMPEI images (A1 45 %), finds 79 % of masses 
 and separates mass from normal images at 0.79 (A1 0.66). For descriptors it trades CBIS accuracy for transfer: below
 the concept model in-distribution, better on TOMPEI shape, level on malignancy. Mammo-CLIP is consistently weaker.
 
+## DMID: a third site (added 2026-10-13)
+
+DMID (Oza et al., Biomed Eng Lett 2024; figshare 24522883, CC BY 4.0): 510 images from Samved Hospital, Ahmedabad,
+on a Siemens MAMMOMAT 3000 Nova (film / CR era, 8-bit secondary-capture DICOMs). Prepared by
+`scripts/cbm/prep_dmid.py` + `prep_cbm.py --split dmid [--cands 20]`; never fitted on. Assumptions:
+- **Spacing 0.05 mm** (not in the files): both image sizes are a 24 x 30 or 18 x 24 cm cassette at 50 um, and the breast
+  frames then measure like CBIS (CC median 108 x 200 mm vs 101 x 210 mm).
+- **No patient IDs**: bootstrap groups = blocks of 4 consecutive images (the files run MLO-L, MLO-R, CC-L, CC-R).
+- Masses: 333 of 349 matched to their mask (16 merged or unmatched, those images left out of the clean set); 28
+  images without a mask file use the listed circle. Margin from the dataset's code (circumscribed / spiculated /
+  ill-defined), shape from report words on single-mass images only.
+- Set as TOMPEI: clean single-mass images (169 masses, 47 % malignant) + 200 normal images from the same site.
+
+| DMID | Candidate AUROC | R@1 | R@5 | R@10 | Sens. at 0.5 / 1 / 2 false per image | Mass vs normal |
+|---|---|---|---|---|---|---|
+| A1 | 0.58 | 0.24 | 0.54 | 0.65 | 0.11 / 0.19 / 0.30 | 0.58 |
+| CBM present | 0.79 | 0.46 | 0.65 | 0.72 | 0.40 / 0.53 / 0.60 | 0.72 |
+| Mammo-FM zero-shot | 0.82 | 0.44 | 0.66 | 0.73 | 0.45 / 0.48 / 0.55 | 0.76 |
+| Mammo-FM probe | **0.88** | **0.58** | **0.71** | 0.73 | **0.55 / 0.62 / 0.69** | **0.81** |
+| A1 + Mammo-FM probe | 0.88 | 0.57 | 0.70 | 0.73 | 0.56 / 0.63 / 0.70 | 0.81 |
+| A1 + CBM + Mammo-FM probe | 0.88 | 0.57 | 0.71 | 0.73 | 0.53 / 0.62 / 0.69 | 0.80 |
+| ceiling (top 20) | | | | 0.76 | | |
+
+Paired vs A1: A1 + CBM + Mammo-FM probe recall@1 +0.34 [0.24, 0.44], recall@5 +0.17 [0.07, 0.27]. Mammo-CLIP zero-shot
+is again inverted (0.19). Here the two fusions agree, so the CBIS-chosen three-way rule costs nothing.
+
+Lesion-centred (169 masses, 81 pseudo-patients; wide CIs):
+
+| DMID | shape / margin / both top-1 | concept AUROC | size r (pred / true) | malignancy bottleneck / direct |
+|---|---|---|---|---|
+| Concept model | 0.27 / 0.54 / 0.21 | 0.74 | 0.50 (0.47) | 0.80 / 0.80 (black box) |
+| Mammo-CLIP probe | 0.35 / 0.56 / 0.21 | 0.77 | 0.60 (0.57) | 0.86 / 0.75 |
+| Mammo-FM probe | 0.44 / 0.52 / 0.35 | 0.72 | 0.75 (0.64) | 0.78 / 0.77 |
+
+Mammo-FM probe vs concept model: both top-1 +0.14 [0.00, 0.28]; bottleneck malignancy -0.02 [-0.11, 0.06]. All
+models put DMID masses at about half the annotated radius (CBIS ratio 1.0): the DMID outlines look generous
+(median radius 11-12 mm vs 6 mm on CBIS), or the spacing guess is off; size on DMID is not interpretable.
+
+**DMID reading.** A1 transfers worst here (candidate AUROC 0.58, first pick right 24 %), and the frozen-embedding
+probe recovers most of the gap: first pick right 57-58 %, mass vs normal 0.81. Same direction as TOMPEI, larger
+effect. Descriptors: shape transfers better from the Mammo-FM probe than from the concept model (third site in a
+row with the gain off-site), margins level, malignancy level.
+
 ## Caveats
 - Input is our windowed 0.125 mm breast frame turned chest wall left, not the authors' DICOM -> PNG pipeline; CBIS is
   digitised film, which neither model saw. Both could lower zero-shot scores.

@@ -13,7 +13,8 @@ when the box holds none. The whole-map mean is the models' own image embedding. 
 'eos' pooling; prompts fixed below before any scoring.
 
 Points: train (CBIS Mass-Training, index top-5 + lesion centres + random points), test (CBIS Mass-Test, top-20 from
-cands_k20.jsonl + lesion centres + random), tompei (TOMPEI-CMMD, all images incl. normals, top-20 + lesion centres).
+cands_k20.jsonl + lesion centres + random), tompei (TOMPEI-CMMD, all images incl. normals, top-20 + lesion centres),
+dmid (DMID, as tompei; added 2026-10-13, --splits dmid).
 
 Run:  cd research && /data/1TB/envs/fm/bin/python scripts/fm/fm_extract.py --model mammoclip|mammofm
 Out:  /data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/<split>.npz, text.npz (not in git)
@@ -130,7 +131,7 @@ def main(name):
     od.mkdir(parents=True, exist_ok=True)
     np.savez(od / "text.npz", logit_scale=scale, **{f"{k}": v for k, v in encode_text(txt, tproj, tok, dev).items()},
              **{f"prompts_{k}": np.array(v) for k, v in PROMPTS.items()})
-    for split in ("train", "test", "tompei"):
+    for split in SPLITS:
         R = [json.loads(l) for l in open(ROOT / split / "index.jsonl")]
         f20 = ROOT / split / "cands_k20.jsonl"
         k20 = {json.loads(l)["idx"]: json.loads(l)["cands"] for l in open(f20)} if f20.exists() else {}
@@ -162,4 +163,7 @@ def main(name):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=list(MODELS), required=True)
-    main(ap.parse_args().model)
+    ap.add_argument("--splits", default="train,test,tompei")
+    a = ap.parse_args()
+    SPLITS = a.splits.split(",")
+    main(a.model)

@@ -28,10 +28,10 @@ OUT = Path(__file__).resolve().parents[2] / "experiments" / "cbm_r1"
 FP = (0.25, 0.5, 1, 2, 4, 8)
 
 res = {}
-for ds in ("test", "tompei"):
+for ds in ("test", "tompei", "dmid"):
     R = {json.loads(l)["idx"]: json.loads(l) for l in open(T.ROOT / ds / "index.jsonl")}
     K = {json.loads(l)["idx"]: json.loads(l)["cands"] for l in open(T.ROOT / ds / "cands_k20.jsonl")}
-    keep = [i for i, r in R.items() if not r["lesions"] or ds == "test" or
+    keep = [i for i, r in R.items() if (not r["lesions"] and r.get("multiplicity", "Normal") == "Normal") or ds == "test" or
             (r.get("multiplicity") == "Single" and len(r["lesions"]) == 1)]
     rows = [{"idx": i, "k": k + 1, "z": c["z"], "hit": int(any(c["hits"])), "les": bool(R[i]["lesions"]),
              "hits": c["hits"]} for i in keep for k, c in enumerate(K[i])]
@@ -58,6 +58,6 @@ for ds in ("test", "tompei"):
     if out["n_normal_images"]:
         G = D.groupby("idx").agg(z=("z", "max"), les=("les", "first"))
         out["image_mass_vs_normal_auroc_max_z"] = round(float(roc_auc_score(G.les, G.z)), 4)
-    res["cbis_test" if ds == "test" else "tompei_clean"] = out
+    res[{"test": "cbis_test", "tompei": "tompei_clean", "dmid": "dmid_clean"}[ds]] = out
 json.dump(res, open(OUT / "a1_detection.json", "w"), indent=1)
 print(json.dumps(res, indent=1))

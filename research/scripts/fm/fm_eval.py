@@ -165,9 +165,9 @@ def main():
         fits[f"signed:A1+CBM+{v}"] = choose(V, ["pc", v], [ALPHAS, SIGNED])
     res = {"n_val_images": int(V.idx.nunique()), "fusion_fits": fits}
 
-    for ds in ("test", "tompei"):
+    for ds in ("test", "tompei", "dmid"):
         Rall, Fx = T.load_split(ds)
-        keep = [r for r in Rall if ds == "test" or not r["lesions"] or
+        keep = [r for r in Rall if ds == "test" or (not r["lesions"] and r.get("multiplicity", "Normal") == "Normal") or
                 (r.get("multiplicity") == "Single" and len(r["lesions"]) == 1)]
         R = {r["idx"]: r for r in keep}
         k20 = {json.loads(l)["idx"]: json.loads(l)["cands"] for l in open(T.ROOT / ds / "cands_k20.jsonl")}
@@ -219,7 +219,7 @@ def main():
             con[f"{m}_image_malignancy_auroc"] = {t: round(float(roc_auc_score(ym, Ii.loc[ym.index, t])), 4)
                                                   for t in ("malignancy", "malignancy_alt")}
         out["lesion_centred_zero_shot"] = con
-        res["cbis_test" if ds == "test" else "tompei_clean"] = out
+        res[{"test": "cbis_test", "tompei": "tompei_clean", "dmid": "dmid_clean"}[ds]] = out
         print(ds, "done", flush=True)
 
     json.dump(res, open(OUT / "fm_eval.json", "w"), indent=1, default=float)
