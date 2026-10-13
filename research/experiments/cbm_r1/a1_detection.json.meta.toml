@@ -1,4 +1,4 @@
 purpose     = "A1's own detection from its top-20 candidates: candidate-level AUROC of its score, FROC (mass sensitivity vs false regions per image), hit rate by rank, image mass-vs-normal AUROC (CBIS Mass-Test, TOMPEI clean + normals)"
-expectation = "candidate AUROC above 0.5, low sensitivity at <= 1 false region per image (result: candidate AUROC 0.76 CBIS / 0.68 TOMPEI; sensitivity 0.43 / 0.57 at 1 false region per image; TOMPEI mass vs normal 0.66; DMID added 2026-10-13: candidate AUROC 0.58, sensitivity 0.19 at 1 false region per image, mass vs normal 0.58)"
+expectation = "candidate AUROC above 0.5, low sensitivity at <= 1 false region per image (result: candidate AUROC 0.76 CBIS / 0.68 TOMPEI; sensitivity 0.43 / 0.57 at 1 false region per image; TOMPEI mass vs normal 0.66; DMID added 2026-10-13: candidate AUROC 0.58, sensitivity 0.19 at 1 false region per image, mass vs normal 0.58; VinDr added 2026-10-13: candidate AUROC 0.69, mass vs normal 0.67)"
 created     = 2026-10-12
 produced_by = "scripts/cbm/a1_detection.py"

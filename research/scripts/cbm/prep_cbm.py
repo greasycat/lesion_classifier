@@ -13,6 +13,8 @@ Split cdd = CDD-CESM low-energy mass images (external validation, never trained 
 hand-drawn regions rasterised and kept when equivalent radius is 2-30 mm (regions carry no class); labels per image.
 Split tompei = TOMPEI-CMMD (CMMD FFDM, MLO): records from prep_tompei.py, lesion images + normal breasts (no lesions).
 Split dmid (added 2026-10-13) = DMID (CR / digitised, CC + MLO): records from prep_dmid.py, lesion images + normals.
+Split vindr (added 2026-10-13) = VinDr-Mammo (FFDM, CC + MLO): records from prep_vindr.py (box-inscribed ellipse masks),
+mass images + normal exams.
 Negatives for training: candidates that hit nothing + 4 random breast points >= 15 mm from every lesion.
 
 Run:  cd research && PYTHONPATH=../third_party/GMIC uv run --project .. --with pydicom --with scikit-learn \\
@@ -80,6 +82,8 @@ def records(split):
         return cdd_records()
     if split == "dmid":                                # built by prep_dmid.py (grey PNGs, one mask per mass)
         return json.load(open(DMID / "derived_records.json"))
+    if split == "vindr":                               # built by prep_vindr.py (DICOM paths, ellipse masks from boxes)
+        return json.load(open("/data/1TB/breasts/vindr-mammo/derived/records.json"))
     if split == "tompei":                              # built by prep_tompei.py (annotation-to-DICOM matching, labels)
         return json.load(open("/data/1TB/breasts/tompei-cmmd/derived_records.json"))
     if split == "test":
@@ -130,7 +134,7 @@ def load(r):
         if "poly" in L:
             les.append(rc.mask_to_frame(poly_mask(L["poly"], img.shape), g))
             continue
-        m = rc.read_image(root / L["mask"]) > 0              # dmid masks are absolute paths
+        m = rc.read_image(root / L["mask"]) > 0              # dmid / vindr masks (and vindr images) are absolute paths
         les.append(rc.mask_to_frame(m, g) if m.shape == tuple(g["orig_shape"]) else None)
     return r, cr, les
 
@@ -163,7 +167,7 @@ def main(split, k=5, cands_only=False):
         for i, (r, cr, les) in enumerate(pool.imap(load, D, chunksize=2)):
             if min(cr.shape) < fm.PATCH or any(L is None for L in les):
                 continue
-            if r.get("root") in ("cdd", "cmmd", "dmid") and les:  # external sets: keep mass-sized regions (2-30 mm radius)
+            if r.get("root") in ("cdd", "cmmd", "dmid", "vindr") and les:  # external sets: keep mass-sized regions (2-30 mm radius)
                 keep = [k for k, L in enumerate(les) if 2.0 <= np.sqrt(L.sum() / np.pi) * PX <= 30.0]
                 r = r | {"lesions": [r["lesions"][k] for k in keep], "n_regions_raw": len(les)}
                 les = [les[k] for k in keep]
@@ -232,7 +236,7 @@ def main(split, k=5, cands_only=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["train", "test", "cdd", "tompei", "dmid"], default="test")
+    ap.add_argument("--split", choices=["train", "test", "cdd", "tompei", "dmid", "vindr"], default="test")
     ap.add_argument("--cands", type=int, default=0, help="only write <split>/cands_k<N>.jsonl with A1's top N")
     a = ap.parse_args()
     main(a.split, a.cands or 5, bool(a.cands))

@@ -14,7 +14,7 @@ when the box holds none. The whole-map mean is the models' own image embedding. 
 
 Points: train (CBIS Mass-Training, index top-5 + lesion centres + random points), test (CBIS Mass-Test, top-20 from
 cands_k20.jsonl + lesion centres + random), tompei (TOMPEI-CMMD, all images incl. normals, top-20 + lesion centres),
-dmid (DMID, as tompei; added 2026-10-13, --splits dmid).
+dmid (DMID, as tompei; added 2026-10-13, --splits dmid), vindr (VinDr-Mammo, as tompei; added 2026-10-13).
 
 Run:  cd research && /data/1TB/envs/fm/bin/python scripts/fm/fm_extract.py --model mammoclip|mammofm
 Out:  /data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/<split>.npz, text.npz (not in git)

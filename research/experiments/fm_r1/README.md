@@ -155,6 +155,44 @@ probe recovers most of the gap: first pick right 57-58 %, mass vs normal 0.81. S
 effect. Descriptors: shape transfers better from the Mammo-FM probe than from the concept model (third site in a
 row with the gain off-site), margins level, malignancy level.
 
+## VinDr-Mammo: a fourth site (added 2026-10-13)
+
+VinDr-Mammo (Nguyen et al., Sci Data 2023; PhysioNet 1.0.0, checksums verified): 5,000 FFDM exams from two hospitals
+in Hanoi (Siemens Mammomat Inspiration 76 %, Planmed Nuance 19 %, IMS Giotto 5 %); spacing in the files. Prepared by
+`scripts/cbm/prep_vindr.py` + `prep_cbm.py --split vindr [--cands 20]`; never fitted on (both official splits used).
+- **Mammo-CLIP saw VinDr in pretraining** (see Models above): its VinDr rows are not external. Mammo-FM's
+  pretraining sites do not include VinDr.
+- Masses are **boxes only**: mask = the ellipse inscribed in the box; hit = candidate within 4 mm of it, as elsewhere.
+- **No shape / margin labels**: concept metrics do not exist on VinDr. **No pathology**: "malignant" below is a
+  BI-RADS proxy (finding BI-RADS 4-5 = suspicious vs 3 = probably benign), not biopsy.
+- Set: clean single-mass images (1,002 masses, 541 exams, 50 % BI-RADS 4-5) + 1,000 normal images (250 exams whose four
+  images are all BI-RADS 1 with no finding, seed 0). Bootstrap groups = exams.
+
+| VinDr | Candidate AUROC | R@1 | R@5 | R@10 | Sens. at 0.5 / 1 / 2 false per image | Mass vs normal |
+|---|---|---|---|---|---|---|
+| A1 | 0.69 | 0.45 | 0.70 | 0.77 | 0.35 / 0.50 / 0.62 | 0.67 |
+| CBM present | 0.83 | 0.53 | 0.76 | 0.82 | 0.47 / 0.61 / 0.69 | 0.71 |
+| Mammo-FM zero-shot | 0.78 | 0.40 | 0.61 | 0.73 | 0.42 / 0.47 / 0.51 | 0.69 |
+| Mammo-CLIP probe (not external) | 0.85 | 0.43 | 0.71 | 0.80 | 0.39 / 0.47 / 0.57 | 0.67 |
+| Mammo-FM probe | **0.91** | 0.61 | 0.78 | 0.82 | 0.54 / 0.63 / 0.70 | 0.75 |
+| A1 + Mammo-FM probe | 0.90 | 0.62 | 0.80 | 0.83 | **0.60** / 0.67 / 0.73 | 0.77 |
+| A1 + CBM + Mammo-FM probe | 0.90 | **0.63** | **0.80** | **0.84** | 0.60 / **0.69 / 0.75** | **0.77** |
+| ceiling (top 20) | | | | 0.84 | | |
+
+Paired vs A1: A1 + CBM + Mammo-FM probe recall@1 +0.18 [0.14, 0.22], recall@5 +0.10 [0.07, 0.14]; A1 + CBM alone
++0.11 / +0.07. Mammo-FM zero-shot alone is below A1 here (recall@5 -0.09 [-0.13, -0.05]), unlike DMID and TOMPEI; the
+probe fixes that. Mammo-CLIP zero-shot again inverted (0.26).
+
+Lesion-centred (1,002 masses, 541 exams), BI-RADS-proxy malignancy AUROC, bottleneck / direct: concept model
+0.71 / 0.72 (black box); Mammo-FM probe 0.74 / 0.67 (bottleneck vs concept model +0.03 [-0.02, 0.07]); Mammo-CLIP
+probe 0.68 / 0.68. Size: r 0.49-0.63, predicted radius 0.67-0.75 of the box-ellipse radius (median 10 mm); expected,
+since a box-inscribed ellipse overstates an irregular mass.
+
+**VinDr reading.** A1 transfers better here than to DMID (0.69 vs 0.58) and the gain shrinks with the gap, but keeps
+its sign and CI: the CBIS-chosen three-way fusion puts the right candidate first 63 % vs 45 % and in the top 5 80 % vs
+70 %, at the top-20 ceiling by k = 10. Four sites (CBIS, TOMPEI, DMID, VinDr), same direction. Malignancy stays level
+with the concept model; descriptors cannot be checked here.
+
 ## Caveats
 - Input is our windowed 0.125 mm breast frame turned chest wall left, not the authors' DICOM -> PNG pipeline; CBIS is
   digitised film, which neither model saw. Both could lower zero-shot scores.
@@ -166,4 +204,4 @@ row with the gain off-site), margins level, malignancy level.
   paired CIs, lesion-centred concept / size / malignancy metrics for the probes and the concept model.
 - `fm_eval.json`: everything above, per scorer (AUROC, recall at 1/3/5/10/20, FROC, paired deltas with CIs,
   image AUROC), the fusion weights, and lesion-centred zero-shot metrics.
-- Embeddings: `/data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/{train,test,tompei,text}.npz` (not in git).
+- Embeddings: `/data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/{train,test,tompei,dmid,vindr,text}.npz` (not in git).
