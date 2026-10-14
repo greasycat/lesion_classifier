@@ -15,6 +15,9 @@ Split tompei = TOMPEI-CMMD (CMMD FFDM, MLO): records from prep_tompei.py, lesion
 Split dmid (added 2026-10-13) = DMID (CR / digitised, CC + MLO): records from prep_dmid.py, lesion images + normals.
 Split vindr (added 2026-10-13) = VinDr-Mammo (FFDM, CC + MLO): records from prep_vindr.py (box-inscribed ellipse masks),
 mass images + normal exams.
+Split msynth (added 2026-10-14) = M-SYNTH held-out test phantoms (manifests/msynth/test.csv, phantom-disjoint from A1's
+training): all lesion renders + lesion-free renders deduplicated by pixels; already in A's frame (0.085 mm, chest wall on
+top), cropped to the stored breast mask's bounding box, breast mask = the stored one (as the production heatmap).
 Negatives for training: candidates that hit nothing + 4 random breast points >= 15 mm from every lesion.
 
 Run:  cd research && PYTHONPATH=../third_party/GMIC uv run --project .. --with pydicom --with scikit-learn \\
@@ -77,7 +80,20 @@ def cdd_records():
     return out
 
 
+def msynth_records():
+    T = pd.read_csv(core.MANIFESTS / "test.csv")
+    T = pd.concat([T[T.lesion_present == 1], T[T.lesion_present == 0].drop_duplicates("pixel_sha1")])
+    return [{"image": r.image, "root": "msynth", "patient_id": r.phantom_id, "view": "CC", "spacing_mm": core.PX_MM,
+             "split": "msynth", "multiplicity": "Single" if r.lesion_present else "Normal",
+             "msynth": {"density": r.breast_density, "lesion_density": float(r.lesion_density),
+                        "radius_mm": float(r.lesion_radius_mm), "dose_pct": int(r.dose_pct)},
+             "lesions": [{"mask": r["mask"], "shape": "N/A", "margins": "N/A", "pathology": "UNKNOWN", "subtlety": -1,
+                          "density": -1}] if r.lesion_present else []} for _, r in T.iterrows()]
+
+
 def records(split):
+    if split == "msynth":
+        return msynth_records()
     if split == "cdd":
         return cdd_records()
     if split == "dmid":                                # built by prep_dmid.py (grey PNGs, one mask per mass)
@@ -123,6 +139,12 @@ def poly_mask(js, shape):
 
 
 def load(r):
+    if r.get("root") == "msynth":                      # already A's frame; crop to the stored breast mask's box
+        bm = core.load_mask(core.breast_mask_path(r["image"]))
+        ys, xs = np.nonzero(bm)
+        t, b, l, rr = 0, ys.max() + 1, xs.min(), xs.max() + 1
+        les = [core.load_mask(L["mask"])[t:b, l:rr] for L in r["lesions"]]
+        return r | {"_bm": bm[t:b, l:rr]}, core.load_msynth(r["image"])[t:b, l:rr], les
     root = {"cdd": CDD, "cmmd": fm.dataset_dir("cmmd"), "dmid": DMID}.get(r.get("root"), CBIS)
     img = rc.read_image(root / r["image"])
     g, crop, _ = rc.frame_geom(img, r["spacing_mm"])
@@ -167,13 +189,13 @@ def main(split, k=5, cands_only=False):
         for i, (r, cr, les) in enumerate(pool.imap(load, D, chunksize=2)):
             if min(cr.shape) < fm.PATCH or any(L is None for L in les):
                 continue
-            if r.get("root") in ("cdd", "cmmd", "dmid", "vindr") and les:  # external sets: keep mass-sized regions (2-30 mm radius)
+            if r.get("root") in ("cdd", "cmmd", "dmid", "vindr", "msynth") and les:  # external sets: keep mass-sized regions (2-30 mm radius)
                 keep = [k for k, L in enumerate(les) if 2.0 <= np.sqrt(L.sum() / np.pi) * PX <= 30.0]
                 r = r | {"lesions": [r["lesions"][k] for k in keep], "n_regions_raw": len(les)}
                 les = [les[k] for k in keep]
                 if not les:
                     continue
-            bm = rc.breast_mask(cr)
+            bm = r.pop("_bm") if "_bm" in r else rc.breast_mask(cr)
             x, bg = core.standardise(cr, bm)
             z = core.cell_logits(net, x, bg)
             hz = [cv2.dilate(L.astype(np.uint8), fm.disk(HIT_MM / PX)).astype(bool) for L in les]
@@ -214,7 +236,7 @@ def main(split, k=5, cands_only=False):
                               "bbox": [int(yy.min()), int(xx.min()), int(yy.max()), int(xx.max())] if len(yy) else None})
             f = out / "frames" / f"{i:05d}.npz"
             np.savez_compressed(f, img=f8, breast=bm2, lesions=np.stack(les2) if les2 else np.zeros((0, h2, w2), bool))
-            rows.append({k: r[k] for k in ("multiplicity", "split", "n_regions_raw", "laterality") if k in r} |
+            rows.append({k: r[k] for k in ("multiplicity", "split", "n_regions_raw", "laterality", "msynth") if k in r} |
                         {"idx": i, "frame": str(f), "image": r["image"], "patient_id": r["patient_id"], "view": r["view"],
                          "hw": [h2, w2], "z_max": cands[0]["z"] if cands else None, "cands": cands, "rand": rand,
                          "lesions": lrows})
@@ -236,7 +258,7 @@ def main(split, k=5, cands_only=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["train", "test", "cdd", "tompei", "dmid", "vindr"], default="test")
+    ap.add_argument("--split", choices=["train", "test", "cdd", "tompei", "dmid", "vindr", "msynth"], default="test")
     ap.add_argument("--cands", type=int, default=0, help="only write <split>/cands_k<N>.jsonl with A1's top N")
     a = ap.parse_args()
     main(a.split, a.cands or 5, bool(a.cands))

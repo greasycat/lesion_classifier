@@ -1,4 +1,4 @@
 purpose     = "candidate AUROC (A1's top-20 on mass images, hit vs miss) for every scorer on CBIS Mass-Test, TOMPEI, DMID and VinDr, collated from fm_probe.json / fm_eval.json"
-expectation = "none (collation; result: Mammo-FM probe best or within 0.01 of best on every set, 0.87-0.95 vs A1 0.58-0.76; Mammo-CLIP zero-shot inverted everywhere; fusing A1 adds little over the Mammo-FM probe alone)"
+expectation = "none (collation; result: Mammo-FM probe best or within 0.01 of best on every set, 0.87-0.95 vs A1 0.58-0.76; Mammo-CLIP zero-shot inverted everywhere; fusing A1 adds little over the Mammo-FM probe alone; M-SYNTH column added 2026-10-14: A1 best there (0.87), Mammo-FM probe 0.81)"
 created     = 2026-10-14
 produced_by = "scripts/fm/candidate_auroc.py"

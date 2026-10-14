@@ -141,7 +141,7 @@ def main():
         fits[f"A1+CBM+probe_{m}"] = F.choose(V, ["pc", f"probe_{m}"])
     res["fusion_fits"] = fits
 
-    for ds in ("test", "tompei", "dmid", "vindr"):
+    for ds in ("test", "tompei", "dmid", "vindr", "msynth"):
         Rall, Fx = T.load_split(ds)
         keep = [r for r in Rall if ds == "test" or (not r["lesions"] and r.get("multiplicity", "Normal") == "Normal") or
                 (r.get("multiplicity") == "Single" and len(r["lesions"]) == 1)]
@@ -209,7 +209,7 @@ def main():
         con["concept_model"]["malig_auroc_blackbox"] = con["concept_model"].pop("malig_auroc_p_bb")
         con["concept_model"]["malig_auroc_bottleneck"] = con["concept_model"].pop("malig_auroc_p_cbm")
         out["lesion_centred"] = con
-        res[{"test": "cbis_test", "tompei": "tompei_clean", "dmid": "dmid_clean", "vindr": "vindr_clean"}[ds]] = out
+        res[{"test": "cbis_test", "tompei": "tompei_clean", "dmid": "dmid_clean", "vindr": "vindr_clean", "msynth": "msynth_test"}[ds]] = out
         print(ds, "done", flush=True)
 
     json.dump(res, open(F.OUT / "fm_probe.json", "w"), indent=1, default=float)

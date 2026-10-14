@@ -165,7 +165,7 @@ def main():
         fits[f"signed:A1+CBM+{v}"] = choose(V, ["pc", v], [ALPHAS, SIGNED])
     res = {"n_val_images": int(V.idx.nunique()), "fusion_fits": fits}
 
-    for ds in ("test", "tompei", "dmid", "vindr"):
+    for ds in ("test", "tompei", "dmid", "vindr", "msynth"):
         Rall, Fx = T.load_split(ds)
         keep = [r for r in Rall if ds == "test" or (not r["lesions"] and r.get("multiplicity", "Normal") == "Normal") or
                 (r.get("multiplicity") == "Single" and len(r["lesions"]) == 1)]
@@ -216,10 +216,12 @@ def main():
                 con[f"{m}_{b}"] = met
             Ii = I.set_index("idx")
             ym = pd.Series({r["idx"]: int(any(L["pathology"] == "MALIGNANT" for L in r["lesions"])) for r in Rx})
+            if ym.nunique() < 2:                       # M-SYNTH: simulated lesions carry no malignancy
+                continue
             con[f"{m}_image_malignancy_auroc"] = {t: round(float(roc_auc_score(ym, Ii.loc[ym.index, t])), 4)
                                                   for t in ("malignancy", "malignancy_alt")}
         out["lesion_centred_zero_shot"] = con
-        res[{"test": "cbis_test", "tompei": "tompei_clean", "dmid": "dmid_clean", "vindr": "vindr_clean"}[ds]] = out
+        res[{"test": "cbis_test", "tompei": "tompei_clean", "dmid": "dmid_clean", "vindr": "vindr_clean", "msynth": "msynth_test"}[ds]] = out
         print(ds, "done", flush=True)
 
     json.dump(res, open(OUT / "fm_eval.json", "w"), indent=1, default=float)

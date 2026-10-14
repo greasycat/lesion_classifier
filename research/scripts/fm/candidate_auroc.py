@@ -1,10 +1,11 @@
 # purpose:     one table and figure of candidate AUROC (A1's top-20 on mass images, hit vs miss) for every scorer on
-#              every set we hold: CBIS Mass-Test, TOMPEI, DMID, VinDr
+#              every set we hold: CBIS Mass-Test, TOMPEI, DMID, VinDr, M-SYNTH test (added 2026-10-14)
 # expectation: none (collation of fm_eval.json / fm_probe.json; nothing re-run)
 # created:     2026-10-14
 """Values copied from experiments/fm_r1/fm_probe.json (A1, concept model, probes, fusions) and fm_eval.json (zero-shot,
 20 mm box). Point estimates only (the JSONs hold no AUROC CIs). CBIS Mass-Test is in-site for everything fitted on CBIS
 (concept model, probes, fusion weights); Mammo-CLIP saw VinDr in pretraining, so its VinDr cells are not external.
+M-SYNTH test = held-out phantoms of A1's own training domain (synthetic); external for everything else.
 
 Run:  cd research && uv run --project .. --with matplotlib --with pandas python scripts/fm/candidate_auroc.py
 Out:  experiments/fm_r1/candidate_auroc.{csv,png}
@@ -21,7 +22,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "experiments" / "fm_r1"
 SETS = {"cbis_test": "CBIS Mass-Test\n(in-site)", "tompei_clean": "TOMPEI-CMMD", "dmid_clean": "DMID",
-        "vindr_clean": "VinDr-Mammo"}
+        "vindr_clean": "VinDr-Mammo",
+        "msynth_test": "M-SYNTH test\n(A1's domain)"}
 ROWS = [  # (label, source file, scorer key)
     ("A1 (heatmap)", "probe", "z"),
     ("Concept model, mass-present", "probe", "pc"),
@@ -43,7 +45,7 @@ def main():
     n = {SETS[d]: (J["probe"][d]["n_masses"], J["probe"][d]["n_images"]) for d in SETS}
     T.rename(columns=lambda c: c.replace("\n", " ")).to_csv(OUT / "candidate_auroc.csv", float_format="%.3f")
 
-    fig, ax = plt.subplots(figsize=(8.6, 6.0))
+    fig, ax = plt.subplots(figsize=(10.0, 6.0))
     im = ax.imshow(T.to_numpy(), cmap="RdYlGn", vmin=0.2, vmax=1.0, aspect="auto")
     for i in range(T.shape[0]):
         for j in range(T.shape[1]):
@@ -60,7 +62,7 @@ def main():
     fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, label="candidate AUROC (0.5 = chance)")
     fig.text(0.01, 0.01, "A1's top-20 candidates on mass images, hit vs miss; bold = best per set. Fitted parts "
              "(concept model, probes, fusion weights) on CBIS Mass-Training only.\n* Mammo-CLIP saw VinDr in "
-             "pretraining (not external). Mammo-CLIP zero-shot is inverted (< 0.5) on every set.", fontsize=7.5)
+             "pretraining (not external). Mammo-CLIP zero-shot is inverted (< 0.5) on every real set.", fontsize=7.5)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(OUT / "candidate_auroc.png", dpi=160)
     print(T.to_string())

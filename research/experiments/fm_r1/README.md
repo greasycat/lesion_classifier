@@ -193,6 +193,34 @@ its sign and CI: the CBIS-chosen three-way fusion puts the right candidate first
 70 %, at the top-20 ceiling by k = 10. Four sites (CBIS, TOMPEI, DMID, VinDr), same direction. Malignancy stays level
 with the concept model; descriptors cannot be checked here.
 
+## M-SYNTH test: A1's own domain (added 2026-10-14)
+
+M-SYNTH held-out test phantoms (`manifests/msynth/test.csv`, phantom-disjoint from A1's training): 1,200 lesion renders
+(120 phantoms x 5 doses at lesion density 1.0, + densities 1.06 / 1.1 and radius 7 mm at full dose; 5-7 mm radius)
+and 600 lesion-free renders (deduplicated by pixels). `prep_cbm.py --split msynth`: the render is already A's frame,
+cropped to the stored breast mask's box; breast mask = the stored one. Bootstrap groups = phantoms. Synthetic: no
+shape / margin / malignancy labels. Fitted parts still CBIS-only, so M-SYNTH is external to everything except A1.
+
+| M-SYNTH test | Candidate AUROC | R@1 | R@5 | R@10 | Sens. at 0.5 / 1 / 2 false per image | Lesion vs normal |
+|---|---|---|---|---|---|---|
+| A1 | 0.87 | **0.83** | **0.97** | **1.00** | **0.85 / 0.90 / 0.96** | **0.91** |
+| CBM present | 0.78 | 0.57 | 0.77 | 0.91 | 0.51 / 0.55 / 0.60 | 0.68 |
+| Mammo-CLIP zero-shot | 0.51 | 0.01 | 0.20 | 0.57 | 0.00 / 0.02 / 0.05 | 0.43 |
+| Mammo-FM zero-shot | 0.66 | 0.31 | 0.64 | 0.86 | 0.35 / 0.46 / 0.47 | 0.66 |
+| Mammo-CLIP probe | 0.78 | 0.47 | 0.74 | 0.89 | 0.38 / 0.45 / 0.54 | 0.67 |
+| Mammo-FM probe | 0.81 | 0.45 | 0.74 | 0.89 | 0.43 / 0.49 / 0.55 | 0.64 |
+| A1 + Mammo-FM probe | **0.92** | 0.82 | 0.95 | 0.99 | 0.79 / 0.84 / 0.89 | 0.87 |
+| A1 + CBM + Mammo-FM probe | 0.84 | 0.66 | 0.85 | 0.96 | 0.55 / 0.60 / 0.67 | 0.71 |
+
+Paired vs A1: Mammo-FM probe alone recall@5 -0.23 [-0.28, -0.19]; A1 + Mammo-FM probe recall@1 -0.01 [-0.04, 0.02],
+recall@5 -0.02 [-0.05, -0.00]; the three-way rule -0.17 / -0.13.
+
+**M-SYNTH reading.** The ranking flips: on synthetic phantoms A1 is best and every real-data model is worse, the
+foundation models most of all (Mammo-FM zero-shot 0.66, Mammo-CLIP at chance rather than inverted). The probes recover
+part of it (0.78-0.81) but stay below A1, and fusion cannot improve on A1's ranking (recall@5 0.97 already). So
+Mammo-FM's lead is a real-image result; it does not transfer to VICTRE renders, and the CBIS-chosen three-way weights
+(which lean on the concept model) cost 0.13 of recall@5 here. Fusion weights are domain-specific.
+
 ## Caveats
 - Input is our windowed 0.125 mm breast frame turned chest wall left, not the authors' DICOM -> PNG pipeline; CBIS is
   digitised film, which neither model saw. Both could lower zero-shot scores.
@@ -200,10 +228,10 @@ with the concept model; descriptors cannot be checked here.
 - Weights chosen on 175 CBIS validation images by top-1 hit among 5 candidates; noisy, and CBIS-specific.
 
 ## Files
-- `candidate_auroc.{png,csv}`: candidate AUROC of every scorer on all four sets in one table
+- `candidate_auroc.{png,csv}`: candidate AUROC of every scorer on all five sets (four real + M-SYNTH test) in one table
   (`scripts/fm/candidate_auroc.py`, collated from the two JSONs; point estimates only).
 - `fm_probe.json`: probe fits (C / alpha, validation AUROC per slot), fusion weights, detection metrics per scorer with
   paired CIs, lesion-centred concept / size / malignancy metrics for the probes and the concept model.
 - `fm_eval.json`: everything above, per scorer (AUROC, recall at 1/3/5/10/20, FROC, paired deltas with CIs,
   image AUROC), the fusion weights, and lesion-centred zero-shot metrics.
-- Embeddings: `/data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/{train,test,tompei,dmid,vindr,text}.npz` (not in git).
+- Embeddings: `/data/1TB/breasts/cbis-ddsm/derived/fm_r1/<model>/{train,test,tompei,dmid,vindr,msynth,text}.npz` (not in git).

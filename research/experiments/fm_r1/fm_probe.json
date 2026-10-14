@@ -2662,5 +2662,605 @@
     }
    }
   }
+ },
+ "msynth_test": {
+  "n_images": 1800,
+  "n_masses": 1200,
+  "scorers": {
+   "z": {
+    "candidate_auroc": 0.8738,
+    "recall_at": {
+     "1": 0.828,
+     "3": 0.942,
+     "5": 0.972,
+     "10": 0.997,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.85
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.899
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.956
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.99
+     }
+    ],
+    "image_mass_vs_normal_auroc_max": 0.9101
+   },
+   "pc": {
+    "candidate_auroc": 0.7793,
+    "recall_at": {
+     "1": 0.567,
+     "3": 0.668,
+     "5": 0.772,
+     "10": 0.912,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.507
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.547
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.603
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.657
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.262,
+      [
+       -0.3075,
+       -0.2192
+      ]
+     ],
+     "recall@5": [
+      -0.199,
+      [
+       -0.2442,
+       -0.1542
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.6796
+   },
+   "mammofm_mass_20": {
+    "candidate_auroc": 0.664,
+    "recall_at": {
+     "1": 0.305,
+     "3": 0.512,
+     "5": 0.64,
+     "10": 0.857,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.346
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.458
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.473
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.507
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.523,
+      [
+       -0.5742,
+       -0.4733
+      ]
+     ],
+     "recall@5": [
+      -0.332,
+      [
+       -0.3958,
+       -0.2725
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.6593
+   },
+   "probe_mammoclip": {
+    "candidate_auroc": 0.7795,
+    "recall_at": {
+     "1": 0.468,
+     "3": 0.617,
+     "5": 0.736,
+     "10": 0.885,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.383
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.45
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.537
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.674
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.361,
+      [
+       -0.42,
+       -0.3041
+      ]
+     ],
+     "recall@5": [
+      -0.236,
+      [
+       -0.2909,
+       -0.1866
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.665
+   },
+   "probe_mammofm": {
+    "candidate_auroc": 0.8079,
+    "recall_at": {
+     "1": 0.45,
+     "3": 0.644,
+     "5": 0.738,
+     "10": 0.892,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.432
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.492
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.547
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.672
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.378,
+      [
+       -0.4275,
+       -0.33
+      ]
+     ],
+     "recall@5": [
+      -0.233,
+      [
+       -0.2833,
+       -0.1866
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.6414
+   },
+   "A1+CBM": {
+    "candidate_auroc": 0.8741,
+    "recall_at": {
+     "1": 0.767,
+     "3": 0.864,
+     "5": 0.917,
+     "10": 0.977,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.64
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.709
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.782
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.87
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.062,
+      [
+       -0.1,
+       -0.0258
+      ]
+     ],
+     "recall@5": [
+      -0.054,
+      [
+       -0.0858,
+       -0.0275
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.7661
+   },
+   "A1+CBM+mammofm_mass_20": {
+    "candidate_auroc": 0.8227,
+    "recall_at": {
+     "1": 0.722,
+     "3": 0.828,
+     "5": 0.899,
+     "10": 0.968,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.501
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.584
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.687
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.778
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.107,
+      [
+       -0.1442,
+       -0.0717
+      ]
+     ],
+     "recall@5": [
+      -0.072,
+      [
+       -0.1042,
+       -0.0433
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.7359
+   },
+   "A1+probe_mammoclip": {
+    "candidate_auroc": 0.9096,
+    "recall_at": {
+     "1": 0.814,
+     "3": 0.898,
+     "5": 0.953,
+     "10": 0.984,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.782
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.841
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.893
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.951
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.014,
+      [
+       -0.0492,
+       0.0192
+      ]
+     ],
+     "recall@5": [
+      -0.019,
+      [
+       -0.04,
+       0.0
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.8748
+   },
+   "A1+CBM+probe_mammoclip": {
+    "candidate_auroc": 0.8311,
+    "recall_at": {
+     "1": 0.658,
+     "3": 0.762,
+     "5": 0.823,
+     "10": 0.941,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.538
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.603
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.677
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.762
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.17,
+      [
+       -0.2133,
+       -0.13
+      ]
+     ],
+     "recall@5": [
+      -0.148,
+      [
+       -0.19,
+       -0.1058
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.7192
+   },
+   "A1+probe_mammofm": {
+    "candidate_auroc": 0.922,
+    "recall_at": {
+     "1": 0.822,
+     "3": 0.907,
+     "5": 0.949,
+     "10": 0.985,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.787
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.844
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.889
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.949
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.007,
+      [
+       -0.035,
+       0.0234
+      ]
+     ],
+     "recall@5": [
+      -0.022,
+      [
+       -0.045,
+       -0.0017
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.8655
+   },
+   "A1+CBM+probe_mammofm": {
+    "candidate_auroc": 0.8434,
+    "recall_at": {
+     "1": 0.655,
+     "3": 0.763,
+     "5": 0.847,
+     "10": 0.957,
+     "20": 0.999
+    },
+    "froc": [
+     {
+      "false_per_image": 0.5,
+      "mass_sensitivity": 0.548
+     },
+     {
+      "false_per_image": 1,
+      "mass_sensitivity": 0.595
+     },
+     {
+      "false_per_image": 2,
+      "mass_sensitivity": 0.668
+     },
+     {
+      "false_per_image": 4,
+      "mass_sensitivity": 0.743
+     }
+    ],
+    "delta_vs_A1": {
+     "recall@1": [
+      -0.173,
+      [
+       -0.215,
+       -0.135
+      ]
+     ],
+     "recall@5": [
+      -0.125,
+      [
+       -0.1633,
+       -0.0883
+      ]
+     ]
+    },
+    "image_mass_vs_normal_auroc_max": 0.7147
+   }
+  },
+  "lesion_centred": {
+   "concept_model": {
+    "n": 1200,
+    "n_patients": 120,
+    "radius_mm_median": 4.888937136572354,
+    "malignant_share": 0.0,
+    "concept_auroc": {},
+    "concept_auroc_mean": NaN,
+    "shape_top1": NaN,
+    "margin_top1": NaN,
+    "both_top1": NaN,
+    "size_r_log": 0.4339172347189521,
+    "size_pred_over_true_median": 1.385796491233355,
+    "malig_auroc_blackbox": {
+     "value": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "malig_auroc_bottleneck": {
+     "value": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "probe_mammoclip": {
+    "n": 1200,
+    "n_patients": 120,
+    "radius_mm_median": 4.888937136572354,
+    "malignant_share": 0.0,
+    "concept_auroc": {},
+    "concept_auroc_mean": NaN,
+    "shape_top1": NaN,
+    "margin_top1": NaN,
+    "both_top1": NaN,
+    "size_r_log": 0.5178688234186535,
+    "size_pred_over_true_median": 1.4928659632480699,
+    "delta_vs_concept_model": {
+     "both_top1": [
+      NaN,
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     "malig_auroc_bottleneck": [
+      NaN,
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    },
+    "malig_auroc_direct": {
+     "value": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "malig_auroc_bottleneck": {
+     "value": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    }
+   },
+   "probe_mammofm": {
+    "n": 1200,
+    "n_patients": 120,
+    "radius_mm_median": 4.888937136572354,
+    "malignant_share": 0.0,
+    "concept_auroc": {},
+    "concept_auroc_mean": NaN,
+    "shape_top1": NaN,
+    "margin_top1": NaN,
+    "both_top1": NaN,
+    "size_r_log": 0.12775675111770596,
+    "size_pred_over_true_median": 1.534591811992887,
+    "delta_vs_concept_model": {
+     "both_top1": [
+      NaN,
+      [
+       NaN,
+       NaN
+      ]
+     ],
+     "malig_auroc_bottleneck": [
+      NaN,
+      [
+       NaN,
+       NaN
+      ]
+     ]
+    },
+    "malig_auroc_direct": {
+     "value": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    },
+    "malig_auroc_bottleneck": {
+     "value": NaN,
+     "ci": [
+      NaN,
+      NaN
+     ]
+    }
+   }
+  }
  }
 }
