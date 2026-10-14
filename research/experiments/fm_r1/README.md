@@ -200,6 +200,8 @@ with the concept model; descriptors cannot be checked here.
 - Weights chosen on 175 CBIS validation images by top-1 hit among 5 candidates; noisy, and CBIS-specific.
 
 ## Files
+- `candidate_auroc.{png,csv}`: candidate AUROC of every scorer on all four sets in one table
+  (`scripts/fm/candidate_auroc.py`, collated from the two JSONs; point estimates only).
 - `fm_probe.json`: probe fits (C / alpha, validation AUROC per slot), fusion weights, detection metrics per scorer with
   paired CIs, lesion-centred concept / size / malignancy metrics for the probes and the concept model.
 - `fm_eval.json`: everything above, per scorer (AUROC, recall at 1/3/5/10/20, FROC, paired deltas with CIs,
