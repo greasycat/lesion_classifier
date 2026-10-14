@@ -1,0 +1,4 @@
+purpose     = "calibrated Mammo-FM lesion heatmap (CBIS mass-present probe at every final-map cell, A1-style isotonic + prior shift), two separate calibrators (VinDr official training split; INbreast cal half), checked on VinDr test, INbreast holdout, TOMPEI, DMID, CBIS Mass-Test"
+expectation = "uncalibrated too hot; each calibrator near O/E 1 on its own site's held-out half, off by ~2x elsewhere (result: uncalibrated O/E 0.15-0.36; VinDr calibrator O/E 0.85 VinDr test, 0.55-0.68 on outline sites; INbreast calibrator 1.27 INbreast holdout, 1.06 TOMPEI, 1.26 DMID, 1.73 VinDr test; pixel AP 0.20-0.39; INbreast holdout mass vs normal 0.93)"
+created     = 2026-10-14
+produced_by = "scripts/fm/fm_heatmap.py"

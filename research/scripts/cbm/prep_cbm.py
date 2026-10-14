@@ -18,6 +18,9 @@ mass images + normal exams.
 Split msynth (added 2026-10-14) = M-SYNTH held-out test phantoms (manifests/msynth/test.csv, phantom-disjoint from A1's
 training): all lesion renders + lesion-free renders deduplicated by pixels; already in A's frame (0.085 mm, chest wall on
 top), cropped to the stored breast mask's bounding box, breast mask = the stored one (as the production heatmap).
+Split inbreast (added 2026-10-14) = INbreast mass + normal images (manifests/inbreast/images.csv, git-ignored; non-mass
+findings left out), cal / holdout halves kept; for the Mammo-FM heatmap calibration only, never a test set. The output
+dir is a symlink to <inbreast>/derived/cbm_r1 (licence: INbreast stays in its own folder).
 Negatives for training: candidates that hit nothing + 4 random breast points >= 15 mm from every lesion.
 
 Run:  cd research && PYTHONPATH=../third_party/GMIC uv run --project .. --with pydicom --with scikit-learn \\
@@ -91,7 +94,21 @@ def msynth_records():
                           "density": -1}] if r.lesion_present else []} for _, r in T.iterrows()]
 
 
+def inbreast_records():
+    ib = fm.dataset_dir("inbreast")
+    I = pd.read_csv(fm.RESEARCH / "manifests" / "inbreast" / "images.csv")
+    I = I[I.group.isin(["mass", "normal"])]
+    return [{"image": str(ib / r.image), "root": "inbreast", "patient_id": r.patient_id, "view": r.view,
+             "laterality": r.laterality, "spacing_mm": float(r.spacing_mm), "split": "inbreast", "ib_split": r.split,
+             "multiplicity": "Normal" if r.n_mass == 0 else "Single" if r.n_mass == 1 else "Multiple",
+             "lesions": [{"mask": str(ib / r["mask"]), "shape": "N/A", "margins": "N/A", "pathology": "UNKNOWN",
+                          "subtlety": -1, "density": int(r.acr_density) if r.acr_density == r.acr_density else -1}]
+             if r.n_mass else []} for _, r in I.iterrows()]
+
+
 def records(split):
+    if split == "inbreast":
+        return inbreast_records()
     if split == "msynth":
         return msynth_records()
     if split == "cdd":
@@ -189,7 +206,7 @@ def main(split, k=5, cands_only=False):
         for i, (r, cr, les) in enumerate(pool.imap(load, D, chunksize=2)):
             if min(cr.shape) < fm.PATCH or any(L is None for L in les):
                 continue
-            if r.get("root") in ("cdd", "cmmd", "dmid", "vindr", "msynth") and les:  # external sets: keep mass-sized regions (2-30 mm radius)
+            if r.get("root") in ("cdd", "cmmd", "dmid", "vindr", "msynth", "inbreast") and les:  # external sets: keep mass-sized regions (2-30 mm radius)
                 keep = [k for k, L in enumerate(les) if 2.0 <= np.sqrt(L.sum() / np.pi) * PX <= 30.0]
                 r = r | {"lesions": [r["lesions"][k] for k in keep], "n_regions_raw": len(les)}
                 les = [les[k] for k in keep]
@@ -236,7 +253,7 @@ def main(split, k=5, cands_only=False):
                               "bbox": [int(yy.min()), int(xx.min()), int(yy.max()), int(xx.max())] if len(yy) else None})
             f = out / "frames" / f"{i:05d}.npz"
             np.savez_compressed(f, img=f8, breast=bm2, lesions=np.stack(les2) if les2 else np.zeros((0, h2, w2), bool))
-            rows.append({k: r[k] for k in ("multiplicity", "split", "n_regions_raw", "laterality", "msynth") if k in r} |
+            rows.append({k: r[k] for k in ("multiplicity", "split", "n_regions_raw", "laterality", "msynth", "ib_split") if k in r} |
                         {"idx": i, "frame": str(f), "image": r["image"], "patient_id": r["patient_id"], "view": r["view"],
                          "hw": [h2, w2], "z_max": cands[0]["z"] if cands else None, "cands": cands, "rand": rand,
                          "lesions": lrows})
@@ -258,7 +275,7 @@ def main(split, k=5, cands_only=False):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["train", "test", "cdd", "tompei", "dmid", "vindr", "msynth"], default="test")
+    ap.add_argument("--split", choices=["train", "test", "cdd", "tompei", "dmid", "vindr", "msynth", "inbreast"], default="test")
     ap.add_argument("--cands", type=int, default=0, help="only write <split>/cands_k<N>.jsonl with A1's top N")
     a = ap.parse_args()
     main(a.split, a.cands or 5, bool(a.cands))
