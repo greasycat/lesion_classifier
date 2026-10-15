@@ -55,7 +55,22 @@ EPS = 1e-7
 def map_path(split):
     d = MAPDIR.get(split, FMD / "mammofm" / "heatmap")
     d.mkdir(parents=True, exist_ok=True)
-    return d / f"{split}.npz"
+    return d / f"{split}{TAG}.npz"
+
+
+def outp(name):
+    """experiments/fm_heatmap/<stem><TAG><suffix>"""
+    p = Path(name)
+    return OUT / f"{p.stem}{TAG}{p.suffix}"
+
+
+def feats(split):
+    """point features for the probe: unit-normalised box embeddings (X_BOXES) concatenated, as fm_probe.feats"""
+    import pandas as pd
+    z = np.load(FMD / "mammofm" / f"{split}{TAG}.npz")
+    unit = lambda e: e / np.linalg.norm(e, axis=1, keepdims=True)  # noqa: E731
+    X = np.concatenate([unit(z[f"emb{b:g}"]) for b in X_BOXES], 1)
+    return pd.DataFrame(X, index=pd.MultiIndex.from_arrays([z["idx"], z["kind"], z["k"]]))
 
 
 # ----------------------------------------------------------------------------- stage 1: the probe, as fm_probe.py
@@ -65,7 +80,7 @@ def stage_probe():
     _, ck = E.load("cbm")
     val_p = set(ck["val_patients"])
     Rtr = [json.loads(l) for l in open(ROOT / "train" / "index.jsonl")]
-    Fm = P.feats("mammofm", "train")
+    Fm = feats("train")
     sc = P.StandardScaler().fit(Fm.to_numpy())
     rows, y, g = [], [], []
     for r in Rtr:                                       # verbatim the 'present' rows of fm_probe.Probes
@@ -79,11 +94,53 @@ def stage_probe():
             rows.append((r["idx"], "rand", k)), y.append(0), g.append(v)
     X, y, g = sc.transform(P.rows_for(Fm, rows)), np.array(y), np.array(g)
     m, info = P.fit_logit(X[~g], y[~g], X[g], y[g])
-    ref = json.load(open(P.F.OUT / "fm_probe.json"))["probe_fits"]["mammofm"]["present"]
-    assert info == ref, (info, ref)
-    np.savez(PROBE, mean=sc.mean_, scale=sc.scale_, coef=m.coef_[0], intercept=m.intercept_[0],
+    if not TAG:
+        ref = json.load(open(P.F.OUT / "fm_probe.json"))["probe_fits"]["mammofm"]["present"]
+        assert info == ref, (info, ref)
+    np.savez(probe_path(), mean=sc.mean_, scale=sc.scale_, coef=m.coef_[0], intercept=m.intercept_[0],
              C=info["C"], val_auroc=info["val_auroc"], train_pos_share=float(y[~g].mean()))
     print("probe saved", info, "positive share", round(float(y[~g].mean()), 3))
+    if TAG:
+        compare_probes()
+
+
+def probe_path(tag=None):
+    return PROBE.with_name(f"present_probe{TAG if tag is None else tag}.npz")
+
+
+def compare_probes():
+    """candidate AUROC on A1's top-20 (mass images, hit vs miss) and image mass vs normal (max over candidates), this
+    probe vs the 20 + 40 mm one, on the sets as fm_probe.py keeps them"""
+    from sklearn.metrics import roc_auc_score
+    import fm_probe as P
+    global TAG, X_BOXES
+    mine = (TAG, X_BOXES)
+    res = {}
+    for ds in ("test", "tompei", "dmid", "vindr"):
+        R = [json.loads(l) for l in open(ROOT / ds / "index.jsonl")]
+        keep = [r for r in R if ds == "test" or (not r["lesions"] and r.get("multiplicity", "Normal") == "Normal") or
+                (r.get("multiplicity") == "Single" and len(r["lesions"]) == 1)]
+        k20 = {json.loads(l)["idx"]: json.loads(l)["cands"] for l in open(ROOT / ds / "cands_k20.jsonl")}
+        keys = [(r["idx"], "cand", k) for r in keep for k in range(len(k20[r["idx"]]))]
+        hit = np.array([int(any(k20[i][k]["hits"])) for i, _, k in keys])
+        L = {r["idx"]: bool(r["lesions"]) for r in keep}
+        les = np.array([L[i] for i, _, _ in keys])
+        idx = np.array([i for i, _, _ in keys])
+        row = {}
+        for name, (tag, boxes) in {"b20_40": ("", (20.0, 40.0)), f"b{'_'.join(f'{b:g}' for b in mine[1])}": mine}.items():
+            TAG, X_BOXES = tag, boxes
+            pr = np.load(probe_path(tag))
+            s = (P.rows_for(feats(ds), keys) - pr["mean"]) / pr["scale"] @ pr["coef"] + float(pr["intercept"])
+            r = {"candidate_auroc": round(float(roc_auc_score(hit[les], s[les])), 4)}
+            if (~les).any():
+                import pandas as pd
+                G = pd.DataFrame({"idx": idx, "s": s, "les": les}).groupby("idx").agg(s=("s", "max"), les=("les", "first"))
+                r["image_mass_vs_normal_auroc_max"] = round(float(roc_auc_score(G.les, G.s)), 4)
+            row[name] = r
+        TAG, X_BOXES = mine
+        res[ds] = row
+        print(ds, row, flush=True)
+    json.dump(res, open(outp("probe_compare.json"), "w"), indent=1)
 
 
 # ----------------------------------------------------------------------------- stage 2: dense maps (fm env)
@@ -91,7 +148,7 @@ def stage_maps(splits):
     import torch
     import fm_extract as X
     enc, proj, *_ = X.load_model("mammofm", "cuda")
-    pr = np.load(PROBE)
+    pr = np.load(probe_path())
     w = torch.tensor(pr["coef"] / pr["scale"], dtype=torch.float32, device="cuda")
     b = float(pr["intercept"] - (pr["coef"] * pr["mean"] / pr["scale"]).sum())
     for split in splits:
@@ -135,7 +192,7 @@ def cell_logits(fmap, hw, proj, w, b):
     return z.reshape(fh, fw).cpu().numpy()
 
 
-X_BOXES = (20.0, 40.0)
+X_BOXES, TAG = (20.0, 40.0), ""
 
 
 # ----------------------------------------------------------------------------- stage 3: calibrate + check
@@ -243,8 +300,8 @@ def stage_calib():
     cals = {"vindr": fit_calibrator(PX["vindr_train"], "VinDr-Mammo official training split"),
             "inbreast": fit_calibrator(PX["inbreast_cal"], "INbreast 'cal' half")}
     for k, c in cals.items():
-        json.dump(c, open(OUT / f"calibrators_mammofm_{k}.json", "w"))
-    pr = np.load(PROBE)
+        json.dump(c, open(outp(f"calibrators_mammofm_{k}.json"), "w"))
+    pr = np.load(probe_path())
     res = {"probe": {"C": float(pr["C"]), "val_auroc": float(pr["val_auroc"]), "train_pos_share": float(pr["train_pos_share"])},
            "calibrators": {k: {x: c[x] for x in c if x not in ("iso_x", "iso_y")} for k, c in cals.items()}, "checks": {}}
     for k, rows in PX.items():
@@ -254,7 +311,8 @@ def stage_calib():
             out[f"cal_{c}"] = check(rows, lambda L, cal=cal: apply(cal, L, prev), rng)
         res["checks"][k] = out
         print(k, {m: (out[m]["O_over_E"], out[m]["ECE"], out[m]["pixel_AP"]) for m in out if m != "own_image_prevalence"}, flush=True)
-    json.dump(res, open(OUT / "results.json", "w"), indent=1)
+    res["boxes_mm"] = list(X_BOXES)
+    json.dump(res, open(outp("results.json"), "w"), indent=1)
 
     names = ["vindr_test", "inbreast_holdout", "tompei_clean", "dmid_clean"]
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True)
@@ -273,7 +331,7 @@ def stage_calib():
     axs[0].set_ylabel("observed lesion-pixel rate")
     fig.text(0.01, 0.005, "Each set scored at its own mass-image share; bins with > 200 pixels.", fontsize=7)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(OUT / "reliability.png", dpi=150)
+    fig.savefig(outp("reliability.png"), dpi=150)
     examples(R, cals)
 
 
@@ -302,7 +360,7 @@ def examples(R, cals):
     fig.text(0.01, 0.01, "Cyan = annotated mass. Chest wall on top. p = calibrated lesion probability per pixel at a "
              "declared 10 % image prevalence.", fontsize=8)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.savefig(OUT / "examples.png", dpi=130)
+    fig.savefig(outp("examples.png"), dpi=130)
 
 
 def vsplit(r):
@@ -316,7 +374,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["probe", "maps", "calib"], required=True)
     ap.add_argument("--splits", default=",".join(SPLITS))
+    ap.add_argument("--boxes", default="20,40", help="pooling boxes in mm (5,10 = the small-box variant, 2026-10-14)")
+    ap.add_argument("--tag", default="", help="suffix for probe, maps and outputs (e.g. _b5_10)")
     a = ap.parse_args()
+    X_BOXES, TAG = tuple(float(b) for b in a.boxes.split(",")), a.tag
     if a.stage == "probe":
         stage_probe()
     elif a.stage == "maps":

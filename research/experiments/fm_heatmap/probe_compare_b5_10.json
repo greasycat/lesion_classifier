@@ -1,0 +1,40 @@
+{
+ "test": {
+  "b20_40": {
+   "candidate_auroc": 0.9497
+  },
+  "b5_10": {
+   "candidate_auroc": 0.9466
+  }
+ },
+ "tompei": {
+  "b20_40": {
+   "candidate_auroc": 0.8655,
+   "image_mass_vs_normal_auroc_max": 0.7718
+  },
+  "b5_10": {
+   "candidate_auroc": 0.8796,
+   "image_mass_vs_normal_auroc_max": 0.7905
+  }
+ },
+ "dmid": {
+  "b20_40": {
+   "candidate_auroc": 0.8831,
+   "image_mass_vs_normal_auroc_max": 0.8095
+  },
+  "b5_10": {
+   "candidate_auroc": 0.88,
+   "image_mass_vs_normal_auroc_max": 0.7841
+  }
+ },
+ "vindr": {
+  "b20_40": {
+   "candidate_auroc": 0.9059,
+   "image_mass_vs_normal_auroc_max": 0.75
+  },
+  "b5_10": {
+   "candidate_auroc": 0.8983,
+   "image_mass_vs_normal_auroc_max": 0.7497
+  }
+ }
+}

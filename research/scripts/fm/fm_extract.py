@@ -9,7 +9,8 @@ without keeping the aspect), 3 channels, per-image min-max, then (x - 0.3089) / 
 Image encoder = the checkpoints' EfficientNet-B5 (lukemelas variant, avg pool, 2048-d) + linear projection to 512.
 Average pooling and the projection commute, so a region embedding = projection(mean of the final-map cells whose
 centres fall in a square box around the point); boxes 20 and 40 mm (40 mm = the concept model's crop), nearest cell
-when the box holds none. The whole-map mean is the models' own image embedding. Text: the models' own encoders and
+when the box holds none (added 2026-10-14: --boxes 5,10 --tag _b5_10 for the small-box probe, user go "pool over small
+boxes"; a 5 mm box is usually the nearest cell alone). The whole-map mean is the models' own image embedding. Text: the models' own encoders and
 'eos' pooling; prompts fixed below before any scoring.
 
 Points: train (CBIS Mass-Training, index top-5 + lesion centres + random points), test (CBIS Mass-Test, top-20 from
@@ -36,7 +37,7 @@ FM = Path("/data/1TB/breasts/foundation")
 ROOT = Path("/data/1TB/breasts/cbis-ddsm/derived/cbm_r1")
 OUT = Path("/data/1TB/breasts/cbis-ddsm/derived/fm_r1")
 H, W, MEAN, STD = 1520, 912, 0.3089279, 0.25053555408335154
-PX2, BOXES = 0.125, (20.0, 40.0)
+PX2, BOXES, TAG = 0.125, (20.0, 40.0), ""
 MODELS = {
     "mammoclip": {"ckpt": "weights/mammoclip_b5.tar", "code": "code/Mammo-CLIP", "text": "emilyalsentzer/Bio_ClinicalBERT",
                   "prefix": "text_encoder.text_encoder."},
@@ -129,13 +130,14 @@ def main(name):
     enc, proj, txt, tproj, tok, scale = load_model(name, dev)
     od = OUT / name
     od.mkdir(parents=True, exist_ok=True)
-    np.savez(od / "text.npz", logit_scale=scale, **{f"{k}": v for k, v in encode_text(txt, tproj, tok, dev).items()},
-             **{f"prompts_{k}": np.array(v) for k, v in PROMPTS.items()})
+    if not TAG:
+        np.savez(od / "text.npz", logit_scale=scale, **{f"{k}": v for k, v in encode_text(txt, tproj, tok, dev).items()},
+                 **{f"prompts_{k}": np.array(v) for k, v in PROMPTS.items()})
     for split in SPLITS:
         R = [json.loads(l) for l in open(ROOT / split / "index.jsonl")]
         f20 = ROOT / split / "cands_k20.jsonl"
         k20 = {json.loads(l)["idx"]: json.loads(l)["cands"] for l in open(f20)} if f20.exists() else {}
-        rows, e20, e40, img_e, img_idx = [], [], [], [], []
+        rows, E, img_e, img_idx = [], {b: [] for b in BOXES}, [], []
         for n, r in enumerate(R):
             img = np.load(r["frame"])["img"]
             x = torch.from_numpy(to_input(img))[None].to(dev)
@@ -146,16 +148,16 @@ def main(name):
             with torch.no_grad():
                 img_e.append(proj(fmap.mean((1, 2))).cpu().numpy())
                 if pts:
-                    e20.append(proj(torch.stack(pooled[20.0])).cpu().numpy())
-                    e40.append(proj(torch.stack(pooled[40.0])).cpu().numpy())
+                    for b in BOXES:
+                        E[b].append(proj(torch.stack(pooled[b])).cpu().numpy())
             img_idx.append(r["idx"])
             rows += [(r["idx"], kind, k, y, x_) for kind, k, y, x_ in pts]
             if n % 200 == 0:
                 print(name, split, n, len(R), flush=True)
-        np.savez(od / f"{split}.npz", idx=np.array([t[0] for t in rows]), kind=np.array([t[1] for t in rows]),
+        np.savez(od / f"{split}{TAG}.npz", idx=np.array([t[0] for t in rows]), kind=np.array([t[1] for t in rows]),
                  k=np.array([t[2] for t in rows]), y=np.array([t[3] for t in rows], np.float32),
-                 x=np.array([t[4] for t in rows], np.float32), emb20=np.concatenate(e20).astype(np.float32),
-                 emb40=np.concatenate(e40).astype(np.float32), img_idx=np.array(img_idx),
+                 x=np.array([t[4] for t in rows], np.float32),
+                 **{f"emb{b:g}": np.concatenate(E[b]).astype(np.float32) for b in BOXES}, img_idx=np.array(img_idx),
                  img_emb=np.stack(img_e).astype(np.float32))
         print(name, split, "done", len(rows), "points", flush=True)
 
@@ -164,6 +166,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", choices=list(MODELS), required=True)
     ap.add_argument("--splits", default="train,test,tompei")
+    ap.add_argument("--boxes", default="20,40", help="box sides in mm (added 2026-10-14: 5,10 for the small-box probe)")
+    ap.add_argument("--tag", default="", help="output suffix, <split><tag>.npz (e.g. _b5_10); text.npz only without a tag")
     a = ap.parse_args()
     SPLITS = a.splits.split(",")
+    BOXES = tuple(float(b) for b in a.boxes.split(","))
+    TAG = a.tag
     main(a.model)

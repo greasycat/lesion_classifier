@@ -8,10 +8,12 @@ seeded sample per set, mass images stratified by whether A1's and the full fusio
 
 Per image: the 0.125 mm breast frame (prep_cbm.py) downsampled for display (JPEG) + breast mask (PNG), mass
 outlines; A1's cell logits (recomputed on A's 0.085 mm frame with the frozen A1, checked against the stored
-candidate scores); the Mammo-FM probe's cell logits (fm_heatmap.py --stage maps); Mammo-FM's own top-20 map peaks
+candidate scores); the Mammo-FM probe's cell logits (fm_heatmap.py --stage maps), both the small-box (5 + 10 mm,
+default; added 2026-10-14) and the 20 + 40 mm map; Mammo-FM's own top-20 peaks of the small-box map
 (same 10 mm separation; scored like A1's candidates, A1's score = its cell at the peak); A1's top-20 candidates with A1's
 score, the concept model's mass-present logit and concepts (shape, margin, size; malignancy from the CBIS task head on
-the predicted concepts, as fm_probe.py's 'bottleneck'), and the Mammo-FM probe logit. Fusion weights, calibrators
+the predicted concepts, as fm_probe.py's 'bottleneck'), and both Mammo-FM probe logits (the fusions use the 20 + 40 mm
+one, as their weights were fitted). Fusion weights, calibrators
 (Mammo-FM: the VinDr and INbreast calibrators, aggregates only; A1 is drawn as raw sigmoid(z), because its M-SYNTH
 calibrator flattens real images) go in meta; the browser
 calibrates, fuses, ranks and draws. Nothing is fitted here beyond re-deriving fm_probe.py's malignancy head
@@ -50,10 +52,12 @@ LICENCE = {"test": "TCIA CBIS-DDSM, CC BY 3.0", "tompei": "TCIA CMMD / TOMPEI-CM
 RESULT_KEY = {"test": "cbis_test", "tompei": "tompei_clean", "dmid": "dmid_clean"}
 FMD = Path("/data/1TB/breasts/cbis-ddsm/derived/fm_r1/mammofm")
 FMCAL = REPO / "research" / "experiments" / "fm_heatmap"
+SMALL, SMALL_BOXES = "_b5_10", (5.0, 10.0)   # small-box probe / map / calibrators (fm_heatmap.py --tag _b5_10)
 VIEWS = ("p05", "p10", "p20", "p50")
 MAX_W = 1000                # display width cap (px)
 CMAPS = ("inferno", "magma", "plasma", "viridis", "turbo", "hot", "jet", "Reds")
-SCORERS = {"z": "A1", "pc": "Concept model (mass present)", "probe_mammofm": "Mammo-FM probe",
+SCORERS = {"z": "A1", "pc": "Concept model (mass present)", "probe_small": "Mammo-FM probe (5 + 10 mm)",
+           "probe_mammofm": "Mammo-FM probe (20 + 40 mm)",
            "A1+CBM": "A1 + concept", "A1+probe_mammofm": "A1 + Mammo-FM probe",
            "A1+CBM+probe_mammofm": "A1 + concept + Mammo-FM probe"}
 
@@ -69,18 +73,39 @@ def cal_entry(shift, xs, ys, post):
 
 
 def calibrators():
-    out = {}                    # A1 is drawn raw: its M-SYNTH calibrator flattens real images
-    for k in ("inbreast", "vindr"):
-        c = json.load(open(FMCAL / f"calibrators_mammofm_{k}.json"))
-        out[f"fm_{k}"] = {v: cal_entry(0.0, c["iso_x"], c["iso_y"], c["views"][v]["post_shift"]) for v in VIEWS}
+    """fm_* = the small-box (5 + 10 mm) map's calibrators, fm2040_* = the 20 + 40 mm map's; A1 is drawn raw (its
+    M-SYNTH calibrator flattens real images)"""
+    out = {}
+    for pre, tag in (("fm", SMALL), ("fm2040", "")):
+        for k in ("inbreast", "vindr"):
+            c = json.load(open(FMCAL / f"calibrators_mammofm_{k}{tag}.json"))
+            out[f"{pre}_{k}"] = {v: cal_entry(0.0, c["iso_x"], c["iso_y"], c["views"][v]["post_shift"]) for v in VIEWS}
     return out
 
 
-def probe_logits(ds, keys):
-    pr = np.load(FMD / "present_probe.npz")
-    Fm = P.feats("mammofm", ds)
+def probe_logits(ds, keys, tag=""):
+    """the Mammo-FM mass-present probe at points: 20 + 40 mm (tag '') or the small-box one (tag SMALL)"""
+    pr = np.load(FMD / f"present_probe{tag}.npz")
+    if tag:
+        z = np.load(FMD / f"{ds}{tag}.npz")
+        unit = lambda e: e / np.linalg.norm(e, axis=1, keepdims=True)  # noqa: E731
+        Fm = pd.DataFrame(np.concatenate([unit(z[f"emb{b:g}"]) for b in SMALL_BOXES], 1),
+                          index=pd.MultiIndex.from_arrays([z["idx"], z["kind"], z["k"]]))
+    else:
+        Fm = P.feats("mammofm", ds)
     X = (P.rows_for(Fm, keys) - pr["mean"]) / pr["scale"]
     return X @ pr["coef"] + float(pr["intercept"])
+
+
+def bilinear(zf, h, w, y, x):
+    """map value at a 0.125 mm frame point, as cv2.resize INTER_LINEAR of the cell grid to the frame"""
+    gh, gw = zf.shape
+    fy = min(max((y + 0.5) * gh / h - 0.5, 0), gh - 1)
+    fx = min(max((x + 0.5) * gw / w - 0.5, 0), gw - 1)
+    r0, c0 = int(fy), int(fx)
+    r1, c1 = min(r0 + 1, gh - 1), min(c0 + 1, gw - 1)
+    ty, tx = fy - r0, fx - c0
+    return float((1 - ty) * ((1 - tx) * zf[r0, c0] + tx * zf[r0, c1]) + ty * ((1 - tx) * zf[r1, c0] + tx * zf[r1, c1]))
 
 
 def malig_head():
@@ -154,6 +179,7 @@ def read_points(cbm, head, r, frames, pts, s):
     pm = head.predict_proba(C)[:, 1]
     return [{"k": k + 1, "y": round(p["y"] * s, 1), "x": round(p["x"] * s, 1), "hit": p["hit"], "z": round(p["z"], 4),
              "pc": round(float(o["present"][k]), 4), "probe_mammofm": round(p["probe"], 4),
+             "probe_small": round(p["probe_small"], 4),
              "shape": [round(float(v), 3) for v in C[k, :7]], "margin": [round(float(v), 3) for v in C[k, 7:12]],
              "size_mm": round(float(np.exp(C[k, 12])), 1), "malig": round(float(pm[k]), 3)} for k, p in enumerate(pts)]
 
@@ -186,6 +212,7 @@ def main():
         rows = [(r["idx"], "cand", k) for r in keep for k in range(len(k20[r["idx"]]))]
         Dp = pd.DataFrame(rows, columns=["idx", "kind", "k"])
         Dp["probe_mammofm"] = probe_logits(ds, rows)
+        Dp["probe_small"] = probe_logits(ds, rows, SMALL)
         Dp["hit"] = [int(any(k20[i][k]["hits"])) for i, _, k in rows]
         les = {r["idx"] for r in keep if r["lesions"]}
         Mp = Dp[Dp.idx.isin(les)]
@@ -196,11 +223,13 @@ def main():
         Dall = Dall.merge(Dp[["idx", "k", "probe_mammofm"]], on=["idx", "k"])
         ids = sample(ds, keep, Dall, fits, a.n, rng)
         recs = PC.records(ds)
-        Zfm = np.load(FMD / "heatmap" / f"{ds}.npz")
+        Zfm = np.load(FMD / "heatmap" / f"{ds}{SMALL}.npz")
+        Z40 = np.load(FMD / "heatmap" / f"{ds}.npz")
+        cmp_ = json.load(open(FMCAL / f"probe_compare{SMALL}.json"))[ds]
         byidx = {r["idx"]: r for r in keep}
         summary[ds] = {"name": name, "licence": LICENCE[ds], "n_images_set": len(keep), "n_mass_images_set": len(les),
-                       "candidate_auroc": {s: ref[RESULT_KEY[ds]]["scorers"][s]["candidate_auroc"] for s in SCORERS},
-                       "recall_at": {s: ref[RESULT_KEY[ds]]["scorers"][s]["recall_at"] for s in SCORERS}}
+                       "candidate_auroc": {s: ref[RESULT_KEY[ds]]["scorers"][s]["candidate_auroc"] for s in SCORERS if s != "probe_small"}
+                       | {"probe_small": cmp_[f"b{SMALL[2:]}"]["candidate_auroc"]}}
         for i in ids:
             r = byidx[i]
             f = np.load(r["frame"])
@@ -217,7 +246,7 @@ def main():
             for L in f["lesions"]:
                 cnts, _ = cv2.findContours(L.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
                 outline += [[[round(float(y) * s, 1), round(float(x) * s, 1)] for x, y in c[:, 0, :][::3]] for c in cnts]
-            zf = Zfm[str(i)]
+            zf, z40 = Zfm[str(i)], Z40[str(i)]
             # A1 cells on A's 0.085 mm frame; check the stored top candidate's score
             za, (Ha, Wa) = a1_cells(net, recs[i])
             assert abs(round(Ha * PC.PX / PC.PX2) - h) <= 1 and abs(round(Wa * PC.PX / PC.PX2) - w) <= 1, (iid, Ha, Wa, h, w)
@@ -225,10 +254,12 @@ def main():
             ay, ax = min(int(round(c0["y"] / (PC.PX / PC.PX2))), Ha - 1), min(int(round(c0["x"] / (PC.PX / PC.PX2))), Wa - 1)
             assert abs(za[ay // PC.OS, ax // PC.OS] - c0["z"]) < 2e-2 or abs(za.max() - c0["z"]) < 2e-2, (iid, c0["z"])
             # A1's candidates and Mammo-FM's own map peaks, both read by the concept model
-            pf = Dp[Dp.idx == i].set_index("k").probe_mammofm
-            a1pts = [{"y": c["y"], "x": c["x"], "z": c["z"], "hit": int(any(c["hits"])), "probe": float(pf.loc[k])}
-                     for k, c in enumerate(k20[i])]
-            fmpts = fm_peaks(zf, bm, f["lesions"], za)
+            pf = Dp[Dp.idx == i].set_index("k")
+            a1pts = [{"y": c["y"], "x": c["x"], "z": c["z"], "hit": int(any(c["hits"])), "probe": float(pf.probe_mammofm.loc[k]),
+                      "probe_small": float(pf.probe_small.loc[k])} for k, c in enumerate(k20[i])]
+            fmpts = fm_peaks(zf, bm, f["lesions"], za)          # peaks of the small-box map
+            for p_ in fmpts:                                    # map values: small-box = the peak; 20 + 40 mm read there
+                p_["probe_small"], p_["probe"] = p_["probe"], bilinear(z40, h, w, p_["y"], p_["x"])
             cands = read_points(cbm, head, r, frames, a1pts, s)
             fm_cands = read_points(cbm, head, r, frames, fmpts, s)
             items.append({"id": iid, "set": ds, "view": r["view"], "w": W, "h": H, "px_mm": round(PC.PX2 / s, 5),
@@ -238,6 +269,7 @@ def main():
                           "outline": outline,
                           "a1": {"cell_mm": PC.OS * PC.PX, "z": np.round(za, 3).tolist()},
                           "fm": {"cell_mm": [h * PC.PX2 / zf.shape[0], w * PC.PX2 / zf.shape[1]], "z": np.round(zf, 3).tolist()},
+                          "fm2040": {"cell_mm": [h * PC.PX2 / z40.shape[0], w * PC.PX2 / z40.shape[1]], "z": np.round(z40, 3).tolist()},
                           "cands": cands, "fm_cands": fm_cands})
             print(f"[{len(items)}] {iid}", flush=True)
     meta = {"sets": summary, "scorers": SCORERS, "fusion": fits, "calibrators": calibrators(), "cmaps": luts,

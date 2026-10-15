@@ -1,0 +1,4 @@
+purpose     = "small-box (5 + 10 mm) variant of the calibrated Mammo-FM lesion heatmap: probe refitted on 5 + 10 mm box embeddings (same rows / C grid as the 20 + 40 mm one), dense map, VinDr and INbreast calibrators; user go 'pool over small boxes' (2026-10-14)"
+expectation = "sharper map: higher pixel AP, candidate AUROC about unchanged (result: pixel AP up on every set, INbreast holdout 0.39 -> 0.48, CBIS 0.30 -> 0.36; candidate AUROC within +-0.015; image mass vs normal from the map max down on VinDr / INbreast / DMID, up on TOMPEI)"
+created     = 2026-10-14
+produced_by = "scripts/fm/fm_heatmap.py --boxes 5,10 --tag _b5_10"
