@@ -9,7 +9,7 @@ seeded sample per set, mass images stratified by whether A1's and the full fusio
 Per image: the 0.125 mm breast frame (prep_cbm.py) downsampled for display (JPEG) + breast mask (PNG), mass
 outlines; A1's cell logits (recomputed on A's 0.085 mm frame with the frozen A1, checked against the stored
 candidate scores); the Mammo-FM probe's cell logits (fm_heatmap.py --stage maps), both the small-box (5 + 10 mm,
-default; added 2026-10-14) and the 20 + 40 mm map; Mammo-FM's own top-20 peaks of the small-box map
+default; added 2026-10-14) and the 20 + 40 mm map; Mammo-FM's own top-20 peaks (local maxima) of the small-box map
 (same 10 mm separation; scored like A1's candidates, A1's score = its cell at the peak); A1's top-20 candidates with A1's
 score, the concept model's mass-present logit and concepts (shape, margin, size; malignancy from the CBIS task head on
 the predicted concepts, as fm_probe.py's 'bottleneck'), and both Mammo-FM probe logits (the fusions use the 20 + 40 mm
@@ -146,28 +146,29 @@ def a1_cells(net, rec):
 
 
 def fm_peaks(zf, bm, lesions, za, k=20, sep_mm=10.0):
-    """Mammo-FM map peaks: greedy maxima of the bilinear map on a 0.5 mm grid inside the breast, >= sep_mm apart
-    (A1's candidate rule); hit = centre within HIT_MM of a mass; A1's cell score at the peak for the fusions."""
+    """Mammo-FM map peaks: local maxima of the cell map (3 x 3, cells mostly inside the breast; the bilinear map peaks
+    at cell centres), strongest first, >= sep_mm apart (A1's candidate rule), up to k; hit = centre within HIT_MM of a
+    mass; A1's cell score at the peak for the fusions. Local maxima only, so one blob gives one peak."""
+    from scipy.ndimage import maximum_filter
     h, w = bm.shape
-    q = 4                                                           # 0.125 mm frame -> 0.5 mm
-    hq, wq = h // q, w // q
-    L = cv2.resize(zf.astype(np.float32), (wq, hq), interpolation=cv2.INTER_LINEAR)
-    inb = cv2.resize(bm.astype(np.float32), (wq, hq), interpolation=cv2.INTER_AREA) > 0.5
-    order = np.argsort(np.where(inb, L, -np.inf).ravel())[::-1]
-    sep = sep_mm / (PC.PX2 * q)
+    gh, gw = zf.shape
+    inb = cv2.resize(bm.astype(np.float32), (gw, gh), interpolation=cv2.INTER_AREA) > 0.5
+    zz = np.where(inb, zf, -np.inf)
+    loc = inb & (zz >= maximum_filter(zz, size=3, mode="constant", cval=-np.inf))
     hz = [cv2.dilate(m.astype(np.uint8), PC.fm.disk(PC.HIT_MM / PC.PX2)).astype(bool) for m in lesions]
     pts = []
-    for o in order:
-        rr, cc = divmod(int(o), wq)
-        if not inb[rr, cc] or len(pts) >= k:
+    for o in np.argsort(np.where(loc, zz, -np.inf).ravel())[::-1]:
+        rr, cc = divmod(int(o), gw)
+        if not loc[rr, cc] or len(pts) >= k:
             break
-        if all((rr - a) ** 2 + (cc - b) ** 2 >= sep ** 2 for a, b in ((p["_r"], p["_c"]) for p in pts)):
-            y, x = (rr + 0.5) * q - 0.5, (cc + 0.5) * q - 0.5
-            yi, xi = min(int(round(y)), h - 1), min(int(round(x)), w - 1)
-            ay, ax = int(y / (PC.PX / PC.PX2)) // PC.OS, int(x / (PC.PX / PC.PX2)) // PC.OS
-            pts.append({"_r": rr, "_c": cc, "y": y, "x": x, "probe": float(L[rr, cc]),
-                        "z": float(za[min(ay, za.shape[0] - 1), min(ax, za.shape[1] - 1)]),
-                        "hit": int(any(m[yi, xi] for m in hz))})
+        y, x = (rr + 0.5) * h / gh - 0.5, (cc + 0.5) * w / gw - 0.5
+        if any(np.hypot(y - p["y"], x - p["x"]) * PC.PX2 < sep_mm for p in pts):
+            continue
+        yi, xi = min(int(round(y)), h - 1), min(int(round(x)), w - 1)
+        ay, ax = int(y / (PC.PX / PC.PX2)) // PC.OS, int(x / (PC.PX / PC.PX2)) // PC.OS
+        pts.append({"y": y, "x": x, "probe": float(zf[rr, cc]),
+                    "z": float(za[min(ay, za.shape[0] - 1), min(ax, za.shape[1] - 1)]),
+                    "hit": int(any(m[yi, xi] for m in hz))})
     return pts
 
 
