@@ -8,7 +8,8 @@ seeded sample per set, mass images stratified by whether A1's and the full fusio
 
 Per image: the 0.125 mm breast frame (prep_cbm.py) downsampled for display (JPEG) + breast mask (PNG), mass
 outlines; A1's cell logits (recomputed on A's 0.085 mm frame with the frozen A1, checked against the stored
-candidate scores); the Mammo-FM probe's cell logits (fm_heatmap.py --stage maps); A1's top-20 candidates with A1's
+candidate scores); the Mammo-FM probe's cell logits (fm_heatmap.py --stage maps); Mammo-FM's own top-20 map peaks
+(same 10 mm separation; scored like A1's candidates, A1's score = its cell at the peak); A1's top-20 candidates with A1's
 score, the concept model's mass-present logit and concepts (shape, margin, size; malignancy from the CBIS task head on
 the predicted concepts, as fm_probe.py's 'bottleneck'), and the Mammo-FM probe logit. Fusion weights, calibrators
 (Mammo-FM: the VinDr and INbreast calibrators, aggregates only; A1 is drawn as raw sigmoid(z), because its M-SYNTH
@@ -119,6 +120,44 @@ def a1_cells(net, rec):
     return PC.core.cell_logits(net, x, bg), cr.shape
 
 
+def fm_peaks(zf, bm, lesions, za, k=20, sep_mm=10.0):
+    """Mammo-FM map peaks: greedy maxima of the bilinear map on a 0.5 mm grid inside the breast, >= sep_mm apart
+    (A1's candidate rule); hit = centre within HIT_MM of a mass; A1's cell score at the peak for the fusions."""
+    h, w = bm.shape
+    q = 4                                                           # 0.125 mm frame -> 0.5 mm
+    hq, wq = h // q, w // q
+    L = cv2.resize(zf.astype(np.float32), (wq, hq), interpolation=cv2.INTER_LINEAR)
+    inb = cv2.resize(bm.astype(np.float32), (wq, hq), interpolation=cv2.INTER_AREA) > 0.5
+    order = np.argsort(np.where(inb, L, -np.inf).ravel())[::-1]
+    sep = sep_mm / (PC.PX2 * q)
+    hz = [cv2.dilate(m.astype(np.uint8), PC.fm.disk(PC.HIT_MM / PC.PX2)).astype(bool) for m in lesions]
+    pts = []
+    for o in order:
+        rr, cc = divmod(int(o), wq)
+        if not inb[rr, cc] or len(pts) >= k:
+            break
+        if all((rr - a) ** 2 + (cc - b) ** 2 >= sep ** 2 for a, b in ((p["_r"], p["_c"]) for p in pts)):
+            y, x = (rr + 0.5) * q - 0.5, (cc + 0.5) * q - 0.5
+            yi, xi = min(int(round(y)), h - 1), min(int(round(x)), w - 1)
+            ay, ax = int(y / (PC.PX / PC.PX2)) // PC.OS, int(x / (PC.PX / PC.PX2)) // PC.OS
+            pts.append({"_r": rr, "_c": cc, "y": y, "x": x, "probe": float(L[rr, cc]),
+                        "z": float(za[min(ay, za.shape[0] - 1), min(ax, za.shape[1] - 1)]),
+                        "hit": int(any(m[yi, xi] for m in hz))})
+    return pts
+
+
+def read_points(cbm, head, r, frames, pts, s):
+    """concept model at each point (mass present, concepts, malignancy via the task head) -> viewer records"""
+    it = E.cand_items([r | {"cands": [{"y": p["y"], "x": p["x"], "z": p["z"], "hits": [p["hit"]]} for p in pts]}])
+    o = T.predict(cbm, it, frames)
+    C = E.cvec(o)
+    pm = head.predict_proba(C)[:, 1]
+    return [{"k": k + 1, "y": round(p["y"] * s, 1), "x": round(p["x"] * s, 1), "hit": p["hit"], "z": round(p["z"], 4),
+             "pc": round(float(o["present"][k]), 4), "probe_mammofm": round(p["probe"], 4),
+             "shape": [round(float(v), 3) for v in C[k, :7]], "margin": [round(float(v), 3) for v in C[k, 7:12]],
+             "size_mm": round(float(np.exp(C[k, 12])), 1), "malig": round(float(pm[k]), 3)} for k, p in enumerate(pts)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=36, help="images per set")
@@ -178,26 +217,20 @@ def main():
             for L in f["lesions"]:
                 cnts, _ = cv2.findContours(L.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
                 outline += [[[round(float(y) * s, 1), round(float(x) * s, 1)] for x, y in c[:, 0, :][::3]] for c in cnts]
+            zf = Zfm[str(i)]
             # A1 cells on A's 0.085 mm frame; check the stored top candidate's score
             za, (Ha, Wa) = a1_cells(net, recs[i])
             assert abs(round(Ha * PC.PX / PC.PX2) - h) <= 1 and abs(round(Wa * PC.PX / PC.PX2) - w) <= 1, (iid, Ha, Wa, h, w)
             c0 = k20[i][0]
             ay, ax = min(int(round(c0["y"] / (PC.PX / PC.PX2))), Ha - 1), min(int(round(c0["x"] / (PC.PX / PC.PX2))), Wa - 1)
             assert abs(za[ay // PC.OS, ax // PC.OS] - c0["z"]) < 2e-2 or abs(za.max() - c0["z"]) < 2e-2, (iid, c0["z"])
-            zf = Zfm[str(i)]
-            # candidates: concept model outputs, probe, malignancy via the task head on predicted concepts
-            it = E.cand_items([r | {"cands": k20[i]}])
-            o = T.predict(cbm, it, frames)
-            C = E.cvec(o)
-            pm = head.predict_proba(C)[:, 1]
+            # A1's candidates and Mammo-FM's own map peaks, both read by the concept model
             pf = Dp[Dp.idx == i].set_index("k").probe_mammofm
-            cands = []
-            for k, c in enumerate(k20[i]):
-                cands.append({"k": k + 1, "y": round(c["y"] * s, 1), "x": round(c["x"] * s, 1), "hit": int(any(c["hits"])),
-                              "z": round(float(c["z"]), 4), "pc": round(float(o["present"][k]), 4),
-                              "probe_mammofm": round(float(pf.loc[k]), 4),
-                              "shape": [round(float(v), 3) for v in C[k, :7]], "margin": [round(float(v), 3) for v in C[k, 7:12]],
-                              "size_mm": round(float(np.exp(C[k, 12])), 1), "malig": round(float(pm[k]), 3)})
+            a1pts = [{"y": c["y"], "x": c["x"], "z": c["z"], "hit": int(any(c["hits"])), "probe": float(pf.loc[k])}
+                     for k, c in enumerate(k20[i])]
+            fmpts = fm_peaks(zf, bm, f["lesions"], za)
+            cands = read_points(cbm, head, r, frames, a1pts, s)
+            fm_cands = read_points(cbm, head, r, frames, fmpts, s)
             items.append({"id": iid, "set": ds, "view": r["view"], "w": W, "h": H, "px_mm": round(PC.PX2 / s, 5),
                           "image": r["image"].split("/")[1] if ds == "test" else Path(r["image"]).name,
                           "lesions": [{k: L[k] for k in ("shape", "margins", "pathology", "label") if k in L and L[k] not in ("N/A", None)}
@@ -205,7 +238,7 @@ def main():
                           "outline": outline,
                           "a1": {"cell_mm": PC.OS * PC.PX, "z": np.round(za, 3).tolist()},
                           "fm": {"cell_mm": [h * PC.PX2 / zf.shape[0], w * PC.PX2 / zf.shape[1]], "z": np.round(zf, 3).tolist()},
-                          "cands": cands})
+                          "cands": cands, "fm_cands": fm_cands})
             print(f"[{len(items)}] {iid}", flush=True)
     meta = {"sets": summary, "scorers": SCORERS, "fusion": fits, "calibrators": calibrators(), "cmaps": luts,
             "shapes": T.SHAPES, "margins": T.MARGINS, "views": {v: float(v[1:]) / 100 for v in VIEWS},
