@@ -17,4 +17,4 @@ title: Overview
   separately for each breast density.
 - **Outputs:** heatmap images for inspection or for participants, raw maps, and per-image tables.
 
-[Quick start →](quick-start) · [Browse examples in the viewer](pathname:///lesion_classifier/viewer/index.html)
+[Quick start →](quick-start) · [Browse examples in the viewer](pathname:///lesion_classifier/viewer/index.html) · [A1 on real mammograms, with concept-model and Mammo-FM second opinions](pathname:///lesion_classifier/candidates/index.html)

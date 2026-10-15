@@ -28,3 +28,4 @@ research/manifests/inbreast/
 
 # static site build output (published separately, e.g. a gh-pages branch)
 site/_build/
+site/_build_candidates/

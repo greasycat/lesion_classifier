@@ -39,9 +39,10 @@ const config = {
         items: [
           {type: 'docSidebar', sidebarId: 'guide', position: 'left', label: 'Guide'},
           {href: 'pathname:///lesion_classifier/viewer/index.html', label: 'Viewer', position: 'left'},
+          {href: 'pathname:///lesion_classifier/candidates/index.html', label: 'Second opinions', position: 'left'},
         ],
       },
-      footer: {style: 'light', copyright: 'M-SYNTH images: FDA VICTRE, CC0-1.0.'},
+      footer: {style: 'light', copyright: 'M-SYNTH images: FDA VICTRE, CC0-1.0. Second-opinions viewer: CBIS-DDSM (TCIA, CC BY 3.0), CMMD / TOMPEI-CMMD (TCIA, CC BY 4.0), DMID (CC BY 4.0).'},
       prism: {theme: prismThemes.github, darkTheme: prismThemes.dracula, additionalLanguages: ['bash', 'yaml']},
     }),
 };

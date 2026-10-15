@@ -21,3 +21,4 @@ yarn-error.log*
 
 # viewer build copied in at deploy time (site/_build)
 /static/viewer/
+/static/candidates/
