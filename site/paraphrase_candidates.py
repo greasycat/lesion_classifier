@@ -56,7 +56,8 @@ RULES = """Write 2 or 3 sentences, at most 60 words, no headings, no lists. Rule
    no breast density, no statement about whether the region is truly a mass."""
 OTHER = {"a1": r"mammo-?fm|foundation model", "fm": r"concept model|\bA1\b", "det": r"concept model|\bA1\b"}
 DET_RULE = (" If there is a \"detector_score\", also say that Mammo-FM's detector drew this box and give that score\n"
-            "   with two decimals; it is a box score, not a probability.")
+            "   with two decimals, as the second sentence; it is a box score, not a probability. Rule 3's ending sentence still\n"
+            "   comes last.")
 
 
 def sig(x):
