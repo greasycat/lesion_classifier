@@ -167,8 +167,12 @@ function boxOf(it, P, c, all) {
 function places(it, score, src, view, mask) {
   const key = `${it.id}|${score}|${src}|${src === "fm" ? view : ""}`;
   if (boxCache.has(key)) return boxCache.get(key);
-  if (src === "det") {                                     // the detector's own boxes (already NMS-ed at IoU 0.5)
-    const out = ranked(it, score, src).map((o) => ({ ...o, box: o.c.box, blob: null }));
+  if (src === "det") {           // the detector's own boxes (NMS at IoU 0.5); a box centred inside an earlier box is skipped
+    const out = [];
+    for (const o of ranked(it, score, src)) {
+      if (out.some(({ box: b }) => o.c.y >= b[0] && o.c.y < b[2] && o.c.x >= b[1] && o.c.x < b[3])) continue;
+      out.push({ ...o, rank: out.length + 1, box: o.c.box, blob: null });
+    }
     boxCache.set(key, out);
     return out;
   }
@@ -309,13 +313,13 @@ const READER = {
 READER.det = { ...READER.fm, note: "Box from Mammo-FM's RetinaNet detector (the authors' head on the frozen Mammo-FM encoder, trained on CBIS Mass-Training boxes); read by the Mammo-FM probes at the box centre: " +
   "mass present on 5 + 10 mm boxes, the rest on 20 + 40 mm boxes." };
 
-function trueLabel(it, c) {
+function trueLabel(it, c) {  // c.box: a detector box (hit = its centre), else a peak
   if (!it.lesions.length) return '<p>No mass annotated (normal breast): every box here is a false alarm.</p>';
   const L = it.lesions[0];
   const desc = [L.shape && nice(L.shape), L.margins && `${nice(L.margins)} margins`, L.pathology && nice(L.pathology),
     L.label && L.label !== "mass" && L.label].filter(Boolean).join(", ");
   return `<p>Annotated mass: ${L.r_mm} mm radius${desc ? ", " + desc : ""}.</p>` +
-    `<p class="${c.hit ? "hit" : "miss"}">This box ${c.hit ? "hits the mass (its peak is within 4 mm)" : "misses the mass"}.</p>`;
+    `<p class="${c.hit ? "hit" : "miss"}">This box ${c.hit ? "hits the mass (its " + (c.box ? "centre" : "peak") + " is within 4 mm)" : "misses the mass"}.</p>`;
 }
 
 function detail(s, it, R) {
