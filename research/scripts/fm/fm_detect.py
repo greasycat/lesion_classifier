@@ -244,7 +244,7 @@ def run_set(net, ds, recs, dev, keep_dets=True):
         for r, (img, bm, les), (b, s) in zip(rs, fr, net.detect(x)):
             les = les[: len(r["lesions"])] if len(r["lesions"]) else les[:0]
             hz = hit_masks(les)
-            fb = [to_box_frame(bb, img.shape) for bb in b]
+            fb = [[float(v) for v in to_box_frame(bb, img.shape)] for bb in b]
             dl = []
             for bb, sc in zip(fb, s):
                 hs = hits_at(hz, (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)

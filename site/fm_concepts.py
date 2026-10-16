@@ -1,7 +1,7 @@
 """Mammo-FM's own reading of every place in the second-opinions viewer: the CBIS-fitted Mammo-FM concept probes of
 research/scripts/fm/fm_probe.py (shape 7 + margin 5 one-vs-rest logistic, ridge log radius, direct malignancy logistic;
 20 + 40 mm embeddings), re-derived here (deterministic, same rows; checked against fm_probe.json) and applied to the
-embeddings from fm_points.py. Writes fm_shape, fm_margin, fm_size_mm, fm_malig into each place of items.json.
+embeddings from fm_points.py (A1 candidates, Mammo-FM peaks, Mammo-FM detector boxes). Writes fm_shape, fm_margin, fm_size_mm, fm_malig into each place of items.json.
 Check: at A1's candidates the recomputed 20 + 40 mm mass-present probe matches the stored one.
 
 Run (after fm_points.py):  cd research && uv run --project .. --with scikit-learn --with pandas python ../site/fm_concepts.py
@@ -34,7 +34,7 @@ def main():
     J = json.load(open(DATA / "items.json"))
     dev = []
     for it in J["items"]:
-        for src, L in (("a1", it["cands"]), ("fm", it["fm_cands"])):
+        for src, L in (("a1", it["cands"]), ("fm", it["fm_cands"]), ("det", it["det_cands"])):
             Xf = np.c_[P.F.unit(Z[f"{it['id']}|{src}|emb20"]), P.F.unit(Z[f"{it['id']}|{src}|emb40"])]
             Xs = pr.sc.transform(Xf)
             c = pr.concepts(Xs)

@@ -2,7 +2,8 @@
 as research/scripts/cbm/verbalize.py) from ONE model's output for that place, then checked; a text that fails a check is
 replaced by a template sentence built from the same numbers. One model per box source (2026-10-15, user): A1's
 candidates are described by the concept model; Mammo-FM's peaks by Mammo-FM's own probes (mass present 5 + 10 mm;
-shape, margin, size, malignancy from the 20 + 40 mm concept probes, fm_concepts.py).
+shape, margin, size, malignancy from the 20 + 40 mm concept probes, fm_concepts.py); Mammo-FM's detector boxes
+(fm_detect.py, 2026-10-16) by the same Mammo-FM probes at the box centre, plus the detector's own box score.
 
 Input per place: the reading model's name and mass probability; when it calls a mass likely (>= 0.5), its top-2 shapes
 and margins with probabilities, radius and malignancy probability with verbalize.py's category words. No ground truth,
@@ -36,11 +37,14 @@ READER = {"a1": {"name": "the concept model", "intro": "A1 proposed this region 
                  "malig_how": "from its shape, margin and size reading"},
           "fm": {"name": "Mammo-FM", "intro": "This region is a peak of the Mammo-FM heatmap.",
                  "p": "probe_small", "shape": "fm_shape", "margin": "fm_margin", "size": "fm_size_mm", "malig": "fm_malig",
-                 "malig_how": "from its malignancy probe"}}
+                 "malig_how": "from its malignancy probe"},
+          "det": {"name": "Mammo-FM", "intro": "Mammo-FM's detector drew this box.",
+                  "p": "probe_small", "shape": "fm_shape", "margin": "fm_margin", "size": "fm_size_mm", "malig": "fm_malig",
+                  "malig_how": "from its malignancy probe"}}
 SYSTEM = ("You explain, in plain language for a researcher browsing a mammogram viewer, what one model says about one "
           "marked region. You use only the information given.")
 RULES = """Write 2 or 3 sentences, at most 60 words, no headings, no lists. Rules:
-1. Start with how likely {name} thinks a mass is in this region: give its mass probability with two decimals.
+1. Start with how likely {name} thinks a mass is in this region: give its mass probability with two decimals.{det}
 2. If there is a "mass_description", describe the most likely shape and margin with their probabilities, the estimated
    radius in mm, and the malignancy probability with two decimals and its category word exactly as given.
 3. If there is no "mass_description", end with exactly this sentence: "{No_mass}" Say nothing about shape, margin,
@@ -50,7 +54,9 @@ RULES = """Write 2 or 3 sentences, at most 60 words, no headings, no lists. Rule
    (no "mass_description", no underscores).
 6. Mention nothing that is not in the input: no BI-RADS category, no recommendation, no diagnosis, no calcifications,
    no breast density, no statement about whether the region is truly a mass."""
-OTHER = {"a1": r"mammo-?fm|foundation model", "fm": r"concept model|\bA1\b"}
+OTHER = {"a1": r"mammo-?fm|foundation model", "fm": r"concept model|\bA1\b", "det": r"concept model|\bA1\b"}
+DET_RULE = (" If there is a \"detector_score\", also say that Mammo-FM's detector drew this box and give that score\n"
+            "   with two decimals; it is a box score, not a probability.")
 
 
 def sig(x):
@@ -65,6 +71,8 @@ def record(c, src):
     R = READER[src]
     p = sig(c[R["p"]])
     rec = {"model": R["name"], "mass_probability": round(p, 2)}
+    if src == "det":
+        rec["detector_score"] = round(c["det"], 2)
     if p >= 0.5:
         sh = sorted(range(7), key=lambda i: -c[R["shape"]][i])[:2]
         mg = sorted(range(5), key=lambda i: -c[R["margin"]][i])[:2]
@@ -77,7 +85,7 @@ def record(c, src):
 
 
 def allowed(rec):
-    nums = {rec["mass_probability"]} | THRESHOLDS
+    nums = {rec["mass_probability"]} | THRESHOLDS | ({rec["detector_score"]} if "detector_score" in rec else set())
     words = set()
     r = rec.get("mass_description")
     if r:
@@ -106,6 +114,8 @@ def check(text, rec, src):
 def template(rec, src):
     name = READER[src]["name"]
     t = f"{name[0].upper() + name[1:]} gives this region a mass probability of {rec['mass_probability']:.2f}."
+    if "detector_score" in rec:
+        t = f"Mammo-FM's detector drew this box (box score {rec['detector_score']:.2f}). " + t
     r = rec.get("mass_description")
     if r:
         t += (f" It reads it as {r['shape'][0]['name']} ({r['shape'][0]['probability']:.2f}) with "
@@ -119,11 +129,11 @@ def template(rec, src):
 def main():
     from vllm import LLM, SamplingParams
     J = json.load(open(DATA / "items.json"))
-    jobs = [(it["id"], src, k, record(c, src)) for it in J["items"] for src, L in (("a1", it["cands"]), ("fm", it["fm_cands"]))
-            for k, c in enumerate(L)]
+    jobs = [(it["id"], src, k, record(c, src)) for it in J["items"] for src, L in (("a1", it["cands"]), ("fm", it["fm_cands"]),
+                                                                       ("det", it["det_cands"])) for k, c in enumerate(L)]
     llm = LLM(MODEL, max_model_len=4096, gpu_memory_utilization=0.92, max_num_seqs=64, seed=0)
     msgs = [[{"role": "system", "content": SYSTEM},
-             {"role": "user", "content": RULES.format(name=READER[src]["name"], No_mass=no_mass(src)) +
+             {"role": "user", "content": RULES.format(name=READER[src]["name"], No_mass=no_mass(src), det=DET_RULE if src == "det" else "") +
               "\n\nInput:\n" + json.dumps(rec, indent=1)}] for _, src, _, rec in jobs]
     outs = llm.chat(msgs, SamplingParams(temperature=0.0, max_tokens=200), use_tqdm=True)
     keys = ("bad_numbers", "forbidden", "unsupported", "other_model", "field_names", "no_mass_sentence")
@@ -138,7 +148,7 @@ def main():
             fails["too_long"] += len(text.split()) > 70
             log.append({"id": iid, "src": src, "k": k, "text": text, "why": why, "input": rec})
             text = template(rec, src)
-        T.setdefault(iid, {"a1": [], "fm": []})[src].append({"text": text, "llm": ok})
+        T.setdefault(iid, {"a1": [], "fm": [], "det": []})[src].append({"text": text, "llm": ok})
     T["_summary"] = fails | {"model": MODEL}
     (DATA / "text.json").write_text(json.dumps(T, separators=(",", ":")))
     (HERE / "_paraphrase_failures.json").write_text(json.dumps(log, indent=1, default=float))
