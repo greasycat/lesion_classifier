@@ -30,3 +30,4 @@ research/manifests/inbreast/
 site/_build/
 site/_build_candidates/
 site/_paraphrase_failures.json
+site/_paraphrase.log
