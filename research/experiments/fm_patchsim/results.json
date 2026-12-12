@@ -1,0 +1,909 @@
+{
+ "settings": {
+  "tile_mm": 10.0,
+  "crop_input_px": 256,
+  "knn": 10,
+  "knn_exclusion_mm": 20.0,
+  "prototype_counts": {
+   "n_cell_les": 1250,
+   "n_cell_bg": 4652,
+   "n_box10_les": 1250,
+   "n_box10_bg": 4652,
+   "n_crop_les": 1250,
+   "n_crop_bg": 4652
+  }
+ },
+ "sets": {
+  "test": {
+   "n_images": 348,
+   "n_mass_images": 348,
+   "mass_image_share": 1.0,
+   "calibrator": "inbreast",
+   "n_patches": {
+    "cell": 329699,
+    "crop": 57555
+   },
+   "scores": {
+    "cell:cell_odd_mean": {
+     "lesion_patch_auroc": 0.8051,
+     "hit_at_1": 0.0891,
+     "hit_at_1_ci": [
+      0.06,
+      0.119
+     ],
+     "lesion_rank_percentile_median": 0.9866,
+     "spearman_vs_map20_40_median_iqr": [
+      0.423,
+      0.241,
+      0.537
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.502,
+      0.29,
+      0.631
+     ]
+    },
+    "cell:cell_odd_knn": {
+     "lesion_patch_auroc": 0.6661,
+     "hit_at_1": 0.0517,
+     "hit_at_1_ci": [
+      0.03,
+      0.075
+     ],
+     "lesion_rank_percentile_median": 0.9507,
+     "spearman_vs_map20_40_median_iqr": [
+      0.067,
+      -0.024,
+      0.17
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.053,
+      -0.05,
+      0.179
+     ]
+    },
+    "cell:cell_proto": {
+     "lesion_patch_auroc": 0.9346,
+     "hit_at_1": 0.4483,
+     "hit_at_1_ci": [
+      0.394,
+      0.5
+     ],
+     "lesion_rank_percentile_median": 0.9978,
+     "spearman_vs_map20_40_median_iqr": [
+      0.651,
+      0.576,
+      0.703
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.764,
+      0.723,
+      0.805
+     ]
+    },
+    "cell:cell_contrast": {
+     "lesion_patch_auroc": 0.9282,
+     "hit_at_1": 0.4483,
+     "hit_at_1_ci": [
+      0.395,
+      0.501
+     ],
+     "lesion_rank_percentile_median": 0.998,
+     "spearman_vs_map20_40_median_iqr": [
+      0.639,
+      0.562,
+      0.686
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.761,
+      0.701,
+      0.796
+     ]
+    },
+    "cell:box10_odd_mean": {
+     "lesion_patch_auroc": 0.7635,
+     "hit_at_1": 0.1236,
+     "hit_at_1_ci": [
+      0.087,
+      0.159
+     ],
+     "lesion_rank_percentile_median": 0.9842,
+     "spearman_vs_map20_40_median_iqr": [
+      0.406,
+      0.135,
+      0.549
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.422,
+      0.17,
+      0.581
+     ]
+    },
+    "cell:box10_odd_knn": {
+     "lesion_patch_auroc": 0.64,
+     "hit_at_1": 0.0661,
+     "hit_at_1_ci": [
+      0.041,
+      0.097
+     ],
+     "lesion_rank_percentile_median": 0.938,
+     "spearman_vs_map20_40_median_iqr": [
+      0.063,
+      -0.057,
+      0.164
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.025,
+      -0.067,
+      0.157
+     ]
+    },
+    "cell:box10_proto": {
+     "lesion_patch_auroc": 0.9384,
+     "hit_at_1": 0.3822,
+     "hit_at_1_ci": [
+      0.326,
+      0.44
+     ],
+     "lesion_rank_percentile_median": 0.9975,
+     "spearman_vs_map20_40_median_iqr": [
+      0.719,
+      0.658,
+      0.768
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.729,
+      0.677,
+      0.777
+     ]
+    },
+    "cell:box10_contrast": {
+     "lesion_patch_auroc": 0.9336,
+     "hit_at_1": 0.454,
+     "hit_at_1_ci": [
+      0.4,
+      0.507
+     ],
+     "lesion_rank_percentile_median": 0.9979,
+     "spearman_vs_map20_40_median_iqr": [
+      0.706,
+      0.63,
+      0.755
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.727,
+      0.674,
+      0.771
+     ]
+    },
+    "cell:map20_40": {
+     "lesion_patch_auroc": 0.9372,
+     "hit_at_1": 0.4138,
+     "hit_at_1_ci": [
+      0.361,
+      0.465
+     ],
+     "lesion_rank_percentile_median": 0.9946,
+     "spearman_vs_map5_10_median_iqr": [
+      0.761,
+      0.711,
+      0.801
+     ]
+    },
+    "cell:map5_10": {
+     "lesion_patch_auroc": 0.9402,
+     "hit_at_1": 0.4626,
+     "hit_at_1_ci": [
+      0.404,
+      0.521
+     ],
+     "lesion_rank_percentile_median": 0.9953,
+     "spearman_vs_map20_40_median_iqr": [
+      0.761,
+      0.711,
+      0.801
+     ]
+    },
+    "crop:crop_odd_mean": {
+     "lesion_patch_auroc": 0.6227,
+     "hit_at_1": 0.0489,
+     "hit_at_1_ci": [
+      0.03,
+      0.072
+     ],
+     "lesion_rank_percentile_median": 0.8,
+     "spearman_vs_map20_40_median_iqr": [
+      0.041,
+      -0.062,
+      0.142
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.074,
+      -0.01,
+      0.171
+     ]
+    },
+    "crop:crop_odd_knn": {
+     "lesion_patch_auroc": 0.7317,
+     "hit_at_1": 0.0431,
+     "hit_at_1_ci": [
+      0.024,
+      0.067
+     ],
+     "lesion_rank_percentile_median": 0.8324,
+     "spearman_vs_map20_40_median_iqr": [
+      0.134,
+      0.016,
+      0.237
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.181,
+      0.082,
+      0.289
+     ]
+    },
+    "crop:crop_proto": {
+     "lesion_patch_auroc": 0.756,
+     "hit_at_1": 0.0833,
+     "hit_at_1_ci": [
+      0.054,
+      0.116
+     ],
+     "lesion_rank_percentile_median": 0.898,
+     "spearman_vs_map20_40_median_iqr": [
+      0.221,
+      0.117,
+      0.331
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.257,
+      0.153,
+      0.348
+     ]
+    },
+    "crop:crop_contrast": {
+     "lesion_patch_auroc": 0.8231,
+     "hit_at_1": 0.158,
+     "hit_at_1_ci": [
+      0.119,
+      0.201
+     ],
+     "lesion_rank_percentile_median": 0.9418,
+     "spearman_vs_map20_40_median_iqr": [
+      0.287,
+      0.159,
+      0.407
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.344,
+      0.235,
+      0.446
+     ]
+    },
+    "crop:map20_40": {
+     "lesion_patch_auroc": 0.9463,
+     "hit_at_1": 0.4598,
+     "hit_at_1_ci": [
+      0.41,
+      0.513
+     ],
+     "lesion_rank_percentile_median": 0.9885,
+     "spearman_vs_map5_10_median_iqr": [
+      0.855,
+      0.815,
+      0.886
+     ]
+    },
+    "crop:map5_10": {
+     "lesion_patch_auroc": 0.9526,
+     "hit_at_1": 0.4971,
+     "hit_at_1_ci": [
+      0.43,
+      0.562
+     ],
+     "lesion_rank_percentile_median": 0.9891,
+     "spearman_vs_map20_40_median_iqr": [
+      0.855,
+      0.815,
+      0.886
+     ]
+    }
+   },
+   "pairwise": {
+    "cell": {
+     "LL": {
+      "n_pairs": 47466,
+      "mean_cos": 0.7505,
+      "quantiles_5_50_95": [
+       0.165,
+       0.865,
+       0.995
+      ]
+     },
+     "LB": {
+      "n_pairs": 3687970,
+      "mean_cos": 0.0223,
+      "quantiles_5_50_95": [
+       -0.405,
+       -0.035,
+       0.695
+      ]
+     },
+     "BB": {
+      "n_pairs": 153553250,
+      "mean_cos": 0.1948,
+      "quantiles_5_50_95": [
+       -0.255,
+       0.125,
+       0.835
+      ]
+     }
+    },
+    "box10": {
+     "LL": {
+      "n_pairs": 47466,
+      "mean_cos": 0.8249,
+      "quantiles_5_50_95": [
+       0.325,
+       0.925,
+       0.995
+      ]
+     },
+     "LB": {
+      "n_pairs": 3687970,
+      "mean_cos": 0.0657,
+      "quantiles_5_50_95": [
+       -0.395,
+       0.005,
+       0.765
+      ]
+     },
+     "BB": {
+      "n_pairs": 153553250,
+      "mean_cos": 0.2192,
+      "quantiles_5_50_95": [
+       -0.255,
+       0.165,
+       0.855
+      ]
+     }
+    },
+    "crop": {
+     "LL": {
+      "n_pairs": 601,
+      "mean_cos": 0.84,
+      "quantiles_5_50_95": [
+       0.685,
+       0.855,
+       0.955
+      ]
+     },
+     "LB": {
+      "n_pairs": 93804,
+      "mean_cos": 0.7474,
+      "quantiles_5_50_95": [
+       0.465,
+       0.775,
+       0.915
+      ]
+     },
+     "BB": {
+      "n_pairs": 5491840,
+      "mean_cos": 0.7912,
+      "quantiles_5_50_95": [
+       0.565,
+       0.815,
+       0.935
+      ]
+     }
+    }
+   },
+   "crop_vs_box10": {
+    "cos_same_place_median_iqr": [
+     0.162,
+     0.031,
+     0.296
+    ],
+    "per_image_spearman_median": {
+     "odd_knn": 0.058,
+     "proto": 0.304
+    }
+   }
+  },
+  "msynth": {
+   "n_images": 100,
+   "n_mass_images": 67,
+   "mass_image_share": 0.67,
+   "calibrator": "inbreast",
+   "n_patches": {
+    "cell": 98783,
+    "crop": 7072
+   },
+   "scores": {
+    "cell:cell_odd_mean": {
+     "lesion_patch_auroc": 0.6021,
+     "hit_at_1": 0.1343,
+     "hit_at_1_ci": [
+      0.051,
+      0.216
+     ],
+     "lesion_rank_percentile_median": 0.9634,
+     "image_mass_vs_normal_auroc": 0.5617,
+     "image_mass_vs_normal_auroc_ci": [
+      0.453,
+      0.684
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.083,
+      -0.041,
+      0.2
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.248,
+      0.185,
+      0.316
+     ]
+    },
+    "cell:cell_odd_knn": {
+     "lesion_patch_auroc": 0.5908,
+     "hit_at_1": 0.0896,
+     "hit_at_1_ci": [
+      0.016,
+      0.176
+     ],
+     "lesion_rank_percentile_median": 0.9188,
+     "image_mass_vs_normal_auroc": 0.5604,
+     "image_mass_vs_normal_auroc_ci": [
+      0.427,
+      0.686
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.137,
+      0.037,
+      0.24
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.014,
+      -0.071,
+      0.148
+     ]
+    },
+    "cell:cell_proto": {
+     "lesion_patch_auroc": 0.7701,
+     "hit_at_1": 0.3284,
+     "hit_at_1_ci": [
+      0.211,
+      0.468
+     ],
+     "lesion_rank_percentile_median": 0.9948,
+     "image_mass_vs_normal_auroc": 0.6974,
+     "image_mass_vs_normal_auroc_ci": [
+      0.568,
+      0.808
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.299,
+      0.111,
+      0.403
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.508,
+      0.353,
+      0.64
+     ]
+    },
+    "cell:cell_contrast": {
+     "lesion_patch_auroc": 0.7886,
+     "hit_at_1": 0.3284,
+     "hit_at_1_ci": [
+      0.208,
+      0.468
+     ],
+     "lesion_rank_percentile_median": 0.996,
+     "image_mass_vs_normal_auroc": 0.7169,
+     "image_mass_vs_normal_auroc_ci": [
+      0.6,
+      0.821
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.24,
+      0.084,
+      0.363
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.471,
+      0.281,
+      0.617
+     ]
+    },
+    "cell:box10_odd_mean": {
+     "lesion_patch_auroc": 0.5819,
+     "hit_at_1": 0.1642,
+     "hit_at_1_ci": [
+      0.074,
+      0.263
+     ],
+     "lesion_rank_percentile_median": 0.9208,
+     "image_mass_vs_normal_auroc": 0.5414,
+     "image_mass_vs_normal_auroc_ci": [
+      0.415,
+      0.662
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.106,
+      -0.032,
+      0.239
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.324,
+      0.233,
+      0.407
+     ]
+    },
+    "cell:box10_odd_knn": {
+     "lesion_patch_auroc": 0.6005,
+     "hit_at_1": 0.1343,
+     "hit_at_1_ci": [
+      0.055,
+      0.228
+     ],
+     "lesion_rank_percentile_median": 0.9542,
+     "image_mass_vs_normal_auroc": 0.5545,
+     "image_mass_vs_normal_auroc_ci": [
+      0.42,
+      0.681
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.124,
+      0.019,
+      0.255
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.039,
+      -0.068,
+      0.173
+     ]
+    },
+    "cell:box10_proto": {
+     "lesion_patch_auroc": 0.7623,
+     "hit_at_1": 0.2239,
+     "hit_at_1_ci": [
+      0.116,
+      0.353
+     ],
+     "lesion_rank_percentile_median": 0.9849,
+     "image_mass_vs_normal_auroc": 0.6943,
+     "image_mass_vs_normal_auroc_ci": [
+      0.572,
+      0.813
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.423,
+      0.228,
+      0.551
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.45,
+      0.276,
+      0.572
+     ]
+    },
+    "cell:box10_contrast": {
+     "lesion_patch_auroc": 0.8081,
+     "hit_at_1": 0.3284,
+     "hit_at_1_ci": [
+      0.206,
+      0.469
+     ],
+     "lesion_rank_percentile_median": 0.9895,
+     "image_mass_vs_normal_auroc": 0.6861,
+     "image_mass_vs_normal_auroc_ci": [
+      0.565,
+      0.796
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.372,
+      0.184,
+      0.498
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.4,
+      0.192,
+      0.539
+     ]
+    },
+    "cell:map20_40": {
+     "lesion_patch_auroc": 0.8331,
+     "hit_at_1": 0.194,
+     "hit_at_1_ci": [
+      0.099,
+      0.293
+     ],
+     "lesion_rank_percentile_median": 0.9691,
+     "image_mass_vs_normal_auroc": 0.5864,
+     "image_mass_vs_normal_auroc_ci": [
+      0.452,
+      0.716
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.551,
+      0.499,
+      0.625
+     ]
+    },
+    "cell:map5_10": {
+     "lesion_patch_auroc": 0.8538,
+     "hit_at_1": 0.3881,
+     "hit_at_1_ci": [
+      0.258,
+      0.517
+     ],
+     "lesion_rank_percentile_median": 0.978,
+     "image_mass_vs_normal_auroc": 0.6208,
+     "image_mass_vs_normal_auroc_ci": [
+      0.492,
+      0.741
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.551,
+      0.499,
+      0.625
+     ]
+    },
+    "crop:crop_odd_mean": {
+     "lesion_patch_auroc": 0.4283,
+     "hit_at_1": 0.0299,
+     "hit_at_1_ci": [
+      0.0,
+      0.085
+     ],
+     "lesion_rank_percentile_median": 0.4797,
+     "image_mass_vs_normal_auroc": 0.5328,
+     "image_mass_vs_normal_auroc_ci": [
+      0.4,
+      0.669
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      -0.12,
+      -0.233,
+      -0.017
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.025,
+      -0.076,
+      0.159
+     ]
+    },
+    "crop:crop_odd_knn": {
+     "lesion_patch_auroc": 0.543,
+     "hit_at_1": 0.0746,
+     "hit_at_1_ci": [
+      0.013,
+      0.155
+     ],
+     "lesion_rank_percentile_median": 0.5,
+     "image_mass_vs_normal_auroc": 0.55,
+     "image_mass_vs_normal_auroc_ci": [
+      0.423,
+      0.687
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      -0.099,
+      -0.229,
+      0.012
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.022,
+      -0.061,
+      0.138
+     ]
+    },
+    "crop:crop_proto": {
+     "lesion_patch_auroc": 0.6157,
+     "hit_at_1": 0.0448,
+     "hit_at_1_ci": [
+      0.0,
+      0.1
+     ],
+     "lesion_rank_percentile_median": 0.6623,
+     "image_mass_vs_normal_auroc": 0.5319,
+     "image_mass_vs_normal_auroc_ci": [
+      0.407,
+      0.645
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.067,
+      -0.046,
+      0.168
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.045,
+      -0.048,
+      0.12
+     ]
+    },
+    "crop:crop_contrast": {
+     "lesion_patch_auroc": 0.6291,
+     "hit_at_1": 0.0896,
+     "hit_at_1_ci": [
+      0.016,
+      0.172
+     ],
+     "lesion_rank_percentile_median": 0.6104,
+     "image_mass_vs_normal_auroc": 0.4763,
+     "image_mass_vs_normal_auroc_ci": [
+      0.336,
+      0.613
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.076,
+      -0.034,
+      0.167
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.01,
+      -0.073,
+      0.114
+     ]
+    },
+    "crop:map20_40": {
+     "lesion_patch_auroc": 0.8379,
+     "hit_at_1": 0.3731,
+     "hit_at_1_ci": [
+      0.246,
+      0.492
+     ],
+     "lesion_rank_percentile_median": 0.9187,
+     "image_mass_vs_normal_auroc": 0.5934,
+     "image_mass_vs_normal_auroc_ci": [
+      0.46,
+      0.724
+     ],
+     "spearman_vs_map5_10_median_iqr": [
+      0.714,
+      0.656,
+      0.781
+     ]
+    },
+    "crop:map5_10": {
+     "lesion_patch_auroc": 0.8377,
+     "hit_at_1": 0.3284,
+     "hit_at_1_ci": [
+      0.21,
+      0.449
+     ],
+     "lesion_rank_percentile_median": 0.935,
+     "image_mass_vs_normal_auroc": 0.5988,
+     "image_mass_vs_normal_auroc_ci": [
+      0.48,
+      0.713
+     ],
+     "spearman_vs_map20_40_median_iqr": [
+      0.714,
+      0.656,
+      0.781
+     ]
+    }
+   },
+   "pairwise": {
+    "cell": {
+     "LL": {
+      "n_pairs": 8127,
+      "mean_cos": 0.8536,
+      "quantiles_5_50_95": [
+       0.475,
+       0.915,
+       0.995
+      ]
+     },
+     "LB": {
+      "n_pairs": 921455,
+      "mean_cos": 0.2223,
+      "quantiles_5_50_95": [
+       -0.285,
+       0.155,
+       0.835
+      ]
+     },
+     "BB": {
+      "n_pairs": 47866552,
+      "mean_cos": 0.3237,
+      "quantiles_5_50_95": [
+       -0.075,
+       0.285,
+       0.825
+      ]
+     },
+     "BB_normal_images_mean_cos": 0.321,
+     "image_mass_vs_normal_auroc": {
+      "mean_pair_cos_low": 0.5002,
+      "pair_cos_sd_high": 0.4772
+     }
+    },
+    "box10": {
+     "LL": {
+      "n_pairs": 8127,
+      "mean_cos": 0.9475,
+      "quantiles_5_50_95": [
+       0.815,
+       0.975,
+       0.995
+      ]
+     },
+     "LB": {
+      "n_pairs": 921455,
+      "mean_cos": 0.3117,
+      "quantiles_5_50_95": [
+       -0.235,
+       0.265,
+       0.905
+      ]
+     },
+     "BB": {
+      "n_pairs": 47866552,
+      "mean_cos": 0.4171,
+      "quantiles_5_50_95": [
+       -0.015,
+       0.395,
+       0.885
+      ]
+     },
+     "BB_normal_images_mean_cos": 0.4218,
+     "image_mass_vs_normal_auroc": {
+      "mean_pair_cos_low": 0.54,
+      "pair_cos_sd_high": 0.4754
+     }
+    },
+    "crop": {
+     "LL": {
+      "n_pairs": 3,
+      "mean_cos": 0.5583,
+      "quantiles_5_50_95": [
+       0.255,
+       0.485,
+       0.935
+      ]
+     },
+     "LB": {
+      "n_pairs": 4999,
+      "mean_cos": 0.79,
+      "quantiles_5_50_95": [
+       0.575,
+       0.815,
+       0.925
+      ]
+     },
+     "BB": {
+      "n_pairs": 289808,
+      "mean_cos": 0.79,
+      "quantiles_5_50_95": [
+       0.585,
+       0.805,
+       0.935
+      ]
+     },
+     "BB_normal_images_mean_cos": 0.7967,
+     "image_mass_vs_normal_auroc": {
+      "mean_pair_cos_low": 0.6431,
+      "pair_cos_sd_high": 0.592
+     }
+    }
+   },
+   "crop_vs_box10": {
+    "cos_same_place_median_iqr": [
+     0.222,
+     0.117,
+     0.322
+    ],
+    "per_image_spearman_median": {
+     "odd_knn": 0.221,
+     "proto": 0.121
+    }
+   }
+  }
+ },
+ "map_check_vs_fm_heatmap_max_abs_logit_diff": {
+  "map20_40": 0.0,
+  "map5_10": 0.0
+ }
+}

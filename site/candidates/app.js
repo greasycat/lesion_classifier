@@ -413,10 +413,16 @@ async function init() {
     if (a1) $("c-scale").value = "rel";
     else if ($("c-scale").value === "rel") $("c-scale").value = "log";
     $("c-view").disabled = a1;
+    draw();
   });
-  for (const el of document.querySelectorAll(".controls select, .controls input")) el.addEventListener("input", () => {
-    $("o-k").textContent = $("c-k").value; $("o-alpha").textContent = (+$("c-alpha").value).toFixed(2); draw();
-  });
+  // Box source and heatmap redraw from their 'change' handlers above, after the ranking, map and scale they set; a draw on
+  // their 'input' event (which fires first) would show the old ranking / scale until the next control change.
+  for (const el of document.querySelectorAll(".controls select, .controls input")) {
+    if (el.id === "c-src" || el.id === "c-map") continue;
+    el.addEventListener("input", () => {
+      $("o-k").textContent = $("c-k").value; $("o-alpha").textContent = (+$("c-alpha").value).toFixed(2); draw();
+    });
+  }
   const q = new URLSearchParams(location.search);   // e.g. ?id=tompei_00262&src=a1&map=fm_inbreast&view=p10&score=z&k=5&sel=2
   for (const [k, id] of [["src", "c-src"], ["map", "c-map"], ["view", "c-view"], ["score", "c-score"], ["k", "c-k"], ["cmap", "c-cmap"],
                          ["alpha", "c-alpha"], ["scale", "c-scale"], ["floor", "c-floor"], ["heat", "c-heat"]]) if (q.has(k)) $(id).value = q.get(k);

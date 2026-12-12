@@ -1,0 +1,4 @@
+purpose     = "frozen Mammo-FM patch similarity (oddness within the breast, lesion prototype, pairwise cosine by pair type; cells, 10 mm boxes, 10 mm crops) vs the calibrated Mammo-FM heatmap on CBIS Mass-Test and 100 M-SYNTH images"
+expectation = "oddness weak (rho ~0.1-0.4, AUROC ~0.6-0.75), prototype near the map, crops worst (result: CBIS mean oddness AUROC 0.81 rho 0.50 hit@1 0.09; kNN oddness rho ~0; prototype AUROC 0.935 rho 0.76 vs map 0.940; crops collapse, pair cosine ~0.8; M-SYNTH weaker throughout)"
+created     = 2026-10-20
+produced_by = "scripts/fm/fm_patchsim.py"

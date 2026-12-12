@@ -1,0 +1,4 @@
+purpose     = "per image, Mammo-FM cells split into 5 within-image quintiles of the calibrated 5+10 mm heatmap p; density of all within-bin pair cosines per bin (5 curves per image); 10 images each from CBIS Mass-Test and the M-SYNTH 100 subset"
+expectation = "top-p bin most self-similar on mass images (result: the opposite: lowest-p bin most self-similar, median mean cos 0.52 CBIS / 0.51 M-SYNTH vs top bin 0.28 / 0.35; lesion pairs a small bump near 1 inside the top bin)"
+created     = 2026-10-20
+produced_by = "scripts/fm/fm_patchsim_bins.py"

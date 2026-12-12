@@ -1,0 +1,4 @@
+purpose     = "per-lesion scatter: radius vs peak contrast, coarse-scale share, background slope (INbreast points are per-lesion; keep out of git)"
+expectation = "exploratory"
+created     = 2026-10-11
+produced_by = "scripts/eda/frequency_misses_analyze.py"
